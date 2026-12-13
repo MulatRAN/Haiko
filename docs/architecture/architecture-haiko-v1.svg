@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture technique Haiko V1 — version consolidée</title>
+  <desc id="desc">L’application Android reçoit la réponse attendue avec le défi et effectue la correction localement, en la masquant seulement dans l’interface jusqu’à la réponse. Les points sont attribués côté serveur. Un Cloudflare Worker vérifie les utilisateurs connectés avant de servir les médias depuis un bucket R2 privé.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#41677f"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a86b16"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#20313e}.title{font-size:34px;font-weight:700;fill:#17384d}.sub{font-size:17px;fill:#536875}.head{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#526571}.box{stroke-width:2;rx:18}.line{fill:none;stroke:#41677f;stroke-width:3;marker-end:url(#arrow)}.line2{fill:none;stroke:#a86b16;stroke-width:3;stroke-dasharray:9 7;marker-end:url(#arrowAmber)}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="#f7fafc"/>
+  <text x="60" y="66" class="title">Haiko — architecture technique V1</text>
+  <text x="60" y="98" class="sub">Décisions consolidées pour la phase de test · revue d’équipe à effectuer</text>
+
+  <rect x="55" y="170" width="390" height="525" class="box" fill="#e9f2f7" stroke="#3f718e"/>
+  <rect x="55" y="170" width="390" height="62" rx="18" fill="#254e67"/>
+  <text x="82" y="210" class="head" style="fill:#fff">Application Android</text>
+  <text x="82" y="271" class="body" font-weight="700">React Native</text>
+  <text x="82" y="310" class="body">• Connexion et navigation</text>
+  <text x="82" y="344" class="body">• Catalogue, mini-leçon, défi</text>
+  <text x="82" y="378" class="body">• Envoi de la réponse</text>
+  <text x="82" y="412" class="body">• Correction locale après réponse</text>
+  <text x="82" y="446" class="body">• Résultat et classement</text>
+  <line x1="82" y1="466" x2="418" y2="466" stroke="#bfd0da" stroke-width="2"/>
+  <text x="82" y="503" class="body" font-weight="700">Client Supabase</text>
+  <text x="82" y="538" class="small">Clé publique uniquement</text>
+  <text x="82" y="569" class="small">Aucune clé secrète dans l’app</text>
+  <text x="82" y="610" class="body" font-weight="700">Session sécurisée</text>
+  <text x="82" y="644" class="small">Jetons stockés côté Android</text>
+  <text x="82" y="675" class="small">HTTPS · reprise sans doublon</text>
+
+  <rect x="505" y="145" width="700" height="585" class="box" fill="#f0f7f4" stroke="#4b8068"/>
+  <rect x="505" y="145" width="700" height="62" rx="18" fill="#32684f"/>
+  <text x="535" y="185" class="head" style="fill:#fff">Supabase — services et données</text>
+
+  <rect x="545" y="238" width="270" height="160" class="box" fill="#fff" stroke="#82a794"/>
+  <text x="570" y="276" class="head">Supabase Auth</text>
+  <text x="570" y="315" class="body">E-mail / mot de passe</text>
+  <text x="570" y="349" class="body">Connexion Google</text>
+  <text x="570" y="379" class="small">Jeton de session</text>
+
+  <rect x="845" y="238" width="320" height="160" class="box" fill="#fff" stroke="#82a794"/>
+  <text x="870" y="276" class="head">Point d’entrée protégé</text>
+  <text x="870" y="312" class="body">Appel authentifié</text>
+  <text x="870" y="345" class="body">Attribue les points côté serveur</text>
+  <text x="870" y="377" class="small">Edge Function vers fonction SQL privée</text>
+
+  <rect x="545" y="445" width="620" height="240" class="box" fill="#fff" stroke="#82a794"/>
+  <text x="570" y="485" class="head">PostgreSQL</text>
+  <text x="570" y="523" class="body">Contenu publié · profils · tentatives · points</text>
+  <text x="570" y="559" class="body">Réponse attendue transmise avec le défi ciblé</text>
+  <text x="570" y="599" class="body" font-weight="700">RLS sur les tables exposées à l’API</text>
+  <text x="570" y="636" class="small">Points atomiques · idempotence · classement serveur</text>
+  <text x="570" y="666" class="small">Classement : pseudonyme · avatar facultatif · plus de 0 point</text>
+
+  <rect x="1260" y="220" width="285" height="205" class="box" fill="#e9f2f7" stroke="#3f718e"/>
+  <rect x="1260" y="220" width="285" height="58" rx="18" fill="#254e67"/>
+  <text x="1287" y="258" class="head" style="fill:#fff">Cloudflare Worker</text>
+  <text x="1287" y="315" class="body">Vérifie le JWT Supabase</text>
+  <text x="1287" y="349" class="body">Lecture seule des médias</text>
+  <text x="1287" y="379" class="small">Pas de liste ni d’écriture R2</text>
+  <text x="1287" y="407" class="small">Cache après contrôle d’accès</text>
+
+  <rect x="1260" y="500" width="285" height="205" class="box" fill="#fff5e4" stroke="#c48b3a"/>
+  <rect x="1260" y="500" width="285" height="58" rx="18" fill="#95641f"/>
+  <text x="1287" y="538" class="head" style="fill:#fff">Cloudflare R2</text>
+  <text x="1287" y="596" class="body">Bucket privé</text>
+  <text x="1287" y="630" class="body">Images et vidéos</text>
+  <text x="1287" y="668" class="small">Aucune URL publique</text>
+
+  <path d="M445 285 C485 285 505 300 545 300" class="line"/>
+  <path d="M445 470 C485 470 500 520 545 520" class="line"/>
+  <text x="452" y="430" class="small">Lecture du contenu via API + JWT</text>
+  <path d="M445 550 L475 550 L475 222 L835 222 L835 315 L845 315" class="line2"/>
+  <path d="M1000 398 L1000 445" class="line"/>
+  <path d="M445 650 C700 790 1000 790 1200 760 L1200 430 L1260 320" class="line"/>
+  <text x="800" y="748" class="small">Demande média avec le jeton utilisateur</text>
+  <path d="M1400 425 L1400 500" class="line"/>
+
+  <rect x="55" y="820" width="1490" height="115" rx="16" fill="#fff" stroke="#cdd9df" stroke-width="2"/>
+  <line x1="90" y1="861" x2="160" y2="861" class="line"/>
+  <text x="178" y="867" class="small">Lecture de données ou échange de service</text>
+  <line x1="610" y1="861" x2="680" y2="861" class="line2"/>
+  <text x="698" y="867" class="small">Envoi de la réponse brute pour attribuer les points</text>
+  <text x="90" y="908" class="small">À finaliser : revue d’équipe, règles RLS et Worker en implémentation; sauvegardes avant production.</text>
+</svg>
