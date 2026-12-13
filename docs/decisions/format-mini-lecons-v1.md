@@ -1,11 +1,11 @@
 # Format des mini-leçons — V1
 
-**Statut :** Validé par le responsable du projet
+**Statut :** Validé par le responsable du projet; limite mise à jour le 13/12/2026
 
 ## Format
 
 - Une mini-leçon est liée à une notion et peut servir à un ou plusieurs défis de cette notion.
-- Elle comprend un titre, un rappel utile et une piste de démarche. Longueur : **30 à 60 mots**, hors titre et formules. Employer des phrases simples; ne pas donner la réponse ni résoudre un exemple avec le contexte du défi.
+- Elle comprend un titre, un rappel utile et une piste de démarche. Longueur : **30 à 100 mots maximum**, hors titre et formules. Employer des phrases simples; ne pas donner la réponse ni résoudre un exemple avec le contexte du défi.
 - Elle peut contenir zéro ou plusieurs images et vidéos. Les médias doivent aider à comprendre le rappel ou la notion.
 - L’utilisateur peut passer la mini-leçon et ouvrir directement un défi associé.
 
