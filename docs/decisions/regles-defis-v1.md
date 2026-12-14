@@ -1,10 +1,14 @@
 # Règles des défis — V1
 
-**Statut :** Validé par le responsable du projet
+**Statut :** Validé par le responsable du projet; recommandations de contextualisation et de variété ludique ajoutées le 14 décembre 2026
 
 ## Création d’un défi
 
 Chaque défi contient : un identifiant, une notion, une mini-leçon associée, une question unique, un format de réponse, une réponse attendue et une explication. Il n’y a pas d’étape obligatoire de relecture à la création.
+
+**Contextualisation :** choisir pour chaque défi le cadre qui éclaire le mieux la notion. Une situation familière (achats, déplacements, sport ou activités scolaires) convient souvent aux pourcentages et aux suites simples. Pour les notions avancées, un contexte scientifique ou technique (mouvement, température, croissance biologique, mesure ou énergie) peut être plus naturel. Un exercice abstrait reste acceptable si le contexte ajouterait des détails artificiels. Dans tous les cas, les nombres, les unités et les hypothèses doivent rester cohérents et le scénario compréhensible pour l’élève.
+
+**Approche ludique et variété :** rendre les défis plaisants et stimulants avec un ton vivant, des choix concrets, des petites missions ou des situations à résoudre. Varier les façons d’interroger la notion (calculer, comparer, prédire, choisir une démarche ou repérer une erreur) au lieu de répéter le même exercice en changeant seulement les nombres. Le jeu et le décor doivent soutenir le raisonnement, rester compréhensibles et adaptés aux élèves, sans introduire d’informations inutiles ni rendre la réponse ambiguë.
 
 La mini-leçon précède la question. Elle peut être passée. Son format et sa progression sont définis dans [format-mini-lecons-v1.md](format-mini-lecons-v1.md).
 
