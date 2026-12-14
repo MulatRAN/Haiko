@@ -14,22 +14,22 @@ Le catalogue suit la hiérarchie **branche → notion → mini-leçon → défi*
 
 | Branche | Notions rattachées |
 |---|---|
-| Proportionnalité et calculs | Pourcentages et évolutions |
-| Algèbre | Équations et systèmes simples |
-| Représentations graphiques | Lecture et interprétation de graphiques |
-| Analyse | Suites numériques; dérivation et variations de fonctions |
+| Statistiques et organisation des données | Pourcentages, proportions et taux d’évolution |
+| Algèbre, équations et systèmes | Équations et systèmes du premier degré |
+| Fonctions et analyse | Lecture et interprétation de courbes; dérivation et variations de fonctions |
+| Suites numériques | Suites arithmétiques et géométriques |
 
-Cette répartition s’applique aux cinq notions retenues pour le lancement. Le lot pilote immédiat couvre trois d’entre elles : Pourcentages et évolutions, Suites numériques, et Dérivation et variations de fonctions.
+Cette répartition s’applique aux cinq notions retenues pour le lancement. Le lot pilote immédiat couvre trois d’entre elles : Pourcentages, proportions et taux d’évolution; Suites arithmétiques et géométriques; et Dérivation et variations de fonctions.
 
 ### Socle accessible à plusieurs niveaux et séries
 
-1. Pourcentages et évolutions
-2. Équations et systèmes simples
-3. Lecture et interprétation de graphiques
+1. Pourcentages, proportions et taux d’évolution
+2. Équations et systèmes du premier degré
+3. Lecture et interprétation de courbes
 
 ### Approfondissements prioritaires pour les terminales scientifiques
 
-4. Suites numériques
+4. Suites arithmétiques et géométriques
 5. Dérivation et variations de fonctions
 
 ## Périmètre
@@ -40,8 +40,8 @@ Les contenus des trois notions du socle pourront être déclinés selon les nive
 
 Le responsable du projet a retenu trois notions pour le premier lot :
 
-1. **Pourcentages et évolutions** — notion de socle;
-2. **Suites numériques** — approfondissement pour les terminales scientifiques;
+1. **Pourcentages, proportions et taux d’évolution** — notion de socle;
+2. **Suites arithmétiques et géométriques** — approfondissement pour les terminales scientifiques;
 3. **Dérivation et variations de fonctions** — approfondissement pour les terminales scientifiques.
 
 Le lot comprendra **5 mini-leçons par notion**, soit **15 mini-leçons**, et **5 défis par mini-leçon**, soit **75 défis** au total. Chaque mini-leçon respecte le format validé : 30 à 100 mots maximum, hors titre et formules. La répartition des défis entre choix multiple et réponse texte reste à préciser pendant la production.
