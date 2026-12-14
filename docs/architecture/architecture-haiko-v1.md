@@ -17,6 +17,7 @@ Cette note décrit l’architecture V1 retenue : composants, frontières de donn
 - **Médias :** fichiers dans Cloudflare R2; Supabase conserve leurs références et métadonnées, pas les fichiers.
 - **Accès aux médias :** décision du responsable le 11 décembre 2026 : seuls les utilisateurs connectés à l’application peuvent accéder aux médias. Elle remplace l’ancienne décision d’accès public.
 - **Règles métier :** une question par défi, mini-leçon associée, réponses à choix multiple ou texte, correction affichée après envoi, retentatives permises après échec comme après réussite, points attribués uniquement à la première réussite et réduits de 20 % par échec antérieur (cumulatif, plancher à zéro), égalités au même rang.
+- **Organisation du catalogue :** branche → notion → mini-leçon → défi. Les branches et rattachements des cinq notions de lancement sont consignés dans la décision de cadrage des notions.
 - **Décision du responsable (11/12/2026) :** l’application compare la réponse de l’utilisateur à la réponse attendue reçue avec le défi. Le serveur reste responsable de l’attribution des points.
 
 ## Architecture retenue
@@ -73,7 +74,8 @@ Le classement est calculé à partir des points enregistrés côté serveur, du 
 ## Modèle logique de référence
 
 - `profiles` : identifiant lié au compte Auth, pseudonyme public, avatar facultatif et préférences utiles. Ne jamais publier l’identifiant Auth ou l’adresse e-mail.
-- `notions` et `lessons` : contenu publié et liens entre notions et mini-leçons.
+- `branches` : catégories de premier niveau du catalogue; chaque notion est rattachée à une branche. Les noms retenus sont Proportionnalité et calculs, Algèbre, Représentations graphiques et Analyse.
+- `notions` et `lessons` : contenu publié; chaque notion dépend d’une branche et chaque mini-leçon (`lessons`) dépend d’une notion.
 - `challenges` : question, format, choix éventuels, notion, mini-leçon et réponse attendue transmise avec le défi démarré pour comparaison locale. L’application la cache seulement dans l’interface.
 - Paramètres de points : temps cible, règles de bonus et autres valeurs qui ne sont pas nécessaires à la correction locale; conservés côté serveur.
 - `attempts` : utilisateur, défi, numéro, heure de début serveur, réponse, résultat et heure de soumission. Unicité utilisateur/défi/numéro et clé idempotente par envoi.

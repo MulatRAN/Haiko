@@ -454,7 +454,8 @@ font-style: italic;
 <h2 id="modèle-logique-de-référence">Modèle logique de référence</h2>
 <ul>
 <li><code>profiles</code> : identifiant lié au compte Auth, pseudonyme public, avatar facultatif et préférences utiles. Ne jamais publier l’identifiant Auth ou l’adresse e-mail.</li>
-<li><code>notions</code> et <code>lessons</code> : contenu publié et liens entre notions et mini-leçons.</li>
+<li><code>branches</code> : catégories de premier niveau du catalogue : Proportionnalité et calculs, Algèbre, Représentations graphiques et Analyse.</li>
+<li><code>notions</code> et <code>lessons</code> : contenu publié; chaque notion dépend d’une branche et chaque mini-leçon (<code>lessons</code>) dépend d’une notion.</li>
 <li><code>challenges</code> : question, format, choix éventuels, notion, mini-leçon et réponse attendue transmise avec le défi démarré pour comparaison locale. L’application la cache seulement dans l’interface.</li>
 <li>Paramètres de points : temps cible, règles de bonus et autres valeurs qui ne sont pas nécessaires à la correction locale; conservés côté serveur.</li>
 <li><code>attempts</code> : utilisateur, défi, numéro, heure de début serveur, réponse, résultat et heure de soumission. Unicité utilisateur/défi/numéro et clé idempotente par envoi.</li>

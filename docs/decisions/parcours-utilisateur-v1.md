@@ -3,7 +3,7 @@
 **Tâche du backlog :** Définir le parcours utilisateur  
 **Références prises en compte :** cahier des charges V1.2 (7 décembre 2026) et backlog technique actualisé  
 **Statut du document :** Proposition de travail à relire et valider par l’équipe  
-**Périmètre :** première ouverture, création de compte/connexion, découverte des notions, mini-leçon avant chaque défi, réponse, résultat et explication, retour aux notions.
+**Périmètre :** première ouverture, création de compte/connexion, découverte du catalogue organisé par branche puis par notion, mini-leçon avant chaque défi, réponse, résultat et explication, retour au catalogue.
 
 ## Objectif
 
@@ -18,7 +18,7 @@ Décrire le chemin principal d’un utilisateur depuis le lancement de Haiko jus
 | 2b | Inscription/connexion Google | Choisit Google et suit le parcours du fournisseur | En cas de réussite, reprend la dernière notion consultée si elle existe; sinon ouvre le catalogue. En cas d’annulation ou d’échec, explique la situation et permet de réessayer ou de revenir. |
 | 2c | Connexion | Saisit ses identifiants ou choisit Google | En cas de réussite, reprend la dernière notion consultée si elle existe; sinon ouvre le catalogue. En cas d’échec, affiche un message et conserve un moyen de réessayer. |
 | 3a | Reprise de la dernière notion | Après connexion, si une notion a déjà été consultée, l’utilisateur arrive sur la vue de cette dernière notion | L’application retrouve la notion mémorisée pour le compte, conformément à REQ-010. Depuis cette vue, l’utilisateur peut consulter les défis associés ou revenir au catalogue. |
-| 3b | Premier accès au catalogue | Après connexion, si aucune notion n’a encore été consultée, l’utilisateur arrive au catalogue | Le catalogue affiche les notions disponibles et permet d’en choisir une. Le choix ouvre la vue de la notion. |
+| 3b | Premier accès au catalogue | Après connexion, si aucune notion n’a encore été consultée, l’utilisateur arrive au catalogue | Le catalogue affiche les branches, puis les notions disponibles dans la branche choisie. Le choix d’une notion ouvre sa vue. |
 | 4 | Vue d’une notion | Choisit un défi disponible | Présente les défis associés à la notion, sans présumer du volume ni d’un ordre de progression. Le choix du défi mène d’abord à sa mini-leçon. |
 | 5 | Mini-leçon | Consulte la courte leçon associée à la notion et au défi | Rappelle des éléments utiles pour la question, puis donne accès au défi. Son format, sa longueur, la possibilité de la passer et son affichage lors d’une nouvelle tentative restent à définir. La leçon ne doit pas donner directement la réponse, selon le critère du backlog. |
 | 6 | Défi | Lit une question unique et choisit une réponse ou saisit un texte, selon le format | Affiche les choix ou le champ de réponse ainsi qu’une action pour soumettre. Une seule question est présentée par défi. |
@@ -41,7 +41,7 @@ Décrire le chemin principal d’un utilisateur depuis le lancement de Haiko jus
 1. Accueil d’authentification : créer un compte, se connecter, accès e-mail et Google.
 2. Inscription e-mail.
 3. Connexion e-mail.
-4. Catalogue des notions.
+4. Catalogue des branches, puis des notions.
 5. Défis d’une notion.
 6. Mini-leçon associée au défi.
 7. Défi (gabarit choix multiple ou texte).
@@ -67,7 +67,7 @@ Les écrans de profil, de récupération de mot de passe, de classement et de pa
 **Critères de relecture :**
 
 - Après connexion, le parcours ouvre la dernière notion consultée si elle existe; sinon il ouvre le catalogue.
-- Le parcours va ensuite de la notion au choix d’un défi, puis à sa mini-leçon, à la réponse, au résultat/explication et au retour aux notions.
+- Le catalogue suit la hiérarchie branche → notion → mini-leçon → défi. Le parcours va ensuite de la notion au choix d’un défi, puis à sa mini-leçon, à la réponse, au résultat/explication et au retour au catalogue.
 - Les deux méthodes de compte du cahier (e-mail/mot de passe et Google) figurent dans le parcours.
 - Le défi est accessible depuis sa mini-leçon, conformément à VAL-001; le parcours ne présume pas les choix pédagogiques encore ouverts sur le format de cette leçon.
 - Les états d’erreur importants sont visibles et ne supposent pas de règles non décidées.

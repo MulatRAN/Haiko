@@ -5,6 +5,7 @@
 ## Format
 
 - Une mini-leçon est liée à une notion et peut servir à un ou plusieurs défis de cette notion.
+- Chaque mini-leçon reçoit un **niveau de difficulté** : **Facile**, **Intermédiaire** ou **Avancée**. Le niveau **Avancée** correspond au niveau Terminale. Ce champ indique la difficulté pédagogique, et non la série scolaire.
 - Elle comprend un titre, un rappel utile et une piste de démarche. Longueur : **30 à 100 mots maximum**, hors titre et formules. Employer des phrases simples; ne pas donner la réponse ni résoudre un exemple avec le contexte du défi.
 - Elle peut contenir zéro ou plusieurs images et vidéos. Les médias doivent aider à comprendre le rappel ou la notion.
 - L’utilisateur peut passer la mini-leçon et ouvrir directement un défi associé.
