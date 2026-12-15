@@ -1,7 +1,7 @@
 # Équivalences des réponses libres — V1
 
 **Tâche du backlog :** Définir les équivalences de réponses  
-**Statut :** Règles générales validées; listes par défi à compléter avec les contenus  
+**Statut :** Règles générales validées; équivalences des 22 défis texte du lot pilote complétées et validées le 15/12/2026  
 **Références :** REQ-007 du cahier des charges V1.2 et règles des défis V1
 
 ## Règles communes
@@ -21,13 +21,11 @@
 - **Acceptées :** `1`, `1,0`, `1.0`, `2/2`.
 - **Refusées :** `1/2`, `0,75`, réponse vide.
 
-## Liste à renseigner pour chaque défi texte
+## Lot pilote
 
-| ID du défi | Réponse attendue et unité | Acceptées | Refusées |
-|---|---|---|---|
-| À attribuer | À renseigner | Lister les formes valides selon les règles ci-dessus | Donner au moins un exemple plausible mais incorrect et une réponse vide si applicable |
+Les 22 défis à réponse texte du lot pilote précisent leurs formes acceptées, des exemples plausibles de réponses refusées et la réponse vide. Les unités et précisions sont renseignées lorsqu’elles s’appliquent. Ces listes figurent avec chaque défi dans l’onglet « Défis » du [classeur de contenus pilote](../contenues/Classeur_contenus_pilote.xlsx). Le lot, y compris ses réponses texte, a été relu et validé par toute l’équipe le 15 décembre 2026.
 
-Les règles communes sont établies. Le critère du backlog demandant une liste d’exemples acceptés et refusés pour **chaque** défi texte sera atteint lorsque les défis de contenu seront définis et que ces listes auront été complétées et validées par l’équipe pédagogique.
+Pour tout nouveau défi texte, conserver les règles communes ci-dessus et renseigner les mêmes champs dans son classeur de contenu.
 
 ## Source
 
