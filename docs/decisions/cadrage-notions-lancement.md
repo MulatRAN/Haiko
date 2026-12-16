@@ -55,6 +55,8 @@ Les personnes chargées de rédiger les contenus remettront leur travail dans **
 
 Les champs propres à un type de réponse restent vides lorsqu’ils ne s’appliquent pas. Les médias eux-mêmes sont remis séparément; le classeur contient leur référence.
 
+La correspondance détaillée des colonnes, les contrôles de cohérence, les règles de liaison et le moment de transmission des réponses attendues sont définis dans le [contrat d’intégration du classeur pilote](../contenues/contrat-import-contenus-v1.md).
+
 ## Sources et réserve
 
 La sélection s’appuie sur les répartitions annuelles du programme publiées par le ministère de l’Éducation nationale, notamment pour T10 et les terminales S, L et OSE. Les documents consultés portent sur 2024–2025 ; l’équipe pédagogique vérifiera leur adéquation avec les programmes actuellement appliqués avant la production des défis.
