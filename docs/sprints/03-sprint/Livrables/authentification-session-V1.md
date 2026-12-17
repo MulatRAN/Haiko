@@ -1,9 +1,9 @@
 # Haiko – Sprint 3 – Authentification et sessions (V1)
 
-**Statut :** livrable Sprint 3 conservé comme historique; référence de travail : [Authentification et sessions V1](../../../decisions/authentification-et-sessions-v1.md). Décisions validées par l’équipe le 17/12/2026  
+**Statut :** livrable Sprint 3 conservé comme historique; la décision du responsable du projet du 17/12/2026 sur la confirmation d’adresse remplace la proposition ci-dessous. Référence de travail : [Authentification et sessions V1](../../../decisions/authentification-et-sessions-v1.md).  
 **Date :** 16 décembre 2026  
 
-Haiko (React Native + Supabase Auth) propose deux méthodes d'authentification : la connexion par e-mail et mot de passe, ou par Google. La vérification de l'adresse e-mail est obligatoire avant l'accès au catalogue. La session reste active jusqu'à la déconnexion ou son expiration. Supabase gère les mots de passe et les jetons d'authentification ; l'application utilise `expo-secure-store` pour stocker la session de manière sécurisée.
+Haiko (React Native + Supabase Auth) propose deux méthodes d'authentification : la connexion par e-mail et mot de passe, ou par Google. Selon la décision amendée, la confirmation de l’adresse par e-mail n’est pas requise avant l’accès au catalogue. La session reste active jusqu'à la déconnexion ou son expiration. Supabase gère les mots de passe et les jetons d'authentification ; l'application utilise `expo-secure-store` pour stocker la session de manière sécurisée.
 
 ## 1. Décisions d'authentification
 
@@ -13,10 +13,10 @@ Haiko (React Native + Supabase Auth) propose deux méthodes d'authentification :
 - Mot de passe masqué par défaut.
 - Vérification côté application et côté Supabase.
 
-### A2. Vérification e-mail
-- Vérification obligatoire avant l'accès au catalogue.
-- Écran « Vérifiez votre boîte mail » après inscription.
-- Possibilité de renvoyer l'e-mail avec limitation de fréquence.
+### A2. Confirmation de l’adresse e-mail
+- L’inscription par e-mail ne demande pas de confirmation par lien.
+- Après inscription réussie, ouvrir une session et permettre l’accès au catalogue.
+- L’adresse saisie n’est pas considérée comme une preuve de propriété.
 - Google : adresse considérée comme vérifiée si confirmée par Supabase.
 
 ### A3. Réinitialisation du mot de passe
@@ -60,7 +60,6 @@ Haiko (React Native + Supabase Auth) propose deux méthodes d'authentification :
 | Mot de passe inférieur à 8 caractères | Refus de l'inscription |
 | Mot de passe incorrect | Échec de connexion |
 | E-mail déjà utilisé | Message neutre |
-| E-mail non vérifié | Demande de vérification |
 | Problème réseau ou Google | Message et possibilité de réessayer |
 | Session expirée ou révoquée | Retour à la connexion |
 
@@ -83,9 +82,9 @@ Haiko (React Native + Supabase Auth) propose deux méthodes d'authentification :
 
 | ID | Scénario | Résultat attendu |
 |---|---|---|
-| AUTH-01 | Inscription valide | Compte créé et e-mail envoyé |
+| AUTH-01 | Inscription valide | Compte créé, session ouverte et accès au catalogue sans e-mail de confirmation |
 | AUTH-02 | E-mail invalide ou mot de passe de 7 caractères | Inscription refusée |
-| AUTH-03 | Vérification de l'e-mail | Accès au catalogue |
+| AUTH-03 | Inscription avec une adresse non confirmée | Accès au catalogue autorisé; aucun e-mail de confirmation n’est requis |
 | AUTH-04 | Connexion e-mail valide | Accès au compte |
 | AUTH-05 | Mot de passe incorrect | Message d'erreur |
 | AUTH-06 | Connexion Google | Accès au compte |
