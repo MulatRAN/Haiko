@@ -1,6 +1,6 @@
 {
-  "publication": false,
-  "version": "Pilote — défis en contexte",
+  "publication": true,
+  "version": "Lot pilote final — contenus en contexte",
   "mini_lecons": [
     {
       "ID leçon": "LE-PER-01",
@@ -11,7 +11,7 @@
       "Rappel utile": "Une proportion compare une partie à un total. Si 3 cases sur 12 sont bleues, la proportion de cases bleues est 3 sur 12. Cela fait un quart, soit 25 %.",
       "Piste de démarche": "Repère le total. Divise la partie par ce total, puis multiplie par 100. Vérifie que ton pourcentage est compris entre 0 et 100.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -24,7 +24,7 @@
       "Rappel utile": "Un pourcentage indique une part sur 100. Par exemple, 20 % signifie 20 sur 100. Pour calculer 20 % de 80, on fait 80 × 20 ÷ 100. On obtient 16.",
       "Piste de démarche": "Multiplie la quantité de départ par le nombre écrit devant le signe %, puis divise par 100. Garde l’unité de départ.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -37,7 +37,7 @@
       "Rappel utile": "Le taux d’évolution mesure le changement par rapport à la valeur de départ. Passer de 50 à 60, c’est gagner 10 sur 50. La hausse est donc de 20 %.",
       "Piste de démarche": "Calcule la différence entre la valeur finale et la valeur initiale. Divise cette différence par la valeur initiale non nulle, puis multiplie par 100. Un résultat négatif indique une baisse.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -50,7 +50,7 @@
       "Rappel utile": "Avec une remise de 15 %, il reste 85 % du prix à payer. On multiplie donc le prix par 0,85. Après une hausse de 15 %, on le multiplie par 1,15.",
       "Piste de démarche": "Pars de 100 %. Retire le taux pour une baisse ou ajoute-le pour une hausse. Divise le nombre obtenu par 100 pour trouver le multiplicateur.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -63,7 +63,7 @@
       "Rappel utile": "Le deuxième changement s’applique au nouveau prix. Une hausse de 10 % suivie d’une baisse de 10 % transforme 100 en 110, puis 110 en 99. Au total, le prix baisse de 1 %.",
       "Piste de démarche": "Essaie avec un prix de départ de 100. Applique les deux changements dans l’ordre. La différence entre ton prix final et 100 donne le taux global en pourcentage.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -76,7 +76,7 @@
       "Rappel utile": "Une suite arithmétique est une liste de nombres où l’on ajoute toujours le même nombre pour passer au suivant. Dans 2, 7, 12, on ajoute 5. Ce nombre fixe s’appelle la raison.",
       "Piste de démarche": "Calcule le deuxième nombre moins le premier, puis le troisième moins le deuxième. Compare les écarts. Une raison négative fait diminuer la suite.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -89,7 +89,7 @@
       "Rappel utile": "Dans une suite arithmétique, chaque nombre est un terme. Sa place s’appelle son rang. Pour passer du rang 1 au rang 4, on ajoute la raison trois fois.",
       "Piste de démarche": "Soustrais le rang de départ du rang d’arrivée. Multiplie ce nombre de passages par la raison. Ajoute le résultat au terme de départ.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -102,7 +102,7 @@
       "Rappel utile": "Pour additionner des termes consécutifs d’une suite arithmétique, on peut utiliser leur moyenne. Elle vaut la moitié de la somme du premier et du dernier terme.",
       "Piste de démarche": "Additionne les deux extrêmes et divise par deux. Multiplie ensuite cette moyenne par le nombre de termes. Pour 2, 4, 6, la moyenne vaut 4 et le total vaut 12.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -115,7 +115,7 @@
       "Rappel utile": "Dans une suite géométrique, on multiplie toujours par le même nombre pour passer au terme suivant. Ce nombre s’appelle la raison. Dans 2, 6, 18, on multiplie chaque fois par 3.",
       "Piste de démarche": "Divise chaque terme par le précédent quand celui-ci est différent de zéro. Vérifie que tu retrouves le même nombre à chaque étape.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -128,7 +128,7 @@
       "Rappel utile": "Dans une suite géométrique, chaque étape utilise le même multiplicateur. En partant de 2 et en multipliant par 3, on obtient 2, 6, 18. Le troisième terme vaut 18. La somme des trois termes vaut 26.",
       "Piste de démarche": "Repère ce qu’on te demande. Pour un seul terme, compte les passages depuis le départ. Pour un total, additionne tous les termes demandés.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -141,7 +141,7 @@
       "Rappel utile": "La dérivée donne la pente de la courbe. La dérivée de x³ est 3x². Celle de x² est 2x. Celle de x est 1. La dérivée d’un nombre seul est zéro.",
       "Piste de démarche": "Dérive chaque terme séparément. Garde son signe et son coefficient. Par exemple, la dérivée de −7x² est −7 × 2x, soit −14x.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -154,7 +154,7 @@
       "Rappel utile": "La position indique où se trouve un objet. Sa dérivée donne sa vitesse à un instant précis. Si la position est s(t) = t², la vitesse est s′(t) = 2t.",
       "Piste de démarche": "Dérive d’abord la formule de la position. Remplace ensuite t dans la dérivée par le temps demandé. Avec des mètres et des secondes, la vitesse s’exprime en m/s.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -167,7 +167,7 @@
       "Rappel utile": "Lis la courbe de gauche à droite. Quand la dérivée est positive, la courbe monte. Quand elle est négative, la courbe descend. Une dérivée nulle indique une tangente horizontale.",
       "Piste de démarche": "Pour un polynôme, cherche les valeurs où la dérivée s’annule. Elles découpent l’intervalle en plusieurs parties. Choisis un nombre dans chaque partie et vérifie le signe de la dérivée.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -180,7 +180,7 @@
       "Rappel utile": "Un sommet est un maximum local. La courbe monte puis descend. Un creux est un minimum local. La courbe descend puis remonte. Une pente nulle à elle seule ne suffit pas pour conclure.",
       "Piste de démarche": "Regarde le signe de la dérivée juste avant et juste après le point. De positif à négatif, tu as un sommet. De négatif à positif, tu as un creux.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -193,7 +193,7 @@
       "Rappel utile": "Le point le plus haut peut se trouver au début, à la fin ou entre les deux. Si la hauteur est donnée par une fonction dérivable, un sommet intérieur a une pente nulle.",
       "Piste de démarche": "Cherche les instants où la dérivée vaut zéro dans l’intervalle. Calcule la hauteur à ces instants et aux deux extrémités. Compare les hauteurs et garde la plus grande.",
       "Références média": "",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     }
@@ -215,7 +215,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -235,7 +235,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -255,7 +255,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -275,7 +275,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -295,7 +295,7 @@
       "Formes refusées (texte)": "35 | 40",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -315,7 +315,7 @@
       "Formes refusées (texte)": "",
       "Unité": "élèves",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -335,7 +335,7 @@
       "Formes refusées (texte)": "",
       "Unité": "élèves",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -355,7 +355,7 @@
       "Formes refusées (texte)": "",
       "Unité": "élèves",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -375,7 +375,7 @@
       "Formes refusées (texte)": "",
       "Unité": "places",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -395,7 +395,7 @@
       "Formes refusées (texte)": "13.5 | 150",
       "Unité": "élèves",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -415,7 +415,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -435,7 +435,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -455,7 +455,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -475,7 +475,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -495,7 +495,7 @@
       "Formes refusées (texte)": "21.2 | 35",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -515,7 +515,7 @@
       "Formes refusées (texte)": "",
       "Unité": "Ar",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -535,7 +535,7 @@
       "Formes refusées (texte)": "",
       "Unité": "Ar",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -555,7 +555,7 @@
       "Formes refusées (texte)": "",
       "Unité": "Ar",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -575,7 +575,7 @@
       "Formes refusées (texte)": "",
       "Unité": "Ar",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -595,7 +595,7 @@
       "Formes refusées (texte)": "17000 | 8000",
       "Unité": "Ar",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -615,7 +615,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -635,7 +635,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -655,7 +655,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -675,7 +675,7 @@
       "Formes refusées (texte)": "",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -695,7 +695,7 @@
       "Formes refusées (texte)": "25 | 0",
       "Unité": "%",
       "Précision requise": "au dixième de point",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Statistiques et organisation des données"
     },
@@ -715,7 +715,7 @@
       "Formes refusées (texte)": "",
       "Unité": "milliers d’ariary",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -735,7 +735,7 @@
       "Formes refusées (texte)": "",
       "Unité": "points",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -755,7 +755,7 @@
       "Formes refusées (texte)": "",
       "Unité": "paniers",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -775,7 +775,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -795,7 +795,7 @@
       "Formes refusées (texte)": "12 | 4",
       "Unité": "milliers d’ariary par semaine",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -815,7 +815,7 @@
       "Formes refusées (texte)": "",
       "Unité": "milliers d’ariary",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -835,7 +835,7 @@
       "Formes refusées (texte)": "",
       "Unité": "milliers d’ariary",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -855,7 +855,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -875,7 +875,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -895,7 +895,7 @@
       "Formes refusées (texte)": "34 | 40",
       "Unité": "milliers d’ariary",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -915,7 +915,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -935,7 +935,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -955,7 +955,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -975,7 +975,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -995,7 +995,7 @@
       "Formes refusées (texte)": "60 | 95",
       "Unité": "affiches",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1015,7 +1015,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1035,7 +1035,7 @@
       "Formes refusées (texte)": "",
       "Unité": "vues",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1055,7 +1055,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1075,7 +1075,7 @@
       "Formes refusées (texte)": "0.5 | 6",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1095,7 +1095,7 @@
       "Formes refusées (texte)": "0.5 | 7",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1115,7 +1115,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1135,7 +1135,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1155,7 +1155,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1175,7 +1175,7 @@
       "Formes refusées (texte)": "48 | 42",
       "Unité": "jetons",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1195,7 +1195,7 @@
       "Formes refusées (texte)": "28 | 21",
       "Unité": "poussins",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Suites numériques"
     },
@@ -1215,7 +1215,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1235,7 +1235,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1255,7 +1255,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1275,7 +1275,7 @@
       "Formes refusées (texte)": "3x² − 5x + 2 | x² − 10x + 2",
       "Unité": "millivolts par seconde",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1295,7 +1295,7 @@
       "Formes refusées (texte)": "3t² − 6t + 2 | t³ − 12t + 2",
       "Unité": "mètres par seconde",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1315,7 +1315,7 @@
       "Formes refusées (texte)": "",
       "Unité": "m/s",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1335,7 +1335,7 @@
       "Formes refusées (texte)": "",
       "Unité": "m/s",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1355,7 +1355,7 @@
       "Formes refusées (texte)": "",
       "Unité": "m/s",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1375,7 +1375,7 @@
       "Formes refusées (texte)": "11 | 17",
       "Unité": "mètres par seconde",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1395,7 +1395,7 @@
       "Formes refusées (texte)": "13 | 20",
       "Unité": "mètres par seconde",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1415,7 +1415,7 @@
       "Formes refusées (texte)": "",
       "Unité": "minutes",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1435,7 +1435,7 @@
       "Formes refusées (texte)": "",
       "Unité": "minutes",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1455,7 +1455,7 @@
       "Formes refusées (texte)": "",
       "Unité": "secondes",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1475,7 +1475,7 @@
       "Formes refusées (texte)": "2 | 4",
       "Unité": "minute",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1495,7 +1495,7 @@
       "Formes refusées (texte)": "6 | 8",
       "Unité": "minute",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1515,7 +1515,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1535,7 +1535,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1555,7 +1555,7 @@
       "Formes refusées (texte)": "",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1575,7 +1575,7 @@
       "Formes refusées (texte)": "maximum local | aucun extremum local",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1595,7 +1595,7 @@
       "Formes refusées (texte)": "maximum local | aucun extremum local",
       "Unité": "",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1615,7 +1615,7 @@
       "Formes refusées (texte)": "",
       "Unité": "mètres",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1635,7 +1635,7 @@
       "Formes refusées (texte)": "",
       "Unité": "mètres",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1655,7 +1655,7 @@
       "Formes refusées (texte)": "",
       "Unité": "mètres",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1675,7 +1675,7 @@
       "Formes refusées (texte)": "6 | 12",
       "Unité": "mètres",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     },
@@ -1695,7 +1695,7 @@
       "Formes refusées (texte)": "3.5 | 12",
       "Unité": "mètres",
       "Précision requise": "valeur exacte",
-      "Statut": "En relecture",
+      "Statut": "Validé",
       "Relecture / commentaires": "",
       "Branche": "Fonctions et analyse"
     }

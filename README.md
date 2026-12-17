@@ -1,4 +1,11 @@
-# Welcome to your Expo app 👋
+# Haiko
+
+## Liens de travail
+
+- [Tableau Trello de Haiko](https://trello.com/b/AlLYcSJI/haiko) pour consulter les tâches et suivre leur avancement.
+- [Classeur Google Sheets de Haiko](https://docs.google.com/spreadsheets/d/16nETCYpmLvjgsmA5kUd3N7zoH6-fqwXaLC1yWCJ88aA/edit?gid=1534684771#gid=1534684771) pour ouvrir directement l’onglet partagé.
+
+## Application mobile
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
