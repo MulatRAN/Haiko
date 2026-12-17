@@ -1,6 +1,8 @@
 # Contrat d’intégration du classeur de contenus pilote — V1
 
-**Statut :** proposition technique à valider par l’équipe
+**Statut :** référence de travail issue du sprint 3; validation collective à consigner
+
+**Livrable de sprint associé :** [parcours, saisie et scénarios d’acceptation](../sprints/03-sprint/Livrables/parcours-ecrans-et-acceptation-v1.md)
 
 **Inspection du classeur partagé :** 16 décembre 2026
 

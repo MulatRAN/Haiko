@@ -134,3 +134,12 @@ Le cahier des charges V1.2 décrit quatre développeurs full-stack. Le responsab
 - [Vérification des jetons JWT Supabase](https://supabase.com/docs/guides/auth/jwts).
 - [Accès à un bucket R2 depuis un Worker](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/).
 - [URLs pré-signées R2 et limites d’un lien porteur](https://developers.cloudflare.com/r2/api/s3/presigned-urls/).
+## Références fonctionnelles du sprint 3
+
+Les propositions détaillées pour les parcours de compte, la navigation du catalogue, la saisie et les erreurs réseau sont maintenues dans des références fonctionnelles distinctes. Elles complètent cette architecture sans modifier rétroactivement son statut validé le 11 décembre 2026; leur validation collective reste à consigner :
+
+- [Authentification et sessions V1](../decisions/authentification-et-sessions-v1.md)
+- [Catalogue et navigation pédagogique V1](../decisions/catalogue-et-navigation-v1.md)
+- [Saisie et réseau V1](../decisions/saisie-et-reseau-v1.md)
+- [Parcours d’écran et scénarios d’acceptation V1](../maquettes/parcours-ecrans-acceptation-v1.md)
+- [Livrables du sprint 3](../sprints/03-sprint/Plan_sprint_03.md)

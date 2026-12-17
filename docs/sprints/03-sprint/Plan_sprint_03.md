@@ -1,6 +1,6 @@
-# Sprint 3 — proposition de cadrage
+# Sprint 3 — cadrage et suivi
 
-**État :** proposition à valider  
+**État :** livrables produits; validation collective et capacité/dates à confirmer  
 **Préparée le :** 15 décembre 2026
 
 ## Objectif proposé
@@ -11,7 +11,7 @@ Préparer l’intégration du lot pilote dans l’application Android en fixant 
 
 - Les cinq tâches du sprint 2 sont marquées terminées. Le lot pilote validé par l’équipe comprend 3 notions, 15 mini-leçons et 75 défis.
 - L’architecture V1 et le parcours utilisateur sont documentés. L’application Android doit utiliser React Native et Supabase. Le catalogue est réservé aux utilisateurs connectés. La mini-leçon précède le défi; la correction et l’explication apparaissent après l’envoi.
-- Le backlog de référence marque la production de contenu comme terminée. La tâche d’affichage de la mini-leçon reste « À faire ». Plusieurs tâches d’authentification, de navigation et de défi n’ont pas de statut renseigné; leur avancement réel est donc à confirmer.
+- Photo du backlog consultée lors du cadrage initial (15 décembre) : la production de contenu est terminée; l’affichage de la mini-leçon est « À faire »; plusieurs tâches d’authentification, de navigation et de défi n’ont pas de statut. Le suivi ci-dessous reflète l’avancement Sprint 3 communiqué le 17 décembre.
 - Le cahier des charges donne, à titre indicatif, la période du **21 décembre 2026 au 3 janvier 2027** pour la conception technique et l’interface.
 
 ## Période et capacité
@@ -20,7 +20,19 @@ Préparer l’intégration du lot pilote dans l’application Android en fixant 
 
 La capacité annoncée dans le cahier des charges est d’environ 24 heures par semaine et par membre, pour 120 heures par semaine. Le backlog du sprint 2 indique quatre développeurs et une personne responsable du projet, tandis que la note d’architecture actualisée le 9 décembre indique cinq développeurs. Il faut confirmer l’effectif et la capacité réellement disponibles avant de s’engager sur le périmètre.
 
-## Tâches proposées
+## Suivi au 17 décembre 2026
+
+D’après le responsable du projet, les tâches 1 à 4 sont terminées. Le parcours d’écran et ses scénarios sont rédigés; la relecture collective de la tâche 5 reste à consigner. Les livrables et références de travail sont reliés ci-dessous. Le plan initial n’atteste pas encore la confirmation des responsables, de la capacité ou des dates.
+
+| Tâche | État de suivi | Référence de travail |
+|---|---|---|
+| 1. Contrat d’intégration du classeur pilote | Terminée selon le responsable; validation collective à consigner | [Contrat d’import V1](../../contenues/contrat-import-contenus-v1.md) |
+| 2. Authentification et session | Terminée selon le responsable; validation collective à consigner | [Authentification et sessions V1](../../decisions/authentification-et-sessions-v1.md) |
+| 3. Catalogue et navigation pédagogique | Terminée selon le responsable; validation collective à consigner | [Catalogue et navigation V1](../../decisions/catalogue-et-navigation-v1.md) |
+| 4. Saisie, réseau et hors ligne | Terminée selon le responsable; validation collective à consigner | [Saisie et réseau V1](../../decisions/saisie-et-reseau-v1.md) |
+| 5. Parcours d’écran et scénarios d’acceptation | Livrable rédigé; relecture collective encore attendue | [Référence de parcours et d’acceptation](../../maquettes/parcours-ecrans-acceptation-v1.md) |
+
+## Périmètre du sprint (cadrage initial)
 
 | Ordre | Tâche | Description | Taille indicative | Responsable | Dépendances | Critère de réussite |
 |---|---|---|---|---|---|---|
@@ -43,10 +55,14 @@ Le sprint suivant pourra mettre en œuvre le premier parcours de bout en bout : 
 
 ## Références
 
-- [Backlog technique](../../Haiko_code/docs/backlog_tech.xlsx)
-- [Cahier des charges](../../Haiko_code/docs/cahier%20de%20charges/Cahier_des_charges_Haiko.pdf)
-- [Architecture technique V1](../../Haiko_code/docs/architecture/architecture-haiko-v1.md)
-- [Parcours utilisateur V1](../../Haiko_code/docs/decisions/parcours-utilisateur-v1.md)
-- [Format des mini-leçons](../../Haiko_code/docs/decisions/format-mini-lecons-v1.md)
-- [Règles des défis](../../Haiko_code/docs/decisions/regles-defis-v1.md)
-- [Validation du lot pilote](../../Haiko_code/docs/revues/validation-contenus-pilote-2026-12-15.md)
+- [Backlog technique](../../backlog_tech.xlsx)
+- [Cahier des charges](../../cahier%20de%20charges/Cahier_des_charges_Haiko.pdf)
+- [Architecture technique V1](../../architecture/architecture-haiko-v1.md)
+- [Parcours utilisateur V1](../../decisions/parcours-utilisateur-v1.md)
+- [Format des mini-leçons](../../decisions/format-mini-lecons-v1.md)
+- [Règles des défis](../../decisions/regles-defis-v1.md)
+- [Validation du lot pilote](../../revues/validation-contenus-pilote-2026-12-15.md)
+- [Authentification et sessions V1](../../decisions/authentification-et-sessions-v1.md)
+- [Catalogue et navigation V1](../../decisions/catalogue-et-navigation-v1.md)
+- [Saisie et réseau V1](../../decisions/saisie-et-reseau-v1.md)
+- [Parcours d’écran et acceptation V1](../../maquettes/parcours-ecrans-acceptation-v1.md)
