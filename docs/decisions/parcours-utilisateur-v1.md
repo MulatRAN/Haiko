@@ -2,7 +2,7 @@
 
 **Tâche du backlog :** Définir le parcours utilisateur  
 **Références prises en compte :** cahier des charges V1.2 (7 décembre 2026) et backlog technique actualisé  
-**Statut du document :** référence de travail consolidée au sprint 3; validation collective à consigner  
+**Statut du document :** décisions validées par l’équipe (confirmation du responsable du projet, 17 décembre 2026); les détails d’interface encore ouverts sont listés ci-dessous
 **Périmètre :** première ouverture, création de compte/connexion, découverte du catalogue organisé par branche puis par notion, mini-leçon avant chaque défi, réponse, résultat et explication, retour au catalogue.
 
 ## Objectif
@@ -49,18 +49,18 @@ Décrire le chemin principal d’un utilisateur depuis le lancement de Haiko jus
 
 Les écrans de profil, de récupération de mot de passe, de classement et de paramètres ne sont pas détaillés ici, car leurs comportements et données visibles nécessitent des décisions distinctes. Leur place dans la navigation globale devra être revue lors des maquettes.
 
-## Points à confirmer ou hors périmètre
+## Paramètres à finaliser ou hors périmètre
 
 1. **Compte et profil :** les règles d’authentification proposées sont dans [Authentification et sessions V1](authentification-et-sessions-v1.md). Restent à préciser le nom d’affichage, la place du profil, la liaison Google quand une adresse correspond à un compte existant et les services opérationnels listés dans cette référence.
-2. **Entrée dans un défi et progression :** la sélection libre, le défi suivant proposé, la reprise et les retentatives sont décrits dans [Catalogue et navigation pédagogique V1](catalogue-et-navigation-v1.md). La relecture collective reste à consigner.
+2. **Entrée dans un défi et progression :** la sélection libre, le défi suivant proposé, la reprise et les retentatives sont décrits dans [Catalogue et navigation pédagogique V1](catalogue-et-navigation-v1.md). Les décisions de navigation ont été validées par l’équipe; les détails de maquette restent à suivre.
 3. **Résultat, points et classement :** les transitions juste/faux sont définies dans le parcours du sprint 3. L’emplacement du score et du lien vers le classement reste à décider; les règles de calcul et de classement sont dans [Points et classement V1](points-classement-v1.md).
-4. **Réseau et hors ligne :** les envois idempotents, reprises et contenus conservés sont décrits dans [Saisie et réseau V1](saisie-et-reseau-v1.md). La validation collective des choix reste en attente.
+4. **Réseau et hors ligne :** les envois idempotents, reprises et contenus conservés sont décrits dans [Saisie et réseau V1](saisie-et-reseau-v1.md). Les choix sont validés; les paramètres de reprise se vérifient lors de l’implémentation.
 5. **Mini-leçon :** son contenu et sa structure restent liés à la référence [Format des mini-leçons V1](format-mini-lecons-v1.md). Le parcours du sprint 3 précise quand la proposer, comment la passer et quand la reproposer.
 6. **Accueil et profil public :** la nécessité d’un écran distinct après connexion, les commandes visibles au profil et les champs affichés au classement restent hors du périmètre décidé ici.
 
 ## Dépendances et critères de relecture
 
-**Dépendances connues :** cadrage des notions au lancement (terminé; décision du 7 décembre 2026); règles des défis et équivalences des réponses; format des mini-leçons; références de Sprint 3 sur l’authentification, la navigation et le réseau, encore à valider collectivement.
+**Dépendances connues :** cadrage des notions au lancement (terminé; décision du 7 décembre 2026); règles des défis et équivalences des réponses; format des mini-leçons; références de Sprint 3 sur l’authentification, la navigation et le réseau, validées par l’équipe le 17 décembre 2026.
 
 **Critères de relecture :**
 
@@ -69,11 +69,11 @@ Les écrans de profil, de récupération de mot de passe, de classement et de pa
 - Les deux méthodes de compte du cahier (e-mail/mot de passe et Google) figurent dans le parcours.
 - La mini-leçon associée précède chaque défi et peut être passée; son contenu éditorial suit la référence de format dédiée.
 - Les états d’erreur importants sont visibles et ne supposent pas de règles non décidées.
-- L’équipe répond aux décisions ouvertes ci-dessus ou les accepte explicitement comme hors périmètre avant de marquer la tâche terminée.
+- Les décisions de parcours ont été confirmées par l’équipe le 17 décembre 2026; les détails et reports restants sont suivis comme paramètres d’implémentation.
 
 ## Références fonctionnelles issues du sprint 3
 
-Les décisions de travail sur les comptes, la navigation et le réseau sont détaillées dans les références suivantes; elles restent à confirmer par l’équipe :
+Les décisions validées sur les comptes, la navigation et le réseau sont détaillées dans les références suivantes :
 
 - [Authentification et sessions V1](authentification-et-sessions-v1.md)
 - [Catalogue et navigation pédagogique V1](catalogue-et-navigation-v1.md)

@@ -1,10 +1,10 @@
 # Saisie des réponses et gestion du réseau — V1
 
-**Statut :** décisions proposées, issues du sprint 3; validation collective à consigner  
+**Statut :** décisions validées par l’équipe (confirmation du responsable du projet, 17 décembre 2026)
 **Source de travail :** [livrable Sprint 3 — saisie, envoi et hors réseau](../sprints/03-sprint/Livrables/saisie-reseau-hors-ligne-v1.md)  
 **Périmètre pilote :** 53 QCM à trois choix et 22 défis texte, dont 20 numériques ou à cases et 2 réponses en mots.
 
-## Décisions proposées pour la saisie
+## Décisions retenues pour la saisie
 
 - Déterminer le mode de saisie à l’import. Le QCM comporte trois choix; sélectionner une option ne l’envoie pas.
 - Pour les réponses numériques et expressions à cases, utiliser un pavé intégré avec chiffres, virgule, barre de fraction, signe moins et effacement. Les deux réponses en mots utilisent le clavier Android sans autocorrection.
@@ -41,8 +41,8 @@ Les scénarios SAI-01 à SAI-10 du [livrable de sprint](../sprints/03-sprint/Liv
 
 ## Points à confirmer
 
-La revue doit confirmer le périmètre exact du pavé pour les 20 défis concernés, les délais de reprise automatique, la conservation des contenus et envois en attente à la déconnexion, ainsi que les reports. Consigner les éventuels reports avec responsable et échéance.
+Les choix de saisie et de reprise sont validés. Avant recette, vérifier que le pavé couvre les 20 défis concernés et que l’implémentation respecte les délais de reprise, la conservation et les reports documentés.
 
 ## Historique et liens
 
-Ce document devient la référence de travail pour la saisie et les états réseau. Le livrable de sprint est conservé comme trace. L’architecture décrit les responsabilités client/serveur; le catalogue et la progression sont définis dans [Catalogue et navigation V1](catalogue-et-navigation-v1.md).
+Ce document est la référence validée pour la saisie et les états réseau. Le livrable de sprint est conservé comme trace. L’architecture décrit les responsabilités client/serveur; le catalogue et la progression sont définis dans [Catalogue et navigation V1](catalogue-et-navigation-v1.md).

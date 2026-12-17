@@ -1,10 +1,10 @@
 # Catalogue et navigation pédagogique — V1
 
-**Statut :** décisions proposées, issues du sprint 3; validation collective à consigner  
+**Statut :** décisions validées par l’équipe (confirmation du responsable du projet, 17 décembre 2026)
 **Source de travail :** [livrable Sprint 3 — catalogue et navigation](../sprints/03-sprint/Livrables/catalogue-navigation-v1.md)  
 **Données de référence :** [contrat d’intégration du classeur pilote](../contenues/contrat-import-contenus-v1.md) et [lot pilote validé](../revues/validation-contenus-pilote-2026-12-15.md).
 
-## Décisions proposées
+## Décisions retenues
 
 - Organiser la navigation selon **branche → notion → mini-leçon → défi**. Le catalogue est réservé aux utilisateurs connectés.
 - Afficher les branches qui ont du contenu publié, puis les notions de la branche choisie. Masquer une branche sans notion publiée; une notion sans défi publié est visible comme indisponible et n’est pas lançable.
@@ -21,10 +21,10 @@
 
 Les six scénarios NAV du [livrable de sprint](../sprints/03-sprint/Livrables/catalogue-navigation-v1.md) servent de base de recette : reprise de la notion, progression, passage de la leçon, premier échec, suite après réussite et reprise réseau.
 
-## Points à confirmer
+## Détails d’interface à finaliser
 
-La revue collective doit confirmer les libellés et états de progression, le parcours de reprise à la connexion et la règle de répétition de la mini-leçon après échec. Les éventuels reports sont inscrits avec un responsable et une échéance.
+Les décisions de navigation sont validées. Les libellés exacts et leur correspondance avec les maquettes se figent lors de la mise en œuvre; tout report déjà convenu garde son responsable et son échéance.
 
 ## Historique et liens
 
-Ce document devient la référence de travail pour le catalogue et la navigation pédagogique. Le livrable de sprint est conservé comme trace. Le parcours général de connexion aux écrans de défi figure dans [Parcours utilisateur V1](parcours-utilisateur-v1.md); les écrans et scénarios bout en bout sont dans [Parcours d’écran et acceptation V1](../maquettes/parcours-ecrans-acceptation-v1.md).
+Ce document est la référence validée pour le catalogue et la navigation pédagogique. Le livrable de sprint est conservé comme trace. Le parcours général de connexion aux écrans de défi figure dans [Parcours utilisateur V1](parcours-utilisateur-v1.md); les écrans et scénarios bout en bout sont dans [Parcours d’écran et acceptation V1](../maquettes/parcours-ecrans-acceptation-v1.md).

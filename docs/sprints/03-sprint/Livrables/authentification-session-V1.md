@@ -1,6 +1,6 @@
 # Haiko – Sprint 3 – Authentification et sessions (V1)
 
-**Statut :** livrable Sprint 3 conservé comme historique; référence de travail : [Authentification et sessions V1](../../../decisions/authentification-et-sessions-v1.md). Validation collective à consigner  
+**Statut :** livrable Sprint 3 conservé comme historique; référence de travail : [Authentification et sessions V1](../../../decisions/authentification-et-sessions-v1.md). Décisions validées par l’équipe le 17/12/2026  
 **Date :** 16 décembre 2026  
 
 Haiko (React Native + Supabase Auth) propose deux méthodes d'authentification : la connexion par e-mail et mot de passe, ou par Google. La vérification de l'adresse e-mail est obligatoire avant l'accès au catalogue. La session reste active jusqu'à la déconnexion ou son expiration. Supabase gère les mots de passe et les jetons d'authentification ; l'application utilise `expo-secure-store` pour stocker la session de manière sécurisée.

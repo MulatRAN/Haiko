@@ -1,7 +1,7 @@
 # Sprint 3 — Parcours d’écran et scénarios d’acceptation V1
 
 **Tâche :** Valider le parcours d’écran et préparer les scénarios d’acceptation  
-**État :** livrable Sprint 3 conservé comme historique; référence de travail : [Parcours d’écran et scénarios d’acceptation V1](../../../maquettes/parcours-ecrans-acceptation-v1.md). Validation collective à consigner  
+**État :** livrable Sprint 3 conservé comme historique; référence de travail : [Parcours d’écran et scénarios d’acceptation V1](../../../maquettes/parcours-ecrans-acceptation-v1.md). Décisions fonctionnelles validées par l’équipe le 17/12/2026  
 **Date :** 17 décembre 2026
 
 ## Objectif et périmètre

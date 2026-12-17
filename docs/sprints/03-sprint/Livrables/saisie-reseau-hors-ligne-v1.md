@@ -1,6 +1,6 @@
 # Haiko – Sprint 3 – Saisie, envoi et cas hors réseau (V1)
 
-**Statut :** livrable Sprint 3 conservé comme historique; référence de travail : [Saisie et réseau V1](../../../decisions/saisie-et-reseau-v1.md). Validation collective à consigner  
+**Statut :** livrable Sprint 3 conservé comme historique; référence de travail : [Saisie et réseau V1](../../../decisions/saisie-et-reseau-v1.md). Décisions validées par l’équipe le 17/12/2026  
 **Date :** 16 décembre 2026
 
 L'élève répond aux 22 défis texte du pilote avec un pavé intégré à Haiko, adapté à chaque défi. La réponse part uniquement sur « Valider », avec une clé unique qui empêche tout doublon. En cas de coupure, la réponse est gardée et renvoyée. Les contenus déjà ouverts restent consultables hors ligne. Ce document complète `authentification-session-v1.md` et `catalogue-navigation-v1.md`.

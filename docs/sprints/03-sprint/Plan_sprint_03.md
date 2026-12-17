@@ -1,6 +1,6 @@
 # Sprint 3 — cadrage et suivi
 
-**État :** livrables produits; validation collective et capacité/dates à confirmer  
+**État :** décisions validées par l’équipe; disponibilité, capacité et dates à confirmer  
 **Préparée le :** 15 décembre 2026
 
 ## Objectif proposé
@@ -22,15 +22,15 @@ La capacité annoncée dans le cahier des charges est d’environ 24 heures par 
 
 ## Suivi au 17 décembre 2026
 
-D’après le responsable du projet, les tâches 1 à 4 sont terminées. Le parcours d’écran et ses scénarios sont rédigés; la relecture collective de la tâche 5 reste à consigner. Les livrables et références de travail sont reliés ci-dessous. Le plan initial n’atteste pas encore la confirmation des responsables, de la capacité ou des dates.
+Le responsable confirme que les décisions des tâches 1 à 4 ont été validées par l’équipe le 17 décembre. Le parcours et les scénarios de la tâche 5 sont rédigés et deviennent la base de recette. Les livrables et références de travail sont reliés ci-dessous. Le plan initial n’atteste pas encore la confirmation des responsables, de la capacité ou des dates.
 
 | Tâche | État de suivi | Référence de travail |
 |---|---|---|
-| 1. Contrat d’intégration du classeur pilote | Terminée selon le responsable; validation collective à consigner | [Contrat d’import V1](../../contenues/contrat-import-contenus-v1.md) |
-| 2. Authentification et session | Terminée selon le responsable; validation collective à consigner | [Authentification et sessions V1](../../decisions/authentification-et-sessions-v1.md) |
-| 3. Catalogue et navigation pédagogique | Terminée selon le responsable; validation collective à consigner | [Catalogue et navigation V1](../../decisions/catalogue-et-navigation-v1.md) |
-| 4. Saisie, réseau et hors ligne | Terminée selon le responsable; validation collective à consigner | [Saisie et réseau V1](../../decisions/saisie-et-reseau-v1.md) |
-| 5. Parcours d’écran et scénarios d’acceptation | Livrable rédigé; relecture collective encore attendue | [Référence de parcours et d’acceptation](../../maquettes/parcours-ecrans-acceptation-v1.md) |
+| 1. Contrat d’intégration du classeur pilote | Terminée et décisions validées par l’équipe (17/12) | [Contrat d’import V1](../../contenues/contrat-import-contenus-v1.md) |
+| 2. Authentification et session | Terminée et décisions validées par l’équipe (17/12) | [Authentification et sessions V1](../../decisions/authentification-et-sessions-v1.md) |
+| 3. Catalogue et navigation pédagogique | Terminée et décisions validées par l’équipe (17/12) | [Catalogue et navigation V1](../../decisions/catalogue-et-navigation-v1.md) |
+| 4. Saisie, réseau et hors ligne | Terminée et décisions validées par l’équipe (17/12) | [Saisie et réseau V1](../../decisions/saisie-et-reseau-v1.md) |
+| 5. Parcours d’écran et scénarios d’acceptation | Parcours rédigé; scénarios prêts pour la recette | [Référence de parcours et d’acceptation](../../maquettes/parcours-ecrans-acceptation-v1.md) |
 
 ## Périmètre du sprint (cadrage initial)
 

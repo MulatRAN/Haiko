@@ -1,6 +1,6 @@
 # Contrat d’intégration du classeur de contenus pilote — V1
 
-**Statut :** référence de travail issue du sprint 3; validation collective à consigner
+**Statut :** contrat validé par l’équipe le 17 décembre 2026; schéma amendé par le responsable le 17 décembre : aucun champ Auteur n’est requis
 
 **Livrable de sprint associé :** [parcours, saisie et scénarios d’acceptation](../sprints/03-sprint/Livrables/parcours-ecrans-et-acceptation-v1.md)
 
@@ -51,7 +51,6 @@ Une divergence entre la branche ou la notion d’un défi et celles de sa mini-l
 | `Piste de démarche` | Texte pédagogique | Obligatoire et non vide. Avec le rappel, satisfaire la limite validée de 30 à 100 mots, hors titre et formules. |
 | `Références média` | Zéro ou plusieurs références d’assets | Facultatif. Chaque référence doit correspondre exactement à un asset remis avec un manifeste; une cellule contenant plusieurs références les sépare par `|`. Pas d’URL publique ni de fichier incorporé dans la cellule. |
 | `Mots (auto)` | Valeur de contrôle calculée | Ne pas importer. Recalculer la longueur du rappel et de la piste; signaler une valeur de formule absente ou incohérente sans la prendre pour une source de vérité. |
-| `Auteur` | Métadonnée éditoriale | Obligatoire pour valider la livraison selon le Guide de saisie; ne fait pas partie du contenu affiché dans l’application. |
 | `Statut` | État éditorial | Obligatoire. Seules les lignes `Validé` sont publiables; `À rédiger` et `En relecture` ne sont pas importées. |
 | `Relecture / commentaires` | Métadonnée éditoriale | Facultatif; conservé dans le rapport de contrôle si utile, jamais exposé dans l’application. |
 | `Branche` | Référence de contrôle vers une branche existante | Obligatoire; doit être la branche canonique de la notion. La relation applicative passe par la notion. |
@@ -73,7 +72,6 @@ Une divergence entre la branche ou la notion d’un défi et celles de sa mini-l
 | `Formes refusées (texte)` | Exemples de réponses incorrectes | Obligatoire pour `Texte`, vide pour QCM. Séparateur `|`; chaque élément doit être un exemple de réponse, pas une consigne générale. La réponse vide est refusée par la validation et n’a pas à être encodée comme variante. Cette liste sert de cas de contrôle, pas de liste noire exhaustive. |
 | `Unité` | Chaîne d’unité | Facultatif si aucune unité ne s’applique; sinon préciser l’unité attendue et vérifier qu’elle concorde avec l’énoncé et la réponse. |
 | `Précision requise` | Chaîne de règle de précision | Facultatif si aucune précision particulière n’est requise; sinon exprimer sans ambiguïté l’arrondi ou la forme exacte. |
-| `Auteur` | Métadonnée éditoriale | Obligatoire pour valider la livraison selon le Guide de saisie; exclu du modèle exposé à l’application. |
 | `Statut` | État éditorial | Obligatoire; seule la valeur `Validé` peut être publiée. |
 | `Relecture / commentaires` | Métadonnée éditoriale | Facultatif; exclu du contenu affiché. |
 | `Branche` | Libellé de contrôle | Obligatoire; doit correspondre à la branche de la notion de la mini-leçon liée. La relation applicative passe par la notion. |
@@ -93,7 +91,7 @@ L’import se fait d’abord en prévalidation, puis en publication atomique. Un
 | Onglets et en-têtes | Onglet requis absent, en-tête requis absent/dupliqué, colonne obligatoire renommée ou type de réponse inconnu. |
 | Identifiants | Identifiant vide ou dupliqué; identifiant défi lié à une leçon absente; rang dupliqué dans une leçon. |
 | Référentiel | Notion ou branche inconnue; branche-notion invalide; notion ou branche du défi différente de celle de sa leçon. |
-| Publication | Une ligne du lot n’est pas `Validé`; auteur absent à la livraison; mini-leçon ou défi requis incomplet. |
+| Publication | Une ligne du lot n’est pas `Validé`; mini-leçon ou défi requis incomplet. |
 | Couverture du pilote | Le lot ne contient pas les 15 mini-leçons prévues (5 par notion) et les 75 défis prévus (5 par mini-leçon), ou une mini-leçon ne possède pas exactement cinq défis. |
 | Mini-leçon | Niveau invalide; rappel/piste vide ou hors de la limite 30–100 mots; média non résolu; rang invalide si renseigné. |
 | QCM | Choix manquant ou dupliqué; clé attendue autre que A/B/C; formes de réponse texte renseignées. |
@@ -119,7 +117,7 @@ L’export du Google Sheet consulté et le fichier `.xlsx` validé dans le dép�
 
 1. Les lignes consultées dans le Google Sheet portent le statut `En relecture`, alors que la copie `.xlsx` locale et la validation d’équipe du 15 décembre les donnent comme `Validé`. L’import doit utiliser un instantané validé et aligné, jamais le Google Sheet vivant sans contrôle de statut.
 2. `N° leçon` est vide pour les 15 mini-leçons malgré la consigne disant qu’il est prérempli. Le contrat prévoit donc le rang dérivé de l’identifiant avec avertissement, jusqu’à ce que la colonne soit renseignée.
-3. `Auteur` est vide dans les 15 mini-leçons et 75 défis du `.xlsx` validé, malgré la consigne demandant de le renseigner. Cette métadonnée doit être complétée avant publication selon le présent contrat.
+3. La colonne `Auteur` est retirée des onglets Mini-leçons et Défis et ne fait plus partie du contrat d’import ni des conditions de publication. Si un ancien instantané contient encore cette colonne, l’importeur l’ignore; exporter une nouvelle copie approuvée pour conserver une source cohérente.
 4. Les exemples de formes textuelles consultés dans le Google Sheet utilisent `;`, tandis que le Guide de saisie indique `|` et que la copie `.xlsx` validée utilise `|`. Normaliser les cellules de la source à `|`; l’importeur ne doit pas deviner le séparateur.
 5. Le classeur renseigne le niveau sur la mini-leçon, mais pas de difficulté propre à chaque défi. Ne pas déduire la difficulté de points du niveau pédagogique de la mini-leçon : les échelles diffèrent dans les décisions actuelles. La difficulté nécessaire au calcul des points doit être fournie par une décision ou un champ dédié avant d’automatiser le barème.
 

@@ -1,7 +1,7 @@
 # Sprint 3 — Parcours d’écran et scénarios d’acceptation V1
 
 **Tâche :** Valider le parcours d’écran et préparer les scénarios d’acceptation  
-**État :** référence de travail issue du sprint 3; validation collective à consigner  
+**État :** parcours et décisions validés en équipe (confirmation du responsable, 17 décembre 2026); scénarios prêts pour la recette  
 **Date :** 17 décembre 2026  
 **Livrable d’origine :** [version conservée dans le dossier Sprint 3](../sprints/03-sprint/Livrables/parcours-ecrans-et-acceptation-v1.md)
 
@@ -71,7 +71,7 @@ Les données de recette couvrent les trois notions, les quinze liens mini-leçon
 
 ## Points à confirmer à la relecture
 
-1. **Vérification d’adresse :** le présent parcours exige la vérification avant l’accès au catalogue, comme le livrable d’authentification. Le parcours utilisateur antérieur simplifiait cette transition; confirmer que cette formulation est remplacée.
+1. **Vérification d’adresse :** le présent parcours exige la vérification avant l’accès au catalogue, conformément à la décision validée. La formulation antérieure du parcours utilisateur a été mise à jour.
 2. **Profil et déconnexion :** confirmer si ces commandes figurent dans l’en-tête du catalogue ou dans un écran dédié. Ce choix ne bloque pas le parcours pédagogique décrit ici.
 3. **Recette des tailles d’écran :** les formats portrait et le réglage à 200 % proviennent de la référence d’accessibilité. Confirmer qu’ils correspondent aux appareils disponibles pour la recette.
 4. **Validation des décisions amont :** les livrables des tâches précédentes portent encore « proposition à valider ». Confirmer les décisions en relecture ou consigner les reports avec un responsable et une échéance.
@@ -80,7 +80,7 @@ Les données de recette couvrent les trois notions, les quinze liens mini-leçon
 
 Le livrable fournit le parcours annoté, ses principales transitions et des scénarios couvrant les trois notions, les liens leçon/défi, les deux formats de réponse et les tailles d’écran retenues. Il est prêt à guider la conception et l’implémentation.
 
-La validation par l’équipe reste à consigner après relecture de ce document et confirmation des points ci-dessus, ou consignation explicite des reports. La rédaction seule ne vaut pas approbation collective.
+Les décisions fonctionnelles sont validées par l’équipe (confirmation du responsable le 17 décembre 2026). Les scénarios restent à exécuter sur l’application pendant la recette; cette approbation ne signifie pas qu’ils ont déjà passé les essais.
 
 ## Références
 

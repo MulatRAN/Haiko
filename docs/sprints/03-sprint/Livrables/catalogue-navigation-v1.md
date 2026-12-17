@@ -1,6 +1,6 @@
 # Catalogue et navigation pédagogique — V1
 
-**Statut :** livrable Sprint 3 conservé comme historique; référence de travail : [Catalogue et navigation pédagogique V1](../../../decisions/catalogue-et-navigation-v1.md). Validation collective à consigner  
+**Statut :** livrable Sprint 3 conservé comme historique; référence de travail : [Catalogue et navigation pédagogique V1](../../../decisions/catalogue-et-navigation-v1.md). Décisions validées par l’équipe le 17/12/2026  
 **Périmètre :** catalogue des branches et notions, reprise de la notion en cours, progression, choix des mini-leçons et des défis, retentatives.  
 **Références :** cadrage des notions, parcours utilisateur, format des mini-leçons, règles des défis et lot pilote validé.
 
