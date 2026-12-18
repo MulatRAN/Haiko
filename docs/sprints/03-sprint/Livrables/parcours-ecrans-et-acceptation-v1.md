@@ -14,8 +14,8 @@ Le lot pilote comprend 3 notions, 15 mini-leçons et 75 défis. Les deux formats
 
 | Étape | Écran / état | Contenu et actions | Transition et règles |
 |---|---|---|---|
-| 1 | Connexion / inscription | Proposer connexion par e-mail, création de compte et connexion Google. L’inscription e-mail demande une adresse et un mot de passe d’au moins 8 caractères. Le lien « Mot de passe oublié » ouvre la réinitialisation. | Après inscription e-mail, afficher « Vérifiez votre boîte mail », avec renvoi limité dans le temps. Le catalogue reste inaccessible avant vérification. Google suit le retour d’authentification Supabase. Les erreurs permettent de réessayer. |
-| 2 | Vérification e-mail / réinitialisation | Indiquer l’envoi de l’e-mail et proposer son renvoi. Pour la réinitialisation, demander l’adresse puis afficher un message neutre, que le compte existe ou non. | Le lien de réinitialisation revient dans l’application. Après succès, l’utilisateur peut se connecter avec son nouveau mot de passe. |
+| 1 | Connexion / inscription | Proposer connexion par e-mail, création de compte et connexion Google. L’inscription e-mail demande une adresse et un mot de passe d’au moins 8 caractères. Le lien « Mot de passe oublié » ouvre la réinitialisation. | Après inscription e-mail réussie, ouvrir une session et donner accès au catalogue sans confirmation par e-mail. Google suit le retour d’authentification Supabase. Les erreurs permettent de réessayer. |
+| 2 | Réinitialisation du mot de passe | Demander l’adresse puis afficher un message neutre, que le compte existe ou non. | Le lien de réinitialisation revient dans l’application. Après succès, l’utilisateur peut se connecter avec son nouveau mot de passe. |
 | 3 | Chargement de session | Restaurer la session sécurisée à l’ouverture de l’application et afficher brièvement un état de chargement. | Session valide : reprendre le parcours. Session absente, expirée ou révoquée : ouvrir la connexion. Ne pas afficher le catalogue protégé si le renouvellement échoue. |
 | 4 | Catalogue des branches | Afficher les branches ayant du contenu publié et le nombre de notions publiées. Prévoir un état vide et une action de rechargement. | En cas d’erreur, conserver l’écran et la sélection; « Réessayer » relance le chargement. Le catalogue ne contient aucune réponse attendue. |
 | 5 | Notions d’une branche | Afficher nom, niveau pédagogique si renseigné, progression défis terminés / défis publiés, pourcentage et état À commencer, En cours ou Terminée. | Ouvrir une notion la définit comme notion en cours. Une notion sans défi publié est indisponible et ne peut pas être lancée. |
@@ -32,7 +32,6 @@ Le lot pilote comprend 3 notions, 15 mini-leçons et 75 défis. Les deux formats
 
 ```text
 Connexion ou inscription
-  → vérification de l’adresse si nécessaire
   → dernière notion disponible, sinon catalogue des branches
   → branche → notion → mini-leçon ou passage
   → défi (QCM à 3 choix ou réponse texte)
@@ -49,7 +48,7 @@ Les données de recette couvrent les trois notions, les quinze liens mini-leçon
 
 | ID | Action / précondition | Résultat attendu |
 |---|---|---|
-| PAR-01 | Un compte vérifié sans notion en cours se connecte. | Le catalogue des branches s’affiche; aucune réponse attendue ne figure dans les données du catalogue. |
+| PAR-01 | Un compte sans notion en cours s’inscrit ou se connecte. | Le catalogue des branches s’affiche sans confirmation de l’adresse par e-mail; aucune réponse attendue ne figure dans les données du catalogue. |
 | PAR-02 | Un compte ouvre une notion, se déconnecte puis se reconnecte. | La dernière notion ouverte est reprise si elle reste disponible; sinon le catalogue s’affiche. |
 | PAR-03 | Parcourir les trois notions et leurs mini-leçons du pilote. | Les 15 mini-leçons et leurs défis liés sont accessibles; aucun lien n’aboutit à une leçon absente ou à un défi d’une autre notion. |
 | PAR-04 | Ouvrir des notions avec progression partielle et terminée. | Les fractions et états reflètent les défis terminés / publiés. Un résultat faux affiché compte une fois comme défi terminé. |
@@ -70,7 +69,7 @@ Les données de recette couvrent les trois notions, les quinze liens mini-leçon
 
 ## Points à confirmer à la relecture
 
-1. **Vérification d’adresse :** le présent parcours exige la vérification avant l’accès au catalogue, comme le livrable d’authentification. Le parcours utilisateur antérieur simplifiait cette transition; confirmer que cette formulation est remplacée.
+1. **Confirmation d’adresse :** la décision amendée du responsable du projet du 17 décembre 2026 ne requiert pas de confirmation par e-mail avant l’accès au catalogue. La réinitialisation par e-mail reste prévue.
 2. **Profil et déconnexion :** confirmer si ces commandes figurent dans l’en-tête du catalogue ou dans un écran dédié. Ce choix ne bloque pas le parcours pédagogique décrit ici.
 3. **Recette des tailles d’écran :** les formats portrait et le réglage à 200 % proviennent de la référence d’accessibilité. Confirmer qu’ils correspondent aux appareils disponibles pour la recette.
 4. **Validation des décisions amont :** les livrables des tâches précédentes portent encore « proposition à valider ». Confirmer les décisions en relecture ou consigner les reports avec un responsable et une échéance.
