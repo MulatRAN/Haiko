@@ -17,7 +17,7 @@ Cette note décrit l’architecture V1 retenue : composants, frontières de donn
 - **Médias :** fichiers dans Cloudflare R2; Supabase conserve leurs références et métadonnées, pas les fichiers.
 - **Accès aux médias :** décision du responsable le 11 décembre 2026 : seuls les utilisateurs connectés à l’application peuvent accéder aux médias. Elle remplace l’ancienne décision d’accès public.
 - **Règles métier :** une question par défi, mini-leçon associée, réponses à choix multiple ou texte, correction affichée après envoi, retentatives permises après échec comme après réussite, points attribués uniquement à la première réussite et réduits de 20 % par échec antérieur (cumulatif, plancher à zéro), égalités au même rang.
-- **Organisation du catalogue :** branche → notion → mini-leçon → défi. Les branches et rattachements des cinq notions de lancement sont consignés dans la décision de cadrage des notions.
+- **Organisation du catalogue :** branche → notion → mini-leçon → défi. Les branches et rattachements des dix notions de lancement, dont huit pour le pilote, sont consignés dans la décision de cadrage des notions.
 - **Décision du responsable (11/12/2026) :** l’application compare la réponse de l’utilisateur à la réponse attendue reçue avec le défi. Le serveur reste responsable de l’attribution des points.
 
 ## Architecture retenue

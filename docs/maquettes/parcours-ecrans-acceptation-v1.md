@@ -9,7 +9,7 @@
 
 Ce document assemble les décisions du sprint 3 en un parcours exploitable pour concevoir puis implémenter le premier parcours pédagogique. Il couvre l’authentification, la reprise du catalogue, la sélection d’une notion et d’un défi, la mini-leçon avec option de passage, la réponse, le résultat et les erreurs réseau.
 
-Le lot pilote comprend 3 notions, 15 mini-leçons et 75 défis. Les deux formats sont le choix multiple (3 choix) et la réponse texte. La recette d’interface couvre les formats portrait retenus dans la référence visuelle : 360 × 640 dp, 360 × 780 dp et 412 × 915 dp, avec le réglage de texte Haiko à 200 %.
+Le lot pilote comprend 8 notions, 40 mini-leçons et 200 défis. Les deux formats sont le choix multiple (3 choix) et la réponse texte. La recette d’interface couvre les formats portrait retenus dans la référence visuelle : 360 × 640 dp, 360 × 780 dp et 412 × 915 dp, avec le réglage de texte Haiko à 200 %.
 
 ## Parcours annoté, écran par écran
 
@@ -45,13 +45,13 @@ Si la connexion est perdue pendant l’envoi, rester sur « Envoi non confirmé 
 
 ## Scénarios d’acceptation du pilote
 
-Les données de recette couvrent les trois notions, les quinze liens mini-leçon/défi, les deux formats de réponse et les états de progression.
+Les données de recette couvrent les huit notions, les 200 liens mini-leçon/défi, les deux formats de réponse et les états de progression.
 
 | ID | Action / précondition | Résultat attendu |
 |---|---|---|
 | PAR-01 | Un compte sans notion en cours s’inscrit ou se connecte. | Le catalogue des branches s’affiche sans confirmation de l’adresse par e-mail; aucune réponse attendue ne figure dans les données du catalogue. |
 | PAR-02 | Un compte ouvre une notion, se déconnecte puis se reconnecte. | La dernière notion ouverte est reprise si elle reste disponible; sinon le catalogue s’affiche. |
-| PAR-03 | Parcourir les trois notions et leurs mini-leçons du pilote. | Les 15 mini-leçons et leurs défis liés sont accessibles; aucun lien n’aboutit à une leçon absente ou à un défi d’une autre notion. |
+| PAR-03 | Parcourir les huit notions et leurs mini-leçons du pilote. | Les 40 mini-leçons et leurs défis liés sont accessibles; aucun lien n’aboutit à une leçon absente ou à un défi d’une autre notion. |
 | PAR-04 | Ouvrir des notions avec progression partielle et terminée. | Les fractions et états reflètent les défis terminés / publiés. Un résultat faux affiché compte une fois comme défi terminé. |
 | PAR-05 | Dans une mini-leçon, choisir « Passer et commencer le défi ». | Le défi démarre sans bonus de leçon et sans changement de progression dû au passage. |
 | PAR-06 | Sélectionner puis valider un QCM. | Trois choix sont affichés; la sélection seule n’envoie rien; après validation, résultat puis explication s’affichent. |
@@ -77,7 +77,7 @@ Les données de recette couvrent les trois notions, les quinze liens mini-leçon
 
 ## Définition de fini et état de validation
 
-Le livrable fournit le parcours annoté, ses principales transitions et des scénarios couvrant les trois notions, les liens leçon/défi, les deux formats de réponse et les tailles d’écran retenues. Il est prêt à guider la conception et l’implémentation.
+Le livrable fournit le parcours annoté, ses principales transitions et des scénarios couvrant les huit notions, les liens leçon/défi, les deux formats de réponse et les tailles d’écran retenues. Il est prêt à guider la conception et l’implémentation.
 
 Les décisions fonctionnelles sont validées par l’équipe (confirmation du responsable le 17 décembre 2026). Les scénarios restent à exécuter sur l’application pendant la recette; cette approbation ne signifie pas qu’ils ont déjà passé les essais.
 
