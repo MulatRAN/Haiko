@@ -25,6 +25,47 @@ In the output, you'll find options to open the app in a
 
 You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
+## Configuration Supabase avec `npx`
+
+Le dépôt contient déjà une configuration locale dans `supabase/config.toml`. Si le dossier `supabase/` existe déjà dans le dépôt, **ne pas lancer `npx supabase init`** : cette commande est destinée à créer une configuration initiale, pas à relier un dépôt déjà configuré.
+
+Lancez `npx supabase init` uniquement lorsqu'il s'agit d'un nouveau dépôt qui ne contient pas encore `supabase/config.toml`, ou après la suppression volontaire de cette configuration :
+
+```bash
+npx supabase init
+```
+
+Cette commande crée le dossier `supabase/` et sa configuration. Ne pas utiliser `--force` sur une configuration existante : cette option remplace la configuration actuelle.
+
+### Connecter le dépôt au projet hébergé
+
+1. Authentifiez-vous auprès de Supabase. La commande ouvre le navigateur pour obtenir un jeton d'accès :
+
+   ```bash
+   npx supabase login
+   ```
+
+2. Listez les projets auxquels votre compte peut accéder et repérez le `Reference ID` du projet hébergé :
+
+   ```bash
+   npx supabase projects list
+   ```
+
+   Le `Reference ID` est aussi visible dans l'URL du projet sur le dashboard Supabase :
+   `https://supabase.com/dashboard/project/<PROJECT_REF>`.
+
+3. Depuis la racine du dépôt, liez la CLI au projet distant :
+
+   ```bash
+   npx supabase link --project-ref <PROJECT_REF>
+   ```
+
+   La commande demande le mot de passe de la base PostgreSQL du projet. Ce mot de passe est distinct du jeton d'accès Supabase et ne doit pas être ajouté au dépôt.
+
+La liaison est enregistrée localement dans `supabase/.temp/`, qui est ignoré par Git. Pour vérifier le compte connecté, utilisez `npx supabase whoami`. Pour supprimer la liaison locale, utilisez `npx supabase unlink`.
+
+Cette liaison concerne la CLI Supabase : elle permet notamment de gérer les migrations et les autres ressources du projet hébergé. Elle ne fournit pas automatiquement les identifiants nécessaires au client Supabase de l'application.
+
 ## Get a fresh project
 
 When you're ready, run:
