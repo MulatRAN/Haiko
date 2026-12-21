@@ -1,0 +1,85 @@
+-- Généré localement. Une instruction DO atomique, suivie d'un relevé en lecture seule.
+do $pilot$
+declare
+  source_hash constant text := '@XLSX@';
+  content_hash constant text := '@DIGEST@';
+  raw constant bytea := decode('@BASE64@','base64');
+  batch jsonb;
+  replay boolean;
+  entity text;
+  expected jsonb;
+  actual jsonb;
+  fn regprocedure;
+begin
+  if encode(sha256(raw),'hex') <> content_hash then
+    raise exception 'Contenu altéré';
+  end if;
+  batch := convert_from(raw,'UTF8')::jsonb;
+  lock table haiko_private.pilot_imports, haiko_private.branches, haiko_private.notions,
+             haiko_private.lessons, haiko_private.challenges in share row exclusive mode;
+  foreach fn in array array['public.haiko_catalogue()'::regprocedure,
+                            'public.haiko_challenge(text)'::regprocedure,
+                            'haiko_private.catalogue()'::regprocedure,
+                            'haiko_private.challenge(text)'::regprocedure] loop
+    if has_function_privilege('anon',fn,'execute')
+       or not has_function_privilege('authenticated',fn,'execute') then
+      raise exception 'Droits inattendus sur %', fn;
+    end if;
+  end loop;
+  if exists (
+    select from pg_class c join pg_namespace n on c.relnamespace=n.oid
+    where n.nspname='haiko_private' and c.relkind='r'
+      and (not c.relrowsecurity or has_table_privilege('anon',c.oid,'select,insert,update,delete')
+        or has_table_privilege('authenticated',c.oid,'select,insert,update,delete'))
+  ) then raise exception 'Accès direct ou RLS manquante'; end if;
+
+  select exists(select from haiko_private.pilot_imports where xlsx_sha256=source_hash)
+    into replay;
+  if replay then
+    if not exists (select from haiko_private.pilot_imports where xlsx_sha256=source_hash
+                    and payload_sha256=content_hash and captured_at='2026-12-21T16:42:06.141Z'
+                    and source_path='docs/contenues/Classeur_contenus_pilote.xlsx') then
+      raise exception 'Registre divergent';
+    end if;
+  elsif exists(select from haiko_private.pilot_imports) then
+    raise exception 'Une autre livraison existe déjà';
+  end if;
+
+  -- Noms fixes. Les valeurs Excel sont uniquement des paramètres JSON.
+  foreach entity in array array['branches','notions','lessons','challenges'] loop
+    if not replay then
+      execute format('insert into haiko_private.%I select * from
+        jsonb_populate_recordset(null::haiko_private.%I, $1)',entity,entity)
+        using batch->entity;
+    end if;
+    select jsonb_agg(value order by value->>'id') into expected
+      from jsonb_array_elements(batch->entity);
+    execute format('select jsonb_agg(to_jsonb(t) order by t.id) from haiko_private.%I t',entity)
+      into actual;
+    if actual is distinct from expected then
+      raise exception 'Écart de contenu ou de rattachement dans %',entity;
+    end if;
+  end loop;
+  if (select count(*) from haiko_private.branches) <> 3
+    or (select count(*) from haiko_private.notions) <> 8
+    or (select count(*) from haiko_private.lessons) <> 40
+    or (select count(*) from haiko_private.challenges) <> 200
+    or exists(select from haiko_private.notions n left join haiko_private.lessons l
+              on l.notion_id=n.id group by n.id having count(l.id)<>5)
+    or exists(select from haiko_private.lessons l left join haiko_private.challenges c
+              on c.lesson_id=l.id group by l.id having count(c.id)<>5)
+  then raise exception 'Couverture invalide'; end if;
+  if not replay then
+    insert into haiko_private.pilot_imports(xlsx_sha256,captured_at,source_path,payload_sha256)
+    values(source_hash,'2026-12-21T16:42:06.141Z','docs/contenues/Classeur_contenus_pilote.xlsx',content_hash);
+  end if;
+end
+$pilot$;
+
+select published_at, payload_sha256,
+       (select count(*) from haiko_private.branches) as branches,
+       (select count(*) from haiko_private.notions) as notions,
+       (select count(*) from haiko_private.lessons) as lessons,
+       (select count(*) from haiko_private.challenges) as challenges,
+       (select count(*) from haiko_private.pilot_imports) as imports
+from haiko_private.pilot_imports where xlsx_sha256='@XLSX@';
