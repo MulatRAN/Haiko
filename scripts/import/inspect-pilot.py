@@ -11,7 +11,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-ROOT = Path(__file__).resolve().parents[1] / "docs" / "contenues"
+ROOT = Path(__file__).resolve().parents[2] / "docs" / "contenus"
 LESSONS, CHALLENGES, GUIDE = "Mini-leçons", "Défis", "Guide de saisie"
 LESSON, CHALLENGE = "ID leçon", "ID défi"
 MEDIA, WORDS, STATUS = "Références média", "Mots (auto)", "Statut"

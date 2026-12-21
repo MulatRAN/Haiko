@@ -23,7 +23,7 @@
 
 ## Lot pilote
 
-Les 47 défis à réponse texte du lot pilote précisent leurs formes acceptées et des exemples plausibles de réponses refusées. La saisie vide reste interdite. Les unités et précisions sont renseignées lorsqu’elles s’appliquent. Ces listes figurent avec chaque défi dans l’onglet « Défis » du [classeur de contenus pilote](../contenues/Classeur_contenus_pilote.xlsx). La validation du 15 décembre concerne le premier lot. Les 25 nouvelles réponses numériques restent en relecture.
+Les 47 défis à réponse texte du lot pilote précisent leurs formes acceptées et des exemples plausibles de réponses refusées. La saisie vide reste interdite. Les unités et précisions sont renseignées lorsqu’elles s’appliquent. Ces listes figurent avec chaque défi dans l’onglet « Défis » du [classeur de contenus pilote](../contenus/Classeur_contenus_pilote.xlsx). La validation du 15 décembre concerne le premier lot. Les 25 nouvelles réponses numériques restent en relecture.
 
 Pour tout nouveau défi texte, conserver les règles communes ci-dessus et renseigner les mêmes champs dans son classeur de contenu.
 

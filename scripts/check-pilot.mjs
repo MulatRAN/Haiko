@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 
-const root = 'docs/contenues/'
+const root = 'docs/contenus/'
 const read = path => readFileSync(root + path)
 const { mini_lecons: lessons, defis: challenges } = JSON.parse(read('Classeur_contenus_pilote.json'))
 const manifest = JSON.parse(read('medias.json'))

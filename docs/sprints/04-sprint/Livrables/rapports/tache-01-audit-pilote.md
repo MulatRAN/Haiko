@@ -1,6 +1,6 @@
 # Sprint 4 · Inspection du lot pilote et schéma proposé
 
-**Archive préalable à la publication.** Les migrations ont été approuvées et appliquées depuis cette inspection. Voir le [rapport final de publication et de rejeu](tache-01-publication-pilote.md) pour l’état actuel.
+**Archive de l’inspection initiale.** Les migrations ont été approuvées et appliquées après cette inspection. Voir le [rapport final de publication et de rejeu](tache-01-publication-pilote.md). L’instantané publié est conservé dans `../instantanes/`; la première capture a été retirée du worktree et reste récupérable au commit Git `e833cd7`.
 
 ## Comparaison Supabase du 21 décembre 2026 à 19 h 46 (UTC+03)
 
@@ -14,8 +14,8 @@
 
 ### Changements soumis à approbation
 
-1. [Migration 01](../../../../supabase/review/01_catalogue_pilote.sql) crée dans un schéma privé quatre tables pour les branches, notions, leçons et défis ainsi que le registre des imports. Les liens obligatoires, les rangs de 1 à 5 uniques par parent et les contraintes de réponse protègent le contenu. Seul le statut « Validé » est admis.
-2. [Migration 02](../../../../supabase/review/02_lecture_catalogue.sql) ajoute deux fonctions privées et deux points d’accès réservés aux utilisateurs connectés. Le catalogue général ne livre aucune réponse. Le détail renvoie la correction du seul défi demandé. Les exemples de réponses refusées restent privés.
+1. [Migration 01](../../../../../supabase/migrations/20261221170001_catalogue_pilote.sql) crée dans un schéma privé quatre tables pour les branches, notions, leçons et défis ainsi que le registre des imports. Les liens obligatoires, les rangs de 1 à 5 uniques par parent et les contraintes de réponse protègent le contenu. Seul le statut « Validé » est admis.
+2. [Migration 02](../../../../../supabase/migrations/20261221170002_lecture_catalogue.sql) ajoute deux fonctions privées et deux points d’accès réservés aux utilisateurs connectés. Le catalogue général ne livre aucune réponse. Le détail renvoie la correction du seul défi demandé. Les exemples de réponses refusées restent privés.
 
 Le contrôle visuel porte sur les objets et réglages visibles dans le tableau de bord. Les droits effectifs n’ont pas été testés par rôle. Aucun SQL exécuté. Avant application, confirmer que le schéma n’a pas changé et prévalider le lot corrigé ci-dessous. Après migration, vérifier les droits avant de publier. Aucune suppression, modification d’Auth, création de compte ou opération sur les médias n’est prévue.
 
@@ -23,7 +23,7 @@ Le contrôle visuel porte sur les objets et réglages visibles dans le tableau d
 
 **Les anomalies du classeur sont corrigées.** Les six cellules K6 à K11 portent désormais le statut « Validé ». Q206 est vide et la table des défis se termine en ligne 205. Le contrôle local retrouve 8 notions, 40 leçons et 200 défis validés (153 QCM et 47 réponses texte), sans anomalie bloquante. Les trois avertissements liés aux dessins restent valables. Aucun média importé.
 
-Le [nouvel instantané](../../../contenues/instantanes/20261221T164206Z-a88dabaad38e/Classeur_contenus_pilote.xlsx) et son [inventaire](../../../contenues/instantanes/20261221T164206Z-a88dabaad38e/inventaire.json) remplacent la première capture pour la suite, sous réserve de validation. Capture à `2026-12-21T16:42:06.141Z`, 66 756 octets, SHA-256 `a88dabaad38ece3bff18e4915f3a281f6dc5d259a0606776a3f7693c9dc00dfb`.
+L’[instantané publié](../instantanes/20261221T164206Z-a88dabaad38e/Classeur_contenus_pilote.xlsx) et son [inventaire](../instantanes/20261221T164206Z-a88dabaad38e/inventaire.json) remplacent la première capture. Capture à `2026-12-21T16:42:06.141Z`, 66 756 octets, SHA-256 `a88dabaad38ece3bff18e4915f3a281f6dc5d259a0606776a3f7693c9dc00dfb`.
 
 La suite du rapport conserve les constats historiques de la première capture. Les deux mises à jour ci-dessus font foi pour la source et le schéma actuel.
 
@@ -35,17 +35,17 @@ La suite du rapport conserve les constats historiques de la première capture. L
 
 | Repère | Valeur |
 |---|---|
-| Fichier enregistré | `M:\Projet\Haiko\docs\contenues\Classeur_contenus_pilote.xlsx` |
+| Fichier enregistré au moment de la capture | `M:\Projet\Haiko\docs\contenues\Classeur_contenus_pilote.xlsx` |
 | Capture | 21 décembre 2026 à 19 h 24 min 37,550 s (UTC+03), soit `2026-12-21T16:24:37.550Z` |
 | Dernière écriture du fichier | `2026-12-21T16:21:41.373Z` |
 | Taille | 66 696 octets |
 | SHA-256 | `8279045881801b212dad91b1d50dde9c8ccb6efa622adc3bc6c388472fd2d635` |
-| Copie binaire | [Classeur figé](../../../contenues/instantanes/20261221T162437Z-827904588180/Classeur_contenus_pilote.xlsx) |
-| Contrôles détaillés | [Inventaire des colonnes, lignes, identifiants, statuts, liens et anomalies](../../../contenues/instantanes/20261221T162437Z-827904588180/inventaire.json) |
+| Copie binaire | Retirée du worktree après publication; récupérable dans Git au commit `e833cd7`, sous `docs/contenues/instantanes/20261221T162437Z-827904588180/`. |
+| Contrôles détaillés | Inventaire historique récupérable au même commit Git `e833cd7`. |
 
 Excel était ouvert. La capture couvre la version enregistrée, y compris les modifications locales par rapport à Git. Deux lectures consécutives ont produit les mêmes octets. La copie a été vérifiée par empreinte puis relue indépendamment avec Artifact Tool et openpyxl. Les exports JSON ou NDJSON préexistants et le SQL temporaire ne servent pas de source.
 
-Toute correction enregistrée impose une **nouvelle capture** avec nouvelle empreinte et inventaire. Conserver la présente copie comme trace du contrôle initial. Utiliser les mêmes octets du futur lot approuvé pour le premier import et son rejeu.
+Toute correction enregistrée impose une **nouvelle capture** avec nouvelle empreinte et inventaire. La capture initiale est conservée dans l’historique Git; l’instantané publié et son inventaire sont conservés dans le worktree.
 
 ## Périmètre des lignes
 
@@ -57,7 +57,7 @@ Les trois onglets sont visibles. Les en-têtes sont en ligne 5. Les quatre premi
 | Défis · DefisPilote | B5:T206 | 6–205 | 200 identifiants validés. La ligne 206 est signalée séparément |
 | Guide de saisie · GuideSaisieContenus | B5:E36 | Aucune pour le lot | 31 lignes de notice, 6–36 |
 
-Les 12 colonnes de mini-leçons et les 19 colonnes de défis correspondent au [contrat V1](../../../contenues/contrat-import-contenus-v1.md). Aucun en-tête dupliqué. `Auteur` est absent et ignoré s’il réapparaît. Les commentaires, le compteur de mots et les références média sont exclus des données à publier.
+Les 12 colonnes de mini-leçons et les 19 colonnes de défis correspondent au [contrat V1](../../../../contenus/contrat-import-contenus-v1.md). Aucun en-tête dupliqué. `Auteur` est absent et ignoré s’il réapparaît. Les commentaires, le compteur de mots et les références média sont exclus des données à publier.
 
 | Notion dans l’ordre du classeur | Lignes des leçons | Lignes des défis | Leçons validées | Défis avec parent validé |
 |---|---:|---:|---:|---:|
@@ -84,31 +84,31 @@ Sur 241 lignes non vides des deux tables, 204 passent les contrôles structurels
 
 ### Autres contrôles sur les lignes identifiées
 
-- 3 branches et 8 couples notion–branche conformes au [cadrage](../../../decisions/cadrage-notions-lancement.md). Chaque notion a cinq leçons et chaque leçon cinq défis. Les rangs vont de 1 à 5, sans doublon ni trou. Aucun identifiant répété, parent absent, champ obligatoire vide ou rattachement divergent. Les 40 titres et les 200 questions sont distincts.
+- 3 branches et 8 couples notion–branche conformes au [cadrage](../../../../decisions/cadrage-notions-lancement.md). Chaque notion a cinq leçons et chaque leçon cinq défis. Les rangs vont de 1 à 5, sans doublon ni trou. Aucun identifiant répété, parent absent, champ obligatoire vide ou rattachement divergent. Les 40 titres et les 200 questions sont distincts.
 - 3 leçons faciles, 6 intermédiaires et 31 avancées. Les 40 compteurs calculés concordent avec le découpage par espaces du rappel et de la piste, de 86 à 100 éléments. Ce décompte brut inclut les expressions mathématiques. Le contrôle pédagogique hors formules reste à faire en prévalidation.
 - 153 QCM à trois choix distincts, chacun avec une clé A, B ou C. Les 47 réponses texte ont des listes acceptées et refusées disjointes après normalisation des nombres, y compris fractions, séparateurs décimaux et zéros finaux. Les expressions et réponses littérales suivent les variantes explicites. Les unités sont renseignées sur 84 défis et la précision sur 122. La validité mathématique des corrections et la cohérence sémantique des unités restent à vérifier.
-- 40 liens de leçons et 32 liens de défis. Les 72 cibles Excel correspondent aux libellés, aux chemins du [manifeste](../../../contenues/medias.json) et aux fichiers locaux. Tous sont des WebP. Aucun lien vidéo. Aucune image ou vidéo transférée, aucun chemin média prévu en base. Le contrôle porte sur les liens et la présence locale des fichiers.
+- 40 liens de leçons et 32 liens de défis. Les 72 cibles Excel correspondent aux libellés, aux chemins du [manifeste](../../../../contenus/medias.json) et aux fichiers locaux. Tous sont des WebP. Aucun lien vidéo. Aucune image ou vidéo transférée, aucun chemin média prévu en base. Le contrôle porte sur les liens et la présence locale des fichiers.
 
 ## Historique des écarts avant accès au tableau de bord
 
-Le dépôt sur `develop` à la révision `00828f1` contient [la configuration Supabase](../../../../supabase/config.toml) et aucune migration SQL versionnée du catalogue. L’identifiant local `Haiko_code` ne permet pas d’identifier la base de développement. Aucune liaison de projet active n’est enregistrée et la CLI demande une connexion. Le tableau de bord Haiko affiche `main — PRODUCTION`. Le contrôle automatique a refusé la lecture du schéma de cette cible. **Le schéma distant reste inconnu.** Il serait prématuré de conclure que les tables sont absentes.
+Le dépôt sur `develop` à la révision `00828f1` contient [la configuration Supabase](../../../../../supabase/config.toml) et aucune migration SQL versionnée du catalogue. L’identifiant local `Haiko_code` ne permet pas d’identifier la base de développement. Aucune liaison de projet active n’est enregistrée et la CLI demande une connexion. Le tableau de bord Haiko affiche `main — PRODUCTION`. Le contrôle automatique a refusé la lecture du schéma de cette cible. **Le schéma distant reste inconnu.** Il serait prématuré de conclure que les tables sont absentes.
 
 | Point | Écart ou incertitude | Proposition soumise à validation |
 |---|---|---|
-| Référentiel | L’[architecture V1](../../../architecture/architecture-haiko-v1.md) cite encore quatre anciennes branches. Le contrat et le cadrage concordent sur trois branches pour le pilote. | Retenir Statistiques et organisation des données, Suites numériques et Fonctions et analyse. Résoudre les huit couples par libellé exact. Réutiliser les clés déjà présentes. Créer seulement les entrées manquantes explicitement approuvées dans le référentiel. |
+| Référentiel | L’[architecture V1](../../../../architecture/architecture-haiko-v1.md) cite encore quatre anciennes branches. Le contrat et le cadrage concordent sur trois branches pour le pilote. | Retenir Statistiques et organisation des données, Suites numériques et Fonctions et analyse. Résoudre les huit couples par libellé exact. Réutiliser les clés déjà présentes. Créer seulement les entrées manquantes explicitement approuvées dans le référentiel. |
 | Relations | Le modèle logique cite à la fois la notion et la leçon sur un défi. Les libellés du classeur sont redondants. | Porter chaque clé étrangère une fois. Déduire la notion et la branche du défi via la leçon. Utiliser les rangs du classeur, y compris pour les identifiants historiques tels que `LE-PER-02`, de rang 3. |
 | Contenu | Contraintes distantes sur statuts, unicité, formats, choix et variantes inconnues. | Identifiants stables en texte, rang unique par parent de 1 à 5, textes non vides, statut publié limité à « Validé ». Séparer les règles QCM et texte. Conserver les chaînes et les listes de variantes sans conversion numérique. |
 | Accès | Les droits, politiques RLS et fonctions existants restent à inventorier. | Protéger les tables privées et ne permettre que deux lectures authentifiées. Le catalogue omet les réponses. L’appel ciblé renvoie un seul défi avec sa réponse et son explication. Les formes refusées restent internes. |
 | Rejeu | Aucun mécanisme de publication vérifiable dans les migrations du dépôt. | Associer l’empreinte du fichier à celle des données publiées. Contrôler aussi le contenu réel au rejeu. Aucune mise à jour automatique sous un identifiant existant. |
 
-### Migrations proposées, non appliquées
+### Migrations proposées lors de l’inspection, ensuite appliquées
 
-Les scripts de revue se trouvent hors de `supabase/migrations`. Ils décrivent l’hypothèse d’une cible sans catalogue. Ils ne doivent pas être exécutés tels quels sur un modèle existant. Aucun test SQL en base n’a été réalisé.
+Lors de cette inspection, ces migrations décrivaient l’hypothèse d’une cible sans catalogue et n’étaient pas encore appliquées. Les fichiers de revue, identiques aux migrations versionnées et appliquées, ont depuis été retirés pour éviter les doublons. L’absence de tests SQL mentionnée ci-dessous décrit l’état à l’heure de l’inspection.
 
-1. [01 · Tables et contraintes](../../../../supabase/review/01_catalogue_pilote.sql) propose le schéma privé `haiko_private`, les tables `branches → notions → lessons → challenges` et le registre `pilot_imports`. L’écriture est réservée au processus de publication. Le modèle ne prévoit aucune colonne d’auteur ou de média. Aucune donnée n’est fournie par cette migration.
-2. [02 · Accès en lecture](../../../../supabase/review/02_lecture_catalogue.sql) propose `public.haiko_catalogue()` et `public.haiko_challenge(p_id)`. Les deux délèguent la lecture à des fonctions privées avec contrôle de session. L’accès direct aux tables est retiré aux rôles de l’API. Les autorisations et le schéma non exposé doivent être vérifiés sur la cible. Voir les recommandations de Supabase sur [les droits de l’API](https://supabase.com/docs/guides/api/securing-your-api) et [les fonctions PostgreSQL](https://supabase.com/docs/guides/database/functions).
+1. [01 · Tables et contraintes](../../../../../supabase/migrations/20261221170001_catalogue_pilote.sql) crée le schéma privé `haiko_private`, les tables `branches → notions → lessons → challenges` et le registre `pilot_imports`. L’écriture est réservée au processus de publication. Le modèle ne prévoit aucune colonne d’auteur ou de média. Aucune donnée n’est fournie par cette migration.
+2. [02 · Accès en lecture](../../../../../supabase/migrations/20261221170002_lecture_catalogue.sql) ajoute `public.haiko_catalogue()` et `public.haiko_challenge(p_id)`. Les deux délèguent la lecture à des fonctions privées avec contrôle de session. L’accès direct aux tables est retiré aux rôles de l’API. Les autorisations et le schéma non exposé ont été vérifiés sur la cible lors de l’application. Voir les recommandations de Supabase sur [les droits de l’API](https://supabase.com/docs/guides/api/securing-your-api) et [les fonctions PostgreSQL](https://supabase.com/docs/guides/database/functions).
 
-**Avant demande d’accord définitif**, identifier la cible de développement et relever en lecture seule les migrations, schémas exposés, tables, clés, index, contrôles, fonctions, politiques RLS et droits. Comparer aussi les identifiants et rattachements existants du pilote, notamment les 15 leçons et 75 défis historiques. En cas de catalogue existant, proposer des migrations différentielles qui conservent les clés et les dépendances. Présenter les écarts réels et les scripts définitifs avant toute écriture.
+**À la date de cette inspection, avant demande d’accord définitif**, il restait à identifier la cible et relever en lecture seule les migrations, schémas exposés, tables, clés, index, contrôles, fonctions, politiques RLS et droits. La publication ultérieure est décrite dans le rapport final.
 
 ## Séquence après approbation explicite
 
@@ -119,10 +119,10 @@ Les scripts de revue se trouvent hors de `supabase/migrations`. Ils décrivent l
 
 ## Reproduire l’inspection locale
 
-Depuis la racine du dépôt, avec Python 3.10 ou supérieur et openpyxl 3.1, utiliser [le lecteur local](../../../../scripts/inspect-pilot.py) sur la copie figée.
+Depuis la racine du dépôt, avec Python 3.10 ou supérieur et openpyxl 3.1, utiliser [le lecteur local](../../../../../scripts/import/inspect-pilot.py) sur l’instantané publié.
 
 ```sh
-python scripts/inspect-pilot.py docs/contenues/instantanes/20261221T162437Z-827904588180/Classeur_contenus_pilote.xlsx --sha256 8279045881801b212dad91b1d50dde9c8ccb6efa622adc3bc6c388472fd2d635
+python scripts/import/inspect-pilot.py docs/sprints/04-sprint/Livrables/instantanes/20261221T164206Z-a88dabaad38e/Classeur_contenus_pilote.xlsx --sha256 a88dabaad38ece3bff18e4915f3a281f6dc5d259a0606776a3f7693c9dc00dfb
 ```
 
-Le lecteur produit du JSON sur la sortie standard. Il renvoie le code 1 pour cet instantané avec 37 anomalies, dont 30 conséquences des six statuts. Les trois avertissements relatifs aux dessins sont séparés. Une empreinte différente interrompt l’inspection. Sans argument, il lit la dernière version enregistrée du classeur d’origine. Ce contrôle local ne déclenche aucune connexion à Supabase.
+Le lecteur produit du JSON sur la sortie standard. Pour cet instantané publié, il ne signale aucune anomalie bloquante; les avertissements relatifs aux dessins restent distincts. Une empreinte différente interrompt l’inspection. Sans argument, il lit le classeur de travail actuel dans `docs/contenus/`. Ce contrôle local ne déclenche aucune connexion à Supabase.

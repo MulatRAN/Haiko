@@ -31,14 +31,14 @@ Deux autres notions restent prévues hors pilote pour le lancement, soit dix not
 
 ## Production des contenus
 
-Les personnes chargées de rédiger les contenus remettront leur travail dans **un classeur Excel (.xlsx)** avec un onglet **Guide de saisie** et deux onglets de saisie. Le classeur prérempli à compléter se trouve dans [`docs/contenues/Classeur_contenus_pilote.xlsx`](../contenues/Classeur_contenus_pilote.xlsx). Les 40 leçons et 200 défis disposent déjà de leurs lignes et identifiants; les identifiants relient chaque défi à sa mini-leçon. Pour chacune des huit notions du lot pilote, la branche indiquée dans le tableau ci-dessus s’applique aux mini-leçons et défis associés.
+Les personnes chargées de rédiger les contenus remettront leur travail dans **un classeur Excel (.xlsx)** avec un onglet **Guide de saisie** et deux onglets de saisie. Le classeur prérempli à compléter se trouve dans [`docs/contenus/Classeur_contenus_pilote.xlsx`](../contenus/Classeur_contenus_pilote.xlsx). Les 40 leçons et 200 défis disposent déjà de leurs lignes et identifiants; les identifiants relient chaque défi à sa mini-leçon. Pour chacune des huit notions du lot pilote, la branche indiquée dans le tableau ci-dessus s’applique aux mini-leçons et défis associés.
 
 - **Onglet « Mini-leçons » :** identifiant de la leçon, notion, niveau de difficulté (Facile, Intermédiaire ou Avancée), titre, rappel, piste de démarche et référence aux médias éventuels. « Avancée » correspond au niveau Terminale. Le texte de la leçon respecte la limite de 30 à 100 mots, hors titre et formules.
 - **Onglet « Défis » :** identifiant du défi, identifiant de la mini-leçon associée, question, type de réponse, choix et réponse attendue pour un QCM, explication; pour une réponse texte, formes acceptées et refusées, unité et précision requise si applicable. Chaque QCM comporte trois choix, dont un seul correct.
 
 Les champs propres à un type de réponse restent vides lorsqu’ils ne s’appliquent pas. Les médias eux-mêmes sont remis séparément; le classeur contient leur référence.
 
-La correspondance détaillée des colonnes, les contrôles de cohérence, les règles de liaison et le moment de transmission des réponses attendues sont définis dans le [contrat d’intégration du classeur pilote](../contenues/contrat-import-contenus-v1.md).
+La correspondance détaillée des colonnes, les contrôles de cohérence, les règles de liaison et le moment de transmission des réponses attendues sont définis dans le [contrat d’intégration du classeur pilote](../contenus/contrat-import-contenus-v1.md).
 
 ## Sources et réserve
 

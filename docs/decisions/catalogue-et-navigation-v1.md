@@ -2,7 +2,7 @@
 
 **Statut :** décisions validées par l’équipe (confirmation du responsable du projet, 17 décembre 2026)
 **Source de travail :** [livrable Sprint 3 — catalogue et navigation](../sprints/03-sprint/Livrables/catalogue-navigation-v1.md)  
-**Données de référence :** [contrat d’intégration du classeur pilote](../contenues/contrat-import-contenus-v1.md) et [lot pilote validé](../revues/validation-contenus-pilote-2026-12-15.md).
+**Données de référence :** [contrat d’intégration du classeur pilote](../contenus/contrat-import-contenus-v1.md) et [lot pilote validé](../revues/validation-contenus-pilote-2026-12-15.md).
 
 ## Décisions retenues
 

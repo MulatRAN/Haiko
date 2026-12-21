@@ -11,8 +11,8 @@ from openpyxl import load_workbook
 
 audit = importlib.import_module("inspect-pilot")
 SHA = "a88dabaad38ece3bff18e4915f3a281f6dc5d259a0606776a3f7693c9dc00dfb"
-SNAP = audit.ROOT / "instantanes/20261221T164206Z-a88dabaad38e"
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+SNAP = ROOT / "docs/sprints/04-sprint/Livrables/instantanes/20261221T164206Z-a88dabaad38e"
 BRANCHES = {
     "Statistiques et organisation des données": "STA",
     "Suites numériques": "SUI",
@@ -81,7 +81,7 @@ def prepare():
                 notions=list(notions.values()), lessons=lessons, challenges=challenges)
     payload = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
     digest = hashlib.sha256(payload).hexdigest()
-    template = (ROOT / "scripts/publish-pilot.sql.in").read_text(encoding="utf-8")
+    template = (ROOT / "scripts/import/publish-pilot.sql.in").read_text(encoding="utf-8")
     sql = (template.replace("@XLSX@", SHA).replace("@DIGEST@", digest)
            .replace("@BASE64@", base64.b64encode(payload).decode("ascii")))
     out = ROOT / "supabase/.temp" / f"pilot-{SHA}.sql"

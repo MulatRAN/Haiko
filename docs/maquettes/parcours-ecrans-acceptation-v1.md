@@ -84,7 +84,7 @@ Les décisions fonctionnelles sont validées par l’équipe (confirmation du re
 ## Références
 
 - [Plan du sprint 3](../sprints/03-sprint/Plan_sprint_03.md)
-- [Contrat d’intégration du classeur pilote](../contenues/contrat-import-contenus-v1.md)
+- [Contrat d’intégration du classeur pilote](../contenus/contrat-import-contenus-v1.md)
 - [Authentification et sessions V1](../decisions/authentification-et-sessions-v1.md)
 - [Catalogue et navigation pédagogique V1](../decisions/catalogue-et-navigation-v1.md)
 - [Saisie et réseau V1](../decisions/saisie-et-reseau-v1.md)

@@ -2,10 +2,11 @@
   "source": {
     "classeur": "docs/contenues/Classeur_contenus_pilote.xlsx",
     "chemin_absolu": "M:\\Projet\\Haiko\\docs\\contenues\\Classeur_contenus_pilote.xlsx",
+    "chemin_actuel": "docs/contenus/Classeur_contenus_pilote.xlsx",
     "capture_utc": "2026-12-21T16:42:06.141Z",
     "modification_utc": "2026-12-21T16:40:36.397Z",
     "copie": "Classeur_contenus_pilote.xlsx",
-    "portée": "Inspection du fichier enregistré. Contrôle local réussi. Prévalidation et publication en attente. Médias exclus.",
+    "portée": "Instantané prévalidé et publié atomiquement; rejeu idempotent vérifié. Médias exclus.",
     "contrat-import-contenus-v1.md_sha256": "ecc613c9c73a3d6ca88e760282cd04d1044c04ce5c0ce4054ac695d43b33a8a7",
     "medias.json_sha256": "2b7eff1952dc836705a7e7c52cb113e261ad46d437b27426c56e4cec02ec63f7"
   },

@@ -26,7 +26,7 @@ Le responsable confirme que les décisions des tâches 1 à 4 ont été validée
 
 | Tâche | État de suivi | Référence de travail |
 |---|---|---|
-| 1. Contrat d’intégration du classeur pilote | Terminée et décisions validées par l’équipe (17/12) | [Contrat d’import V1](../../contenues/contrat-import-contenus-v1.md) |
+| 1. Contrat d’intégration du classeur pilote | Terminée et décisions validées par l’équipe (17/12) | [Contrat d’import V1](../../contenus/contrat-import-contenus-v1.md) |
 | 2. Authentification et session | Terminée et décisions validées par l’équipe (17/12) | [Authentification et sessions V1](../../decisions/authentification-et-sessions-v1.md) |
 | 3. Catalogue et navigation pédagogique | Terminée et décisions validées par l’équipe (17/12) | [Catalogue et navigation V1](../../decisions/catalogue-et-navigation-v1.md) |
 | 4. Saisie, réseau et hors ligne | Terminée et décisions validées par l’équipe (17/12) | [Saisie et réseau V1](../../decisions/saisie-et-reseau-v1.md) |
