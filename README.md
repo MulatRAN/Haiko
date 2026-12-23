@@ -23,6 +23,18 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
+### Configuration locale Supabase
+
+Copiez `.env.example` vers `.env.local`, puis renseignez l'URL du projet et sa clé
+publique `anon` depuis le dashboard Supabase :
+
+```bash
+cp .env.example .env.local
+```
+
+Ne jamais ajouter la clé `service_role` dans une variable `EXPO_PUBLIC_*` : elle
+serait visible dans le bundle de l'application. `.env.local` est ignoré par Git.
+
 In the output, you'll find options to open the app in a
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)

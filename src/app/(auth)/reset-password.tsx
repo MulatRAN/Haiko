@@ -12,11 +12,12 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { supabase } from '@/lib/supabase';
+import { getSupabaseClient } from '@/lib/supabase';
 
 export default function ResetPasswordScreen() {
   const url = Linking.useURL();
   const router = useRouter();
+  const supabase = getSupabaseClient();
 
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -78,7 +79,7 @@ export default function ResetPasswordScreen() {
     };
 
     handleRecovery();
-  }, [url]);
+  }, [url, supabase]);
 
   const handleUpdatePassword = async () => {
     setErrorMsg(null);

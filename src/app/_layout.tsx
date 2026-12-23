@@ -3,7 +3,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme, ActivityIndicator, View } from 'react-native';
 import { useEffect } from 'react';
 
+import { SupabaseConfigurationError } from '@/components/supabase-configuration-error';
 import { AuthProvider, useAuth } from '@/hooks/AuthContext';
+import { getSupabaseConfig } from '@/lib/supabase';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -42,6 +44,12 @@ function NavigationGuard() {
 
 export default function TabLayout() {
     const colorScheme = useColorScheme();
+    const supabaseConfig = getSupabaseConfig();
+
+    if (!supabaseConfig) {
+        return <SupabaseConfigurationError />;
+    }
+
     return (
         <AuthProvider>
             <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>

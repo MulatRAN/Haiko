@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { getSupabaseClient } from '@/lib/supabase';
 
 export type Branch = { id: string; name: string };
 export type Notion = { id: string; branch_id: string; name: string };
@@ -26,6 +26,7 @@ export type Catalogue = {
 };
 
 export async function fetchCatalogue(): Promise<Catalogue> {
+  const supabase = getSupabaseClient();
   const { data, error } = await supabase.rpc('haiko_catalogue');
   if (error) throw error;
   if (!data) throw new Error('Catalogue indisponible.');
@@ -46,6 +47,7 @@ export type Challenge = ChallengeSummary & {
 };
 
 export async function fetchChallenge(id: string): Promise<Challenge> {
+  const supabase = getSupabaseClient();
   const { data, error } = await supabase.rpc('haiko_challenge', { p_id: id });
   if (error) throw error;
   if (!data) throw new Error('Défi indisponible.');
