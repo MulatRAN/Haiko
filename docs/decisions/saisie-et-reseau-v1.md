@@ -2,7 +2,7 @@
 
 **Statut :** décisions validées par l’équipe (confirmation du responsable du projet, 17 décembre 2026)
 **Source de travail :** [livrable Sprint 3 — saisie, envoi et hors réseau](../sprints/03-sprint/Livrables/saisie-reseau-hors-ligne-v1.md)  
-**Périmètre pilote :** 53 QCM à trois choix et 22 défis texte, dont 20 numériques ou à cases et 2 réponses en mots.
+**Périmètre pilote :** 153 QCM à trois choix et 47 défis texte, dont 45 numériques ou à cases et 2 réponses en mots.
 
 ## Décisions retenues pour la saisie
 

@@ -4,6 +4,10 @@
 **Statut :** base exhaustive de structuration, consolidée à partir des progressions officielles accessibles  
 **Périmètre documentaire :** répartitions annuelles ministérielles 2024–2025 du lycée, couvrant la seconde T10 et les séries A, C, D, L, S et OSE en première et terminale
 
+## Découpage pédagogique du pilote
+
+Le [cadrage des huit notions](cadrage-notions-lancement.md) donne les libellés à utiliser dans le catalogue. Les pourcentages et les évolutions forment deux parcours, tout comme les deux familles de suites. En analyse, quatre parcours distinguent le sens de la dérivée, son calcul, les variations et les valeurs extrêmes. Ce découpage pédagogique ne modifie pas le périmètre du programme de référence.
+
 ## Décision de classement
 
 Le catalogue Haiko est structuré ainsi : **branche → notion → mini-leçon → défi**. Les branches ci-dessous constituent le classement de l’application. Elles regroupent les chapitres et contenus relevés dans les progressions ministérielles consultées; elles ne prétendent pas reproduire une nomenclature officielle unique.

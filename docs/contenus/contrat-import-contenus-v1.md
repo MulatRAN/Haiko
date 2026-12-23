@@ -1,6 +1,6 @@
 # Contrat d’intégration du classeur de contenus pilote — V1
 
-**Statut :** contrat validé par l’équipe le 17 décembre 2026; schéma amendé par le responsable le 17 décembre : aucun champ Auteur n’est requis
+**Périmètre actualisé** — Huit notions en relecture. La validation du contrat initial ne vaut pas validation du contenu élargi.
 
 **Livrable de sprint associé :** [parcours, saisie et scénarios d’acceptation](../sprints/03-sprint/Livrables/parcours-ecrans-et-acceptation-v1.md)
 
@@ -12,13 +12,15 @@ Ce contrat décrit la correspondance entre le classeur éditorial et le modèle 
 
 ## Sources et format d’entrée
 
-- Classeur partagé : [Classeur_contenus_pilote](https://docs.google.com/spreadsheets/d/16nETCYpmLvjgsmA5kUd3N7zoH6-fqwXaLC1yWCJ88aA/edit?gid=1534684771#gid=1534684771).
-- Copie validée conservée dans le dépôt : [Classeur_contenus_pilote.xlsx](./Classeur_contenus_pilote.xlsx).
+- Ancien classeur partagé, à vérifier avant toute reprise : [Classeur_contenus_pilote](https://docs.google.com/spreadsheets/d/16nETCYpmLvjgsmA5kUd3N7zoH6-fqwXaLC1yWCJ88aA/edit?gid=1534684771#gid=1534684771).
+- Version de travail conservée dans le dépôt : [Classeur_contenus_pilote.xlsx](./Classeur_contenus_pilote.xlsx).
 - Onglets de données : **Mini-leçons** et **Défis**. **Guide de saisie** est une notice, pas une table de données.
 - Pour chaque mise en production, exporter et figer une copie `.xlsx` approuvée. Un export CSV UTF-8 par onglet peut servir aux contrôles, mais ne doit pas être utilisé seul pour importer les deux tables.
 - Repérer les en-têtes par leur nom exact, pas par leur position de colonne. Les lignes de titre et de consignes au-dessus des en-têtes ne sont pas des données. Ignorer mise en forme, filtres et commentaires comme valeurs métier.
 - Lire les cellules textuelles comme des chaînes. Ne pas convertir automatiquement les réponses, choix ou nombres décimaux en nombres machine : préserver virgules, points, fractions, unités et notation mathématique. Seuls les champs de rang sont convertis en entiers.
 - `Mots (auto)` est calculé dans le classeur; ne pas en faire un champ de contenu. Recalculer le contrôle de longueur à l’import.
+
+- Ignorer une éventuelle colonne historique `Auteur`. Elle ne fait pas partie du contrat.
 
 ## Identités et liens
 
@@ -32,9 +34,14 @@ Le parcours de données suit **branche → notion → mini-leçon → défi**.
 
 | Notion canonique | Branche canonique |
 |---|---|
-| Pourcentages, proportions et taux d’évolution | Statistiques et organisation des données |
-| Suites arithmétiques et géométriques | Suites numériques |
-| Dérivation et variations de fonctions | Fonctions et analyse |
+| Comprendre les pourcentages | Statistiques et organisation des données |
+| Les augmentations et les réductions | Statistiques et organisation des données |
+| Les suites arithmétiques | Suites numériques |
+| Les suites géométriques | Suites numériques |
+| Comprendre la dérivée | Fonctions et analyse |
+| Calculer une dérivée | Fonctions et analyse |
+| Étudier les variations d’une fonction | Fonctions et analyse |
+| Trouver un maximum ou un minimum | Fonctions et analyse |
 
 Une divergence entre la branche ou la notion d’un défi et celles de sa mini-leçon est une erreur, même si les deux valeurs existent séparément.
 
@@ -45,7 +52,7 @@ Une divergence entre la branche ou la notion d’un défi et celles de sa mini-l
 | `ID leçon` | Chaîne; identifiant stable de la mini-leçon | Obligatoire, unique, non modifiable. Rejeter les doublons et les identifiants vides. |
 | `Notion` | Référence vers une notion existante | Obligatoire; correspondance exacte au référentiel et cohérence avec `Branche`. |
 | `Niveau de difficulté` | Enumération pédagogique : `Facile`, `Intermédiaire`, `Avancée` | Obligatoire; accepter uniquement ces valeurs. `Avancée` correspond au niveau Terminale. Ce niveau décrit la mini-leçon, pas automatiquement le barème du défi. |
-| `N° leçon` | Entier de présentation | Facultatif dans la source actuelle; si renseigné, entier de 1 à 5 et unique dans la notion. S’il est vide, déduire le rang du suffixe numérique de `ID leçon` et produire un avertissement; rejeter si ce rang ne peut pas être déduit. |
+| `N° leçon` | Entier de présentation | Obligatoire de 1 à 5 et unique dans la notion. Le rang ne se déduit jamais de l’identifiant historique. |
 | `Titre` | Chaîne affichée comme titre | Obligatoire, non vide après retrait des espaces périphériques. |
 | `Rappel utile` | Texte pédagogique | Obligatoire et non vide. À conserver comme texte, sans le transformer en HTML exécutable. |
 | `Piste de démarche` | Texte pédagogique | Obligatoire et non vide. Avec le rappel, satisfaire la limite validée de 30 à 100 mots, hors titre et formules. |
@@ -75,6 +82,7 @@ Une divergence entre la branche ou la notion d’un défi et celles de sa mini-l
 | `Statut` | État éditorial | Obligatoire; seule la valeur `Validé` peut être publiée. |
 | `Relecture / commentaires` | Métadonnée éditoriale | Facultatif; exclu du contenu affiché. |
 | `Branche` | Libellé de contrôle | Obligatoire; doit correspondre à la branche de la notion de la mini-leçon liée. La relation applicative passe par la notion. |
+| `Références média` | Fichier facultatif | Même règle que pour les mini-leçons. |
 
 Pour un QCM, la lettre attendue désigne l’unique choix enregistré comme correct. L’importeur peut vérifier la structure (trois choix distincts et une seule lettre attendue), mais la validité mathématique de la réponse et la qualité des distracteurs nécessitent une relecture éditoriale.
 
@@ -92,14 +100,14 @@ L’import se fait d’abord en prévalidation, puis en publication atomique. Un
 | Identifiants | Identifiant vide ou dupliqué; identifiant défi lié à une leçon absente; rang dupliqué dans une leçon. |
 | Référentiel | Notion ou branche inconnue; branche-notion invalide; notion ou branche du défi différente de celle de sa leçon. |
 | Publication | Une ligne du lot n’est pas `Validé`; mini-leçon ou défi requis incomplet. |
-| Couverture du pilote | Le lot ne contient pas les 15 mini-leçons prévues (5 par notion) et les 75 défis prévus (5 par mini-leçon), ou une mini-leçon ne possède pas exactement cinq défis. |
-| Mini-leçon | Niveau invalide; rappel/piste vide ou hors de la limite 30–100 mots; média non résolu; rang invalide si renseigné. |
+| Couverture du pilote | Exiger les huit notions canoniques, cinq mini-leçons par notion et cinq défis par leçon, soit 40 mini-leçons et 200 défis. |
+| Mini-leçon | Niveau invalide; rappel/piste vide ou hors de la limite 30–100 mots; média non résolu; rang absent ou invalide. |
 | QCM | Choix manquant ou dupliqué; clé attendue autre que A/B/C; formes de réponse texte renseignées. |
 | Texte | Réponse attendue ou listes de formes manquantes; séparateur ambigu; variante acceptée incorrecte ou en conflit avec un exemple refusé; choix QCM renseigné. |
 | Cohérence pédagogique | Question/réponse/explication incohérentes, unité ou précision contradictoire, ou variation de statut de publication dans un même lot. |
 | Médias | Référence absente du manifeste ou asset non disponible. Le fichier média est remis séparément; le classeur ne le transporte pas. |
 
-Chaque erreur doit être rapportée avec l’onglet, le numéro de ligne source, l’identifiant si disponible, le champ, un code stable et un message explicite. Les avertissements (par exemple rang de leçon déduit, commentaire présent ou formule de mots indisponible) sont séparés des erreurs et ne doivent pas être silencieusement convertis en succès. Le rapport indique les totaux lus, acceptés, rejetés et les motifs. Une publication n’est possible qu’après correction et nouvelle validation complète.
+Chaque erreur doit être rapportée avec l’onglet, le numéro de ligne source, l’identifiant si disponible, le champ, un code stable et un message explicite. Les avertissements (par exemple commentaire présent ou formule de mots indisponible) sont séparés des erreurs et ne doivent pas être silencieusement convertis en succès. Le rapport indique les totaux lus, acceptés, rejetés et les motifs. Une publication n’est possible qu’après correction et nouvelle validation complète.
 
 Une réimportation du même instantané ne doit pas créer de doublons. Les identifiants restent stables; une modification de contenu sous un identifiant publié nécessite une nouvelle livraison approuvée. Une suppression ou un retrait doit être explicite, jamais inféré de l’absence d’une ligne.
 
@@ -111,17 +119,15 @@ Une réimportation du même instantané ne doit pas créer de doublons. Les iden
 - Pour les points, le client envoie la réponse brute, pas un booléen `correct` ni un score faisant autorité. Le serveur la revérifie pour l’attribution selon l’architecture V1.
 - Les médias référencés restent privés dans R2; l’application ne stocke que les références et l’accès passe par le Worker authentifié défini dans l’architecture.
 
-## Écarts constatés avant l’import du lot
+## Contrôle local
 
-L’export du Google Sheet consulté et le fichier `.xlsx` validé dans le dépôt ne sont pas actuellement équivalents :
+Exécuter `node scripts/check-pilot.mjs` à la racine pour vérifier les rangs, les liens entre leçons et défis, les formats de réponse et les empreintes des images dans l’export JSON. Après une modification du classeur, synchroniser ses exports avant ce contrôle. La relecture des mathématiques reste distincte.
 
-1. Les lignes consultées dans le Google Sheet portent le statut `En relecture`, alors que la copie `.xlsx` locale et la validation d’équipe du 15 décembre les donnent comme `Validé`. L’import doit utiliser un instantané validé et aligné, jamais le Google Sheet vivant sans contrôle de statut.
-2. `N° leçon` est vide pour les 15 mini-leçons malgré la consigne disant qu’il est prérempli. Le contrat prévoit donc le rang dérivé de l’identifiant avec avertissement, jusqu’à ce que la colonne soit renseignée.
-3. La colonne `Auteur` est retirée des onglets Mini-leçons et Défis et ne fait plus partie du contrat d’import ni des conditions de publication. Si un ancien instantané contient encore cette colonne, l’importeur l’ignore; exporter une nouvelle copie approuvée pour conserver une source cohérente.
-4. Les exemples de formes textuelles consultés dans le Google Sheet utilisent `;`, tandis que le Guide de saisie indique `|` et que la copie `.xlsx` validée utilise `|`. Normaliser les cellules de la source à `|`; l’importeur ne doit pas deviner le séparateur.
-5. Le classeur renseigne le niveau sur la mini-leçon, mais pas de difficulté propre à chaque défi. Ne pas déduire la difficulté de points du niveau pédagogique de la mini-leçon : les échelles diffèrent dans les décisions actuelles. La difficulté nécessaire au calcul des points doit être fournie par une décision ou un champ dédié avant d’automatiser le barème.
+## Avant publication
 
-La copie inspectée contient 15 mini-leçons et 75 défis (53 QCM, 22 réponses texte); les identifiants sont uniques et les liens défi → mini-leçon sont résolus. Les références média sont vides dans le lot observé. Ces constats structurels ne remplacent pas les contrôles de contenu ni la mise en conformité des écarts ci-dessus.
+Le lot comporte 153 QCM et 47 réponses texte. Les 15 leçons et 75 défis initiaux gardent leurs identifiants. Mettre à jour leurs rattachements par identifiant, sans recréer les lignes. Les nouvelles références de média et les anciennes sont inventoriées dans [le manifeste](medias.json). Les fichiers de travail et leurs réponses restent hors du client.
+
+La validation antérieure porte sur le lot initial. Relire les textes, les choix, les équivalences et les images avant de changer les statuts. La difficulté des points reste à préciser indépendamment du niveau de la leçon.
 
 ## Références de décision
 

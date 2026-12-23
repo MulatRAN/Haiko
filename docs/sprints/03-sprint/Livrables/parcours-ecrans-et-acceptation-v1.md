@@ -83,7 +83,7 @@ La validation par l’équipe reste à consigner après relecture de ce document
 ## Références
 
 - [Plan du sprint 3](../Plan_sprint_03.md)
-- [Contrat d’intégration du classeur pilote](../../../contenues/contrat-import-contenus-v1.md)
+- [Contrat d’intégration du classeur pilote](../../../contenus/contrat-import-contenus-v1.md)
 - [Authentification et sessions V1](authentification-session-V1.md)
 - [Catalogue et navigation pédagogique V1](catalogue-navigation-v1.md)
 - [Saisie, envoi et cas hors réseau V1](saisie-reseau-hors-ligne-v1.md)
