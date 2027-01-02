@@ -24,37 +24,39 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
 
 const styles = StyleSheet.create({
   small: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: 500,
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '600',
   },
   smallBold: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: 700,
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '800',
   },
   default: {
     fontSize: 16,
-    lineHeight: 24,
-    fontWeight: 500,
+    lineHeight: 23,
+    fontWeight: '600',
   },
   title: {
-    fontSize: 48,
-    fontWeight: 600,
-    lineHeight: 52,
+    fontSize: 28,
+    fontWeight: '900',
+    lineHeight: 34,
   },
   subtitle: {
-    fontSize: 32,
-    lineHeight: 44,
-    fontWeight: 600,
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: '900',
   },
   link: {
-    lineHeight: 30,
+    lineHeight: 22,
     fontSize: 14,
+    fontWeight: '800',
   },
   linkPrimary: {
-    lineHeight: 30,
+    lineHeight: 22,
     fontSize: 14,
+    fontWeight: '800',
   },
   code: {
     fontFamily: Fonts.mono,

@@ -1,23 +1,19 @@
-import { Link } from 'expo-router';
-import React, { useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from 'react-native';
+import { Link, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { HaikoButton, HaikoField, HaikoHeader, HaikoScreen } from '@/components/ui/haiko-ui';
+import { HaikoIcon } from '@/components/ui/haiko-icons';
+import { Fibo } from '@/components/ui/fibo';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { useTextScale } from '@/hooks/TextScaleContext';
 import { useTheme } from '@/hooks/use-theme';
 import { connecterAvecEmail } from '@/services/authService';
 
 export default function LoginScreen() {
-  const { scale } = useTextScale();
+  const router = useRouter();
   const theme = useTheme();
+  const { scale } = useTextScale();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -26,29 +22,18 @@ export default function LoginScreen() {
 
   const handleLogin = async () => {
     setErrorMsg(null);
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
       setErrorMsg('Veuillez saisir une adresse e-mail valide.');
       return;
     }
-
     if (password.length < 8) {
       setErrorMsg('Le mot de passe doit contenir au moins 8 caractères.');
       return;
     }
-
     setSubmitting(true);
     try {
       const { error } = await connecterAvecEmail(email, password);
-      if (error) {
-        if (error.message.toLowerCase().includes('invalid login credentials')) {
-          setErrorMsg('E-mail ou mot de passe incorrect.');
-        } else {
-          setErrorMsg('La connexion a échoué. Vérifiez vos informations et réessayez.');
-        }
-      }
-      // Si succès : NavigationGuard détecte la session et redirige automatiquement vers '/'
+      if (error) setErrorMsg(error.message.toLowerCase().includes('invalid login credentials') ? 'E-mail ou mot de passe incorrect.' : 'La connexion a échoué. Vérifiez vos informations et réessayez.');
     } catch {
       setErrorMsg('Erreur réseau. Vérifiez votre connexion internet et réessayez.');
     } finally {
@@ -57,97 +42,33 @@ export default function LoginScreen() {
   };
 
   return (
-
-    <ThemedView style={styles.page}>
-      <ScrollView contentContainerStyle={styles.container}>
-      <ThemedText type="title" style={styles.title}>
-        Connexion Haiko
-      </ThemedText>
-
-
-
-      <TextInput
-        accessibilityLabel="Adresse e-mail"
-        style={[styles.input, { fontSize: 16 * scale, borderColor: theme.border, backgroundColor: theme.inputBackground, color: theme.text }]}
-        placeholder="Adresse e-mail"
-        placeholderTextColor={theme.placeholder}
-        autoCapitalize="none"
-        keyboardType="email-address"
-        value={email}
-        onChangeText={setEmail}
-      />
-
-      <View style={[styles.passwordContainer, { borderColor: theme.border, backgroundColor: theme.inputBackground }]}>
-        <TextInput
-          accessibilityLabel="Mot de passe"
-          style={[styles.passwordInput, { fontSize: 16 * scale, color: theme.text }]}
-          placeholder="Mot de passe"
-          placeholderTextColor={theme.placeholder}
-          secureTextEntry={!showPassword}
-          value={password}
-          onChangeText={setPassword}
-        />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-          onPress={() => setShowPassword(!showPassword)}
-          style={styles.toggleBtn}
-        >
-          <ThemedText type="link">{showPassword ? 'Masquer' : 'Afficher'}</ThemedText>
-        </Pressable>
+    <HaikoScreen contentStyle={styles.content}>
+      <HaikoHeader onBack={() => router.back()} />
+      <View style={styles.hero}><View style={styles.heroCopy}><ThemedText type="title">Content de te revoir !</ThemedText><ThemedText themeColor="textSecondary">Connecte-toi pour retrouver ta notion en cours.</ThemedText></View><Fibo width={118} height={112} /></View>
+      <View style={styles.form}>
+        <HaikoField label="Adresse e-mail" icon="mail" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="mialy.r@mail.mg" style={{ minHeight: 56 }} />
+        <View style={styles.passwordGroup}><HaikoField label="Mot de passe" icon="lock" value={password} onChangeText={setPassword} secureTextEntry={!showPassword} placeholder="••••••••" style={{ minHeight: 56, paddingRight: 52 }} /><Pressable accessibilityRole="button" accessibilityLabel={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} onPress={() => setShowPassword((value) => !value)} style={styles.passwordToggle}><HaikoIcon name="eye" width={20} height={20} color={theme.textSecondary} /></Pressable></View>
+        <Link href="/forgot-password" asChild><Pressable style={styles.forgot}><ThemedText type="link" style={{ color: theme.primary }}>Mot de passe oublié ?</ThemedText></Pressable></Link>
+        {errorMsg ? <ThemedText accessibilityLiveRegion="polite" style={[styles.error, { color: theme.error, fontSize: 14 * scale }]}>{errorMsg}</ThemedText> : null}
+        <HaikoButton label="Se connecter" onPress={() => void handleLogin()} loading={submitting} />
+        <View style={styles.separator}><View style={[styles.separatorLine, { backgroundColor: theme.border }]} /><ThemedText type="small" themeColor="textSecondary">ou</ThemedText><View style={[styles.separatorLine, { backgroundColor: theme.border }]} /></View>
+        <HaikoButton label="Continuer avec Google" onPress={() => undefined} variant="outline" disabled />
       </View>
-
-      {errorMsg && <ThemedText accessibilityLiveRegion="polite" style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
-
-      <Pressable style={[styles.button, { backgroundColor: theme.primary }]} onPress={handleLogin} disabled={submitting}>
-        {submitting ? (
-          <ActivityIndicator color={theme.primaryText} />
-        ) : (
-          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale, color: theme.primaryText }]}>Se connecter</ThemedText>
-        )}
-      </Pressable>
-
-      <Link href="/forgot-password" style={styles.link}>
-        <ThemedText type="link">Mot de passe oublié ?</ThemedText>
-      </Link>
-
-      <Link href="/register" style={styles.link}>
-        <ThemedText type="link">Pas encore de compte ? S&apos;inscrire</ThemedText>
-      </Link>
-
-      </ScrollView>
-    </ThemedView>
+      <View style={styles.footer}><ThemedText themeColor="textSecondary">Pas encore de compte ? </ThemedText><Link href="/register" asChild><Pressable><ThemedText type="link" style={{ color: theme.primary }}>Créer un compte</ThemedText></Pressable></Link></View>
+    </HaikoScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1 },
-  container: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 16 },
-  title: { textAlign: 'center', marginBottom: 8 },
-  input: {
-    minHeight: 48,
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: 14,
-    fontSize: 16,
-  },
-  passwordContainer: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderRadius: 10,
-  },
-  passwordInput: { flex: 1, minHeight: 48, padding: 14, fontSize: 16 },
-  toggleBtn: { minHeight: 48, paddingHorizontal: 14, justifyContent: 'center' },
-  error: { fontSize: 14 },
-  button: {
-    minHeight: 48,
-    padding: 16,
-    borderRadius: 10,
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  buttonText: { fontWeight: 'bold', fontSize: 16 },
-  link: { textAlign: 'center', marginTop: 8 },
+  content: { gap: 18, paddingTop: 4 },
+  hero: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, minHeight: 130 },
+  heroCopy: { flex: 1, gap: 8 },
+  form: { gap: 14 },
+  passwordGroup: { position: 'relative' },
+  passwordToggle: { position: 'absolute', right: 4, bottom: 4, minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  forgot: { minHeight: 48, alignItems: 'flex-end', justifyContent: 'center' },
+  separator: { flexDirection: 'row', alignItems: 'center', gap: 12, marginVertical: 2 },
+  separatorLine: { flex: 1, height: 1 },
+  error: { lineHeight: 20 },
+  footer: { marginTop: 'auto', paddingTop: 24, paddingBottom: 8, flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' },
 });

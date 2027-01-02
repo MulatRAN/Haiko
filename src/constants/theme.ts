@@ -9,34 +9,50 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-    primary: '#2563eb',
+    text: '#1E1B3A',
+    background: '#FFF8F0',
+    backgroundElement: '#FFFFFF',
+    backgroundSelected: '#EEE9FF',
+    textSecondary: '#66627F',
+    primary: '#6C4DF6',
     primaryText: '#ffffff',
-    error: '#b91c1c',
-    success: '#15803d',
-    border: '#8793a5',
-    selectedBorder: '#3975e5',
-    inputBackground: '#ffffff',
-    placeholder: '#6b7280',
+    error: '#C2372A',
+    success: '#15803D',
+    border: '#D9D3E8',
+    selectedBorder: '#6C4DF6',
+    inputBackground: '#FFFFFF',
+    placeholder: '#8B879F',
+    lesson: '#0A6F64',
+    lessonBackground: '#DDF7F2',
+    warning: '#B0470F',
+    points: '#8F5500',
+    pointsBackground: '#FFF1D6',
+    cardShadow: '#D9D2E5',
+    successBackground: '#E7F9EE',
+    errorBackground: '#FFF1EF',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-    primary: '#2563eb',
+    text: '#F4F2FF',
+    background: '#141226',
+    backgroundElement: '#201D36',
+    backgroundSelected: '#2C2552',
+    textSecondary: '#ABA7C6',
+    primary: '#6C4DF6',
     primaryText: '#ffffff',
-    error: '#fca5a5',
-    success: '#86efac',
-    border: '#8793a5',
-    selectedBorder: '#60a5fa',
-    inputBackground: '#212225',
-    placeholder: '#B0B4BA',
+    error: '#FF9C90',
+    success: '#6EE7A0',
+    border: '#8C88A6',
+    selectedBorder: '#B4A2FF',
+    inputBackground: '#201D36',
+    placeholder: '#ABA7C6',
+    lesson: '#7DE1D3',
+    lessonBackground: '#143B38',
+    warning: '#FFB38A',
+    points: '#FFD580',
+    pointsBackground: '#493619',
+    cardShadow: '#0B0A17',
+    successBackground: '#14301F',
+    errorBackground: '#361B22',
   },
 } as const;
 
@@ -75,6 +91,28 @@ export const Spacing = {
   four: 24,
   five: 32,
   six: 64,
+} as const;
+
+export const Radii = {
+  small: 10,
+  medium: 16,
+  large: 24,
+  pill: 999,
+} as const;
+
+export const Typography = {
+  title: 28,
+  subtitle: 20,
+  body: 16,
+  small: 13,
+  label: 12,
+} as const;
+
+export const HaikoShadow = {
+  offset: { width: 0, height: 4 },
+  opacity: 1,
+  radius: 0,
+  elevation: 4,
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;

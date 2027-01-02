@@ -3,6 +3,8 @@ import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import { ChallengeExerciseActions } from "./challengeExerciseActions";
 import { ThemedText } from "@/components/themed-text";
+import { HaikoCard, HaikoTag } from "@/components/ui/haiko-ui";
+import { HaikoIcon } from "@/components/ui/haiko-icons";
 import { useAuth } from "@/hooks/AuthContext";
 import { useTextScale } from "@/hooks/TextScaleContext";
 import { useTheme } from "@/hooks/use-theme";
@@ -237,8 +239,8 @@ export function ChallengeExercise({
 
   return (
     <>
-      <ThemedText type="title">Défi {challenge.position}</ThemedText>
-      <ThemedText>{challenge.question}</ThemedText>
+      <View style={styles.topbar}><View style={styles.topbarCopy}><HaikoTag tone={challenge.kind === "Choix multiple" ? "primary" : "lesson"}>Défi {challenge.position}</HaikoTag><ThemedText type="small" themeColor="textSecondary">{challenge.kind}</ThemedText></View><View style={styles.stepDots}><View style={styles.dotDone} /><View style={styles.dotActive} /></View></View>
+      <HaikoCard style={styles.questionCard}><ThemedText>{challenge.question}</ThemedText></HaikoCard>
       {result === null && (challenge.kind === "Choix multiple"
         ? (
           <View style={styles.group}>
@@ -258,14 +260,14 @@ export function ChallengeExercise({
                       onPress={() => updateAnswer(value)}
                       style={[
                         styles.choice,
-                        { borderColor: theme.border },
+                        { borderColor: theme.border, backgroundColor: theme.inputBackground },
                         answer === value && [
                           styles.selected,
-                          { borderColor: theme.selectedBorder },
+                          { borderColor: theme.selectedBorder, backgroundColor: theme.backgroundSelected },
                         ],
                       ]}
                     >
-                      <ThemedText>{value}. {choice}</ThemedText>
+                      <View style={[styles.choiceKey, { borderColor: answer === value ? theme.primary : theme.border, backgroundColor: answer === value ? theme.primary : theme.backgroundElement }]}><ThemedText style={{ color: answer === value ? theme.primaryText : theme.text }}>{value}</ThemedText></View><ThemedText style={styles.choiceText}>{choice}</ThemedText>{answer === value ? <HaikoIcon name="check" width={22} height={22} color={theme.primary} /> : null}
                     </Pressable>
                   )
                   : null;
@@ -275,9 +277,7 @@ export function ChallengeExercise({
         )
         : (
           <View style={styles.group}>
-            <ThemedText>
-              Réponse {challenge.unit ? `(en ${challenge.unit})` : ""}
-            </ThemedText>
+            <ThemedText type="smallBold">Ta réponse {challenge.unit ? `(en ${challenge.unit})` : ""}</ThemedText>
             <TextInput
               accessibilityLabel="Votre réponse"
               accessibilityHint="Saisissez votre réponse."
@@ -288,7 +288,7 @@ export function ChallengeExercise({
               autoCapitalize="none"
               autoCorrect={false}
               editable={!disabled}
-              style={[styles.input, { fontSize: 16 * scale, borderColor: theme.border, color: theme.text, backgroundColor: theme.inputBackground }]}
+              style={[styles.input, { fontSize: 24 * scale, borderColor: theme.selectedBorder, color: theme.text, backgroundColor: theme.inputBackground }]}
             />
             {challenge.precision_rule && (
               <ThemedText type="small">
@@ -305,7 +305,7 @@ export function ChallengeExercise({
                     accessibilityState={{ disabled }}
                     disabled={disabled}
                     onPress={() => pressKey(key)}
-                    style={[styles.key, { borderColor: theme.border }]}
+                    style={[styles.key, { borderColor: theme.border, backgroundColor: theme.backgroundElement }]}
                   >
                     <ThemedText>{key}</ThemedText>
                   </Pressable>
@@ -348,27 +348,38 @@ export function ChallengeExercise({
 
 const styles = StyleSheet.create({
   group: { gap: 12 },
+  topbar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  topbarCopy: { gap: 5 },
+  stepDots: { flexDirection: "row", gap: 6, alignItems: "center" },
+  dotDone: { width: 32, height: 6, borderRadius: 6, backgroundColor: "#14B8A6" },
+  dotActive: { width: 32, height: 6, borderRadius: 6, backgroundColor: "#6C4DF6" },
+  questionCard: { gap: 8 },
   choice: {
-    minHeight: 48,
-    padding: 14,
+    minHeight: 64,
+    padding: 10,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 16,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
   },
   selected: { borderWidth: 2 },
+  choiceKey: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  choiceText: { flex: 1 },
   input: {
-    minHeight: 48,
+    minHeight: 60,
     padding: 12,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 12,
   },
-  keypad: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  keypad: { flexDirection: "row", flexWrap: "wrap", gap: 8, padding: 8, borderRadius: 16 },
   key: {
-    width: "23%",
+    width: "31%",
     minHeight: 48,
     padding: 12,
     alignItems: "center",
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: 10,
   },
   announcement: {
     position: "absolute",
