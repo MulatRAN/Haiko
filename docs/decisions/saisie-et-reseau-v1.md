@@ -1,6 +1,6 @@
 # Saisie des réponses et gestion du réseau — V1
 
-**Statut :** décisions validées par l’équipe (confirmation du responsable du projet, 17 décembre 2026)
+**Statut :** décisions validées et implémentées pour le périmètre Sprint 4 (confirmation du responsable du projet, 17 décembre 2026)
 **Source de travail :** [livrable Sprint 3 — saisie, envoi et hors réseau](../sprints/03-sprint/Livrables/saisie-reseau-hors-ligne-v1.md)  
 **Périmètre pilote :** 153 QCM à trois choix et 47 défis texte, dont 45 numériques ou à cases et 2 réponses en mots.
 
@@ -22,6 +22,8 @@
 - Réessayer au retour du réseau et à l’ouverture de l’application; permettre aussi une reprise manuelle. Pendant que l’app reste ouverte, appliquer les délais 2, 5, 15, 30 secondes, puis 60 secondes. Traiter les envois en attente dans l’ordre, un à la fois.
 - Un refus client du serveur (autre erreur 4xx) n’est pas rejoué automatiquement; afficher qu’il n’a pas été enregistré et conserver le diagnostic technique hors de l’interface élève.
 
+Le Sprint 4 a livré cette chaîne avec une file persistante isolée par utilisateur, un worker FIFO et une Edge Function `submit-answer` authentifiée qui appelle une fonction PostgreSQL privée transactionnelle. Un 404 Supabase indiquant que la fonction est absente est traité comme une erreur rejouable; il ne doit pas être confondu avec un refus de réponse. La validation Android de chaque scénario réseau reste une suite de recette documentée, sans modifier ces règles.
+
 ## Accès hors ligne et déconnexion
 
 | Donnée ou action | Règle proposée |
@@ -33,7 +35,7 @@
 | Envoi, connexion et classement | Requièrent le réseau. |
 | Déconnexion avec envoi en attente | Avertir avant confirmation; après confirmation, supprimer les données privées temporaires, contenus hors ligne et envois en attente. |
 
-Un contenu est remplacé lorsqu’une version plus récente est publiée. Téléchargement manuel d’une notion complète, envoi app fermée et support TalkBack spécifique au pavé sont reportés (ce dernier au sprint 4). Le passage des deux défis « minimum local » en QCM et la prise en charge des négatifs, racines, parenthèses et autres puissances sont également reportés.
+Un contenu est remplacé lorsqu’une version plus récente est publiée. Téléchargement manuel d’une notion complète et cache hors ligne complet restent reportés. Le support TalkBack spécifique au pavé a été implémenté au Sprint 4; sa recette manuelle sur appareil reste à exécuter. Le passage des deux défis « minimum local » en QCM et la prise en charge des négatifs, racines, parenthèses et autres puissances sont également reportés.
 
 ## Scénarios d’acceptation
 

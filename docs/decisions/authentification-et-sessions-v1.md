@@ -1,6 +1,6 @@
 # Authentification et sessions — V1
 
-**Statut :** décisions validées par l’équipe; décision amendée par le responsable du projet le 17 décembre 2026
+**Statut :** décisions validées et appliquées au Sprint 4; décision amendée par le responsable du projet le 17 décembre 2026
 **Source de travail :** [livrable Sprint 3 — authentification et sessions](../sprints/03-sprint/Livrables/authentification-session-V1.md)  
 **Architecture :** React Native, Supabase Auth et stockage sécurisé Android, selon l’architecture V1.
 
@@ -35,6 +35,12 @@ La décision du responsable du projet du 17 décembre 2026 remplace l’exigence
 ## Scénarios d’acceptation
 
 La base de recette AUTH du [livrable de sprint](../sprints/03-sprint/Livrables/authentification-session-V1.md) est à jour selon la présente décision : l’inscription donne accès au catalogue sans confirmation par e-mail; les scénarios couvrent la reprise de session, la réinitialisation neutre et l’absence de liaison automatique.
+
+## Consolidation Sprint 4
+
+Le Sprint 4 confirme l’usage volontaire du projet Supabase `bsbmvexmesmoedhvuoad`, identifié comme « PRODUCTION » par Supabase, pour le développement et les validations de l’équipe. Aucun projet Supabase de développement séparé n’est requis dans le périmètre actuel.
+
+L’inscription, la connexion, la déconnexion, le stockage sécurisé et la restauration de session sont livrés dans l’application. Le parcours de récupération du mot de passe existe, mais sa validation Android finale avec SMTP et retour profond reste une suite de recette avant ouverture publique. La connexion Google reste dans le backlog et n’est pas considérée comme livrée au Sprint 4.
 
 ## Historique et liens
 

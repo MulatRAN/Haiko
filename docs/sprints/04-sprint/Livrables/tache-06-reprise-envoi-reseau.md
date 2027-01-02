@@ -3,7 +3,7 @@
 **Tâche 6 :** Reprendre un envoi après une erreur réseau  
 **Date initiale :** 23 décembre 2026
 **Mise à jour :** 2 janvier 2027
-**Statut :** implémentation technique livrée; validation fonctionnelle complète restante
+**Statut :** tâche clôturée avec le Sprint 4; validation fonctionnelle Android complémentaire reportée
 **Référence du backlog :** [Plan Sprint 4 — tâche 6](../Plan_sprint_04.md)
 
 ## 1. Objet du rapport
@@ -298,4 +298,4 @@ saisie
 
 La livraison couvre la persistance, l’idempotence, les délais de reprise, les erreurs réseau, les erreurs 4xx, l’expiration de session et l’intégration UI.
 
-La clôture fonctionnelle reste conditionnée par la vérification explicite de la restauration visible de la saisie après fermeture, par un test JWT réel depuis l’application et par les scénarios réseau Android restants.
+La tâche est clôturée avec le Sprint 4 par décision du responsable du projet. La vérification de la restauration visible de la saisie après fermeture, le test JWT réel depuis l’application et les scénarios réseau Android restants sont conservés comme suite de recette dans le document de [clôture et passage de relais](../../../decisions/sprint-04-cloture-et-passage-de-relais.md).

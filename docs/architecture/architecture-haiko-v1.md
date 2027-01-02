@@ -1,6 +1,6 @@
 # Architecture technique Haiko V1 — version consolidée
 
-**État :** architecture relue et validée par toute l’équipe le 11 décembre 2026. La stratégie de sauvegarde est explicitement reportée à l’avant-production.  
+**État :** architecture relue et validée par toute l’équipe le 11 décembre 2026, puis complétée par les décisions livrées au Sprint 4. La stratégie de sauvegarde est explicitement reportée à l’avant-production.
 **Responsable de la tâche backlog :** D1  
 **Date :** 11 décembre 2026  
 **Schéma :** [Architecture Haiko V1](architecture-haiko-v1.svg)
@@ -19,6 +19,14 @@ Cette note décrit l’architecture V1 retenue : composants, frontières de donn
 - **Règles métier :** une question par défi, mini-leçon associée, réponses à choix multiple ou texte, correction affichée après envoi, retentatives permises après échec comme après réussite, points attribués uniquement à la première réussite et réduits de 20 % par échec antérieur (cumulatif, plancher à zéro), égalités au même rang.
 - **Organisation du catalogue :** branche → notion → mini-leçon → défi. Les branches et rattachements des dix notions de lancement, dont huit pour le pilote, sont consignés dans la décision de cadrage des notions.
 - **Décision du responsable (11/12/2026) :** l’application compare la réponse de l’utilisateur à la réponse attendue reçue avec le défi. Le serveur reste responsable de l’attribution des points.
+
+### Consolidation technique Sprint 4
+
+- Le projet Supabase `bsbmvexmesmoedhvuoad` est la cible volontairement utilisée pour le développement et la validation; elle est identifiée comme « PRODUCTION » par Supabase.
+- Le catalogue pilote publié contient 8 notions, 40 mini-leçons et 200 défis. L’import est atomique et idempotent; la colonne historique `Auteur` n’est pas stockée.
+- Les tentatives utilisent `haiko_private.attempts`, une clé UUID idempotente par envoi et une Edge Function `submit-answer` authentifiée. La fonction PostgreSQL privée reste la source transactionnelle pour l’enregistrement des tentatives et des points.
+- La file mobile persistante est isolée par utilisateur, traitée en FIFO et conservée lors des erreurs retryables ou d’une session expirée. Le catalogue général ne renvoie pas les réponses attendues; seul le défi démarré reçoit sa correction locale.
+- Les préférences de taille du texte et de thème sont persistées dans `expo-secure-store`; le pavé numérique expose les libellés et états d’accessibilité prévus.
 
 ## Architecture retenue
 
@@ -92,6 +100,7 @@ Il s’agit d’un modèle logique de référence, pas d’une migration SQL fin
 - Garder le bucket R2 privé et ne permettre l’accès aux objets qu’après vérification du jeton utilisateur par le Worker.
 - N’exposer au classement que les utilisateurs ayant un total strictement supérieur à 0, avec pseudonyme public et avatar facultatif; ne jamais inclure l’adresse e-mail ou l’identifiant Auth.
 - Prévoir une gestion explicite des erreurs réseau et un rejeu sûr de l’envoi de réponse.
+- Vérifier avant chaque déploiement que `submit-answer` est active et que les migrations correspondantes sont appliquées sur la cible Supabase. Un 404 `NOT_FOUND` du gateway peut indiquer une fonction absente et doit rester rejouable, pas être classé comme un refus de réponse.
 - Conservation validée le 11/12/2026 : l’inactivité ne supprime pas un compte; l’utilisateur peut revenir et retrouver ses données, conservées indéfiniment tant que la suppression n’est pas demandée. Après confirmation de suppression, l’utilisateur peut se reconnecter, annuler la demande et garder accès à ses données pendant 30 jours; à l’échéance, les données sont supprimées de la base active. Les sauvegardes peuvent conserver leurs copies jusqu’à leur expiration normale; une restauration doit réappliquer les suppressions arrivées à échéance. Avant mise en production, choisir la stratégie de sauvegarde/restauration.
 
 ## Revue d’équipe et suites

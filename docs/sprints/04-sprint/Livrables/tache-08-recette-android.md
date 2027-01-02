@@ -2,7 +2,7 @@
 
 **Tâche :** Exécuter la recette Android et décider de la suite  
 **Date :** 2 janvier 2027  
-**Statut :** validation automatisée finale terminée; recette Android physique non rejouée dans cet environnement
+**Statut :** tâche clôturée avec le Sprint 4; validation automatisée finale terminée, recette Android physique complémentaire reportée
 **Référence backlog :** [Plan Sprint 4 — tâche 8](../Plan_sprint_04.md)  
 **Plan d’exécution :** [Plan de la tâche 8](../Plan_tache_08_recette_android.md)
 
@@ -156,7 +156,7 @@ La commande pgTAP distante n’est pas exécutable sur cette base hébergée : l
 
 ## 9. Recommandation de suite
 
-La validation automatisée et la correction des défauts applicatifs sont terminées. La recette Android d’acceptation ne peut pas être déclarée complète sans un appareil ou émulateur accessible depuis l’environnement de recette.
+La validation automatisée et la correction des défauts applicatifs sont terminées. La tâche 8 et le Sprint 4 sont clôturés par décision du responsable du projet; la recette Android d’acceptation physique complémentaire est reportée et ne constitue pas une preuve déjà exécutée.
 
 ### Continuer
 
@@ -181,4 +181,4 @@ Ne pas déclarer « prêt pour production » tant que :
 
 La version finale corrige le parcours des défis, isole la file réseau par utilisateur, aligne la correction serveur avec le client et ajoute le thème persistant. Les validations automatisées, le lint, le typecheck et les migrations Supabase production sont réussis.
 
-La recette Android physique reste à rejouer pour les formats, TalkBack, la révocation et les preuves de déconnexion avec envoi en attente. Le cache hors ligne complet est `N/A` par décision de périmètre.
+La recette Android physique reste à rejouer pour les formats, TalkBack, la révocation et les preuves de déconnexion avec envoi en attente. Ces reports sont repris dans la [clôture et le passage de relais du Sprint 4](../../../decisions/sprint-04-cloture-et-passage-de-relais.md). Le cache hors ligne complet est `N/A` par décision de périmètre.

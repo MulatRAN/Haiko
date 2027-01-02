@@ -1,6 +1,6 @@
 # Règles d’accessibilité visuelle — V1
 
-**Statut :** référence de recette Sprint 4
+**Statut :** référence consolidée du Sprint 4; implémentation livrée, recette manuelle appareil à compléter
 
 ## Formats Android
 
@@ -22,8 +22,10 @@ La recette portrait couvre les formats logiques suivants :
 
 ## Thèmes
 
-La recette vérifie les thèmes clair et sombre. Le choix manuel du thème sera ajouté dans Paramètres, avec une préférence Système conservée par défaut.
+La recette vérifie les thèmes clair et sombre. Le choix manuel du thème est disponible dans Paramètres avec les options Système, Clair et Sombre; la préférence est conservée dans le stockage sécurisé.
 
 ## TalkBack
 
 Sur le pavé numérique, TalkBack doit annoncer chaque touche, la saisie courante, l’état d’envoi, les erreurs, le résultat et les états sélectionné ou désactivé.
+
+Le Sprint 4 a livré les libellés et états sémantiques du pavé, les annonces de saisie et d’envoi, ainsi que les régions d’annonce des erreurs et résultats. Une vérification avec TalkBack activé et sur les trois formats Android de référence reste à exécuter dans la suite de recette.

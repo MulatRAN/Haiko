@@ -1,6 +1,6 @@
 # Contrat d’intégration du classeur de contenus pilote — V1
 
-**Périmètre actualisé** — Huit notions en relecture. La validation du contrat initial ne vaut pas validation du contenu élargi.
+**Périmètre actualisé** — Huit notions publiées au Sprint 4. La publication porte sur l’instantané approuvé décrit dans le rapport de publication.
 
 **Livrable de sprint associé :** [parcours, saisie et scénarios d’acceptation](../sprints/03-sprint/Livrables/parcours-ecrans-et-acceptation-v1.md)
 
@@ -122,6 +122,12 @@ Une réimportation du même instantané ne doit pas créer de doublons. Les iden
 ## Contrôle local
 
 Exécuter `node scripts/check-pilot.mjs` à la racine pour vérifier les rangs, les liens entre leçons et défis, les formats de réponse et les empreintes des images dans l’export JSON. Après une modification du classeur, synchroniser ses exports avant ce contrôle. La relecture des mathématiques reste distincte.
+
+## Publication Sprint 4
+
+L’instantané publié le 21 décembre 2026 est conservé dans [`Livrables/instantanes/`](../sprints/04-sprint/Livrables/instantanes/20261221T164206Z-a88dabaad38e/). Son empreinte SHA-256 est `a88dabaad38ece3bff18e4915f3a281f6dc5d259a0606776a3f7693c9dc00dfb`.
+
+La publication a produit 8 notions, 40 mini-leçons et 200 défis, puis le même import a été rejoué sans ajout, suppression ni modification. Toute nouvelle publication doit conserver la même séquence : prévalidation complète, publication atomique, rapport d’empreinte et rejeu idempotent. Le rapport de référence est [Publication du lot pilote](../sprints/04-sprint/Livrables/rapports/tache-01-publication-pilote.md).
 
 ## Avant publication
 

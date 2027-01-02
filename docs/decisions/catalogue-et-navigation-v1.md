@@ -1,6 +1,6 @@
 # Catalogue et navigation pédagogique — V1
 
-**Statut :** décisions validées par l’équipe (confirmation du responsable du projet, 17 décembre 2026)
+**Statut :** décisions validées et appliquées au Sprint 4 (confirmation du responsable du projet, 17 décembre 2026)
 **Source de travail :** [livrable Sprint 3 — catalogue et navigation](../sprints/03-sprint/Livrables/catalogue-navigation-v1.md)  
 **Données de référence :** [contrat d’intégration du classeur pilote](../contenus/contrat-import-contenus-v1.md) et [lot pilote validé](../revues/validation-contenus-pilote-2026-12-15.md).
 
@@ -20,6 +20,12 @@
 ## Scénarios d’acceptation
 
 Les six scénarios NAV du [livrable de sprint](../sprints/03-sprint/Livrables/catalogue-navigation-v1.md) servent de base de recette : reprise de la notion, progression, passage de la leçon, premier échec, suite après réussite et reprise réseau.
+
+## Consolidation Sprint 4
+
+Le lot publié rend huit notions, 40 mini-leçons et 200 défis disponibles, sans déclarer terminée la couverture des dix notions du lancement. Le catalogue ne montre que les contenus publiés; les identifiants et rattachements importés sont la source de vérité, et les deux défis de recette ne sont pas codés en dur.
+
+Le comportement « Passer » est confirmé : il ouvre le défi sans créer de tentative, progression ou bonus de mini-leçon. Le comportement « Continuer » ouvre le prochain défi prévu. Après correction du parcours, ces deux actions ne sont plus interchangeables.
 
 ## Détails d’interface à finaliser
 

@@ -2,7 +2,7 @@
 
 **Tâche 7 :** Rendre les écrans du sprint accessibles et lisibles  
 **Date :** 2 janvier 2027  
-**Statut :** implémentation livrée; recette TalkBack manuelle et vérification visuelle appareil restantes  
+**Statut :** tâche clôturée avec le Sprint 4; recette TalkBack manuelle et vérification visuelle appareil reportées
 **Référence du backlog :** [Plan Sprint 4 — tâche 7](../Plan_sprint_04.md)
 
 ## 1. Objet du rapport
@@ -209,7 +209,7 @@ La recette manuelle reste à effectuer sur un appareil ou un émulateur avec Tal
 - ordre de lecture des champs, boutons et messages;
 - lecture des états sélectionné/désactivé.
 
-La vérification visuelle manuelle reste à effectuer sur :
+La vérification visuelle manuelle reste à effectuer dans la suite de recette sur :
 
 - 360 × 640 dp;
 - 360 × 780 dp;
@@ -217,4 +217,4 @@ La vérification visuelle manuelle reste à effectuer sur :
 - 100 %, 130 %, 160 % et 200 %;
 - clair et sombre.
 
-Le téléphone connecté ne correspond pas aux formats de référence et TalkBack était désactivé. Cette validation doit être reprise pendant la tâche 8 de recette Android.
+Le téléphone connecté ne correspond pas aux formats de référence et TalkBack était désactivé. La tâche est clôturée avec le Sprint 4 par décision du responsable du projet; cette validation est reportée et référencée dans la [clôture et le passage de relais](../../../decisions/sprint-04-cloture-et-passage-de-relais.md).
