@@ -61,6 +61,7 @@ export default function ForgotPasswordScreen() {
       </ThemedText>
 
       <TextInput
+        accessibilityLabel="Adresse e-mail"
         style={[styles.input, { fontSize: 16 * scale, borderColor: theme.border, backgroundColor: theme.inputBackground, color: theme.text }]}
         placeholder="Adresse e-mail"
         placeholderTextColor={theme.placeholder}
@@ -70,8 +71,8 @@ export default function ForgotPasswordScreen() {
         onChangeText={setEmail}
       />
 
-      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
-      {infoMsg && <ThemedText style={[styles.success, { fontSize: 14 * scale, color: theme.success }]}>{infoMsg}</ThemedText>}
+      {errorMsg && <ThemedText accessibilityLiveRegion="polite" style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
+      {infoMsg && <ThemedText accessibilityLiveRegion="polite" style={[styles.success, { fontSize: 14 * scale, color: theme.success }]}>{infoMsg}</ThemedText>}
 
       <Pressable style={[styles.button, { backgroundColor: theme.primary }]} onPress={handleResetRequest} disabled={submitting}>
         {submitting ? (

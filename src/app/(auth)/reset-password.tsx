@@ -128,6 +128,7 @@ export default function ResetPasswordScreen() {
 
       <View style={[styles.passwordContainer, { borderColor: theme.border, backgroundColor: theme.inputBackground }]}>
         <TextInput
+          accessibilityLabel="Nouveau mot de passe"
           style={[styles.passwordInput, { fontSize: 16 * scale, color: theme.text }]}
           placeholder="Nouveau mot de passe (8 caractères min.)"
           placeholderTextColor={theme.placeholder}
@@ -135,12 +136,18 @@ export default function ResetPasswordScreen() {
           value={newPassword}
           onChangeText={setNewPassword}
         />
-        <Pressable onPress={() => setShowPassword(!showPassword)} style={styles.toggleBtn}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+          onPress={() => setShowPassword(!showPassword)}
+          style={styles.toggleBtn}
+        >
           <ThemedText type="link">{showPassword ? 'Masquer' : 'Afficher'}</ThemedText>
         </Pressable>
       </View>
 
       <TextInput
+        accessibilityLabel="Confirmer le mot de passe"
         style={[styles.input, { fontSize: 16 * scale, borderColor: theme.border, backgroundColor: theme.inputBackground, color: theme.text }]}
         placeholder="Confirmer le mot de passe"
         placeholderTextColor={theme.placeholder}
@@ -149,7 +156,7 @@ export default function ResetPasswordScreen() {
         onChangeText={setConfirmPassword}
       />
 
-      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
+      {errorMsg && <ThemedText accessibilityLiveRegion="polite" style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
 
       <Pressable style={[styles.button, { backgroundColor: theme.primary }]} onPress={handleUpdatePassword} disabled={submitting}>
         {submitting ? (

@@ -38,6 +38,22 @@ const keys = [
   "⌫",
 ];
 const choices = ["A", "B", "C"];
+const keyLabels: Record<string, string> = {
+  "1": "Chiffre 1",
+  "2": "Chiffre 2",
+  "3": "Chiffre 3",
+  "−": "Moins",
+  "4": "Chiffre 4",
+  "5": "Chiffre 5",
+  "6": "Chiffre 6",
+  "/": "Barre de fraction",
+  "7": "Chiffre 7",
+  "8": "Chiffre 8",
+  "9": "Chiffre 9",
+  ",": "Virgule",
+  "0": "Chiffre 0",
+  "⌫": "Effacer",
+};
 
 export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
   const { scale } = useTextScale();
@@ -239,6 +255,7 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
             </ThemedText>
             <TextInput
               accessibilityLabel="Votre réponse"
+              accessibilityHint="Saisissez votre réponse."
               value={answer}
               onChangeText={updateAnswer}
               maxLength={numeric ? 20 : undefined}
@@ -259,7 +276,7 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
                   <Pressable
                     key={key}
                     accessibilityRole="button"
-                    accessibilityLabel={key === "⌫" ? "Effacer" : key}
+                    accessibilityLabel={keyLabels[key]}
                     accessibilityState={{ disabled }}
                     disabled={disabled}
                     onPress={() => pressKey(key)}
@@ -275,6 +292,20 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
       {error && (
         <ThemedText accessibilityLiveRegion="polite">{error}</ThemedText>
       )}
+      <ThemedText
+        accessibilityLiveRegion="polite"
+        importantForAccessibility="yes"
+        style={styles.announcement}
+      >
+        Saisie : {answer || "vide"}
+      </ThemedText>
+      <ThemedText
+        accessibilityLiveRegion="polite"
+        importantForAccessibility="yes"
+        style={styles.announcement}
+      >
+        {isSending ? "Envoi en cours" : isPending ? "Envoi non confirmé" : ""}
+      </ThemedText>
       {result === null
         ? (
           <CatalogueAction
@@ -316,5 +347,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderWidth: 1,
     borderRadius: 8,
+  },
+  announcement: {
+    position: "absolute",
+    width: 1,
+    height: 1,
+    overflow: "hidden",
   },
 });

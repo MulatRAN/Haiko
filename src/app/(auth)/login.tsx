@@ -65,6 +65,7 @@ export default function LoginScreen() {
 
 
       <TextInput
+        accessibilityLabel="Adresse e-mail"
         style={[styles.input, { fontSize: 16 * scale, borderColor: theme.border, backgroundColor: theme.inputBackground, color: theme.text }]}
         placeholder="Adresse e-mail"
         placeholderTextColor={theme.placeholder}
@@ -76,6 +77,7 @@ export default function LoginScreen() {
 
       <View style={[styles.passwordContainer, { borderColor: theme.border, backgroundColor: theme.inputBackground }]}>
         <TextInput
+          accessibilityLabel="Mot de passe"
           style={[styles.passwordInput, { fontSize: 16 * scale, color: theme.text }]}
           placeholder="Mot de passe"
           placeholderTextColor={theme.placeholder}
@@ -83,12 +85,17 @@ export default function LoginScreen() {
           value={password}
           onChangeText={setPassword}
         />
-        <Pressable onPress={() => setShowPassword(!showPassword)} style={styles.toggleBtn}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+          onPress={() => setShowPassword(!showPassword)}
+          style={styles.toggleBtn}
+        >
           <ThemedText type="link">{showPassword ? 'Masquer' : 'Afficher'}</ThemedText>
         </Pressable>
       </View>
 
-      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
+      {errorMsg && <ThemedText accessibilityLiveRegion="polite" style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
 
       <Pressable style={[styles.button, { backgroundColor: theme.primary }]} onPress={handleLogin} disabled={submitting}>
         {submitting ? (
