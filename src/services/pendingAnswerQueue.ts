@@ -1,4 +1,5 @@
 export type PendingAnswer = {
+  user_id: string;
   idempotency_key: string;
   challenge_id: string;
   raw_answer: string;
@@ -17,6 +18,7 @@ export type PendingAnswerStorage = {
 };
 
 export type PendingAnswerQueueDependencies = {
+  userId: string;
   storage: PendingAnswerStorage;
   createIdempotencyKey: () => string;
   now: () => string;
@@ -30,6 +32,8 @@ function isPendingAnswer(value: unknown): value is PendingAnswer {
 
   const answer = value as Record<string, unknown>;
   return (
+    typeof answer.user_id === "string" &&
+    UUID_PATTERN.test(answer.user_id) &&
     typeof answer.idempotency_key === "string" &&
     UUID_PATTERN.test(answer.idempotency_key) &&
     typeof answer.challenge_id === "string" &&
@@ -44,6 +48,7 @@ function isPendingAnswer(value: unknown): value is PendingAnswer {
 
 async function readPendingAnswers(
   storage: PendingAnswerStorage,
+  userId: string,
 ): Promise<PendingAnswer[]> {
   const raw = await storage.getItem();
   if (raw === null) return [];
@@ -57,6 +62,10 @@ async function readPendingAnswers(
 
   if (!Array.isArray(parsed) || !parsed.every(isPendingAnswer)) {
     throw new Error("Pending answer queue is invalid.");
+  }
+
+  if (parsed.some((answer) => answer.user_id !== userId)) {
+    throw new Error("Pending answer queue owner mismatch.");
   }
 
   return parsed;
@@ -75,13 +84,17 @@ function validateInput(input: PendingAnswerInput): void {
 export function createPendingAnswerQueue(
   dependencies: PendingAnswerQueueDependencies,
 ) {
-  const { storage, createIdempotencyKey, now } = dependencies;
+  const { userId, storage, createIdempotencyKey, now } = dependencies;
+
+  if (!UUID_PATTERN.test(userId)) {
+    throw new Error("Invalid pending answer owner.");
+  }
 
   return {
     async enqueue(input: PendingAnswerInput): Promise<PendingAnswer> {
       validateInput(input);
 
-      const queue = await readPendingAnswers(storage);
+      const queue = await readPendingAnswers(storage, userId);
       const idempotency_key = createIdempotencyKey();
       if (!UUID_PATTERN.test(idempotency_key)) {
         throw new Error("Invalid idempotency key.");
@@ -91,6 +104,7 @@ export function createPendingAnswerQueue(
       }
 
       const pendingAnswer: PendingAnswer = {
+        user_id: userId,
         idempotency_key,
         challenge_id: input.challenge_id,
         raw_answer: input.raw_answer,
@@ -105,11 +119,11 @@ export function createPendingAnswerQueue(
     },
 
     load(): Promise<PendingAnswer[]> {
-      return readPendingAnswers(storage);
+      return readPendingAnswers(storage, userId);
     },
 
     async remove(idempotency_key: string): Promise<void> {
-      const queue = await readPendingAnswers(storage);
+      const queue = await readPendingAnswers(storage, userId);
       const next = queue.filter(
         (answer) => answer.idempotency_key !== idempotency_key,
       );

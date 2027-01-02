@@ -1,6 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Session, User } from '@supabase/supabase-js';
 import { getSupabaseClient } from '../lib/supabase';
+import {
+  clearLegacyPendingAnswerQueue,
+  clearPendingAnswerQueue,
+} from '../services/pendingAnswerStorage';
 
 interface AuthContextType {
   session: Session | null;
@@ -22,6 +26,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const supabase = getSupabaseClient();
 
   useEffect(() => {
+    void clearLegacyPendingAnswerQueue().catch((error) => {
+      console.error('[Haiko] Legacy pending answer cleanup failed:', error);
+    });
+
     // 1. Récupérer la session stockée dans expo-secure-store au lancement
     supabase.auth.getSession().then(({ data: { session }, error }) => {
       if (error) {
@@ -42,6 +50,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, [supabase]);
 
   const signOut = async () => {
+    const currentUserId = session?.user.id;
+    if (currentUserId) await clearPendingAnswerQueue(currentUserId);
     await supabase.auth.signOut();
     setSession(null);
   };

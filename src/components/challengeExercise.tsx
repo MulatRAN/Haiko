@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import { CatalogueAction } from "@/components/cataloguePage";
 import { ThemedText } from "@/components/themed-text";
+import { useAuth } from "@/hooks/AuthContext";
 import { useTextScale } from "@/hooks/TextScaleContext";
 import { useTheme } from "@/hooks/use-theme";
 import {
@@ -14,10 +15,8 @@ import {
   isPendingWorkerState,
   isWorkerStateForChallenge,
 } from "@/services/challengeSubmissionState";
-import { pendingAnswerQueue } from "@/services/pendingAnswerStorage";
-import {
-  createPendingAnswerWorkerAdapter,
-} from "@/services/pendingAnswerWorkerAdapter";
+import { getPendingAnswerQueue } from "@/services/pendingAnswerStorage";
+import { createPendingAnswerWorkerAdapter } from "@/services/pendingAnswerWorkerAdapter";
 import type { PendingAnswerWorkerState } from "@/services/pendingAnswerWorker";
 import type { Challenge } from "@/services/catalogueService";
 
@@ -56,6 +55,8 @@ const keyLabels: Record<string, string> = {
 };
 
 export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
+  const { user } = useAuth();
+  const userId = user?.id;
   const { scale } = useTextScale();
   const theme = useTheme();
   const [answer, setAnswer] = useState("");
@@ -83,7 +84,21 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
   }, [answer, challenge, router]);
 
   useEffect(() => {
-    const worker = createPendingAnswerWorkerAdapter((state) => {
+    if (!userId) return;
+
+    let active = true;
+    const queue = getPendingAnswerQueue(userId);
+    void queue.load().then((pendingAnswers) => {
+      if (!active) return;
+      const pendingAnswer = pendingAnswers.find(
+        (item) => item.challenge_id === challengeRef.current.id,
+      );
+      if (pendingAnswer) setAnswer(pendingAnswer.raw_answer);
+    }).catch((loadError) => {
+      console.error("[Haiko] Pending answer restore failed:", loadError);
+    });
+
+    const worker = createPendingAnswerWorkerAdapter(userId, (state) => {
       setWorkerState(state);
       const currentChallenge = challengeRef.current;
       if (
@@ -134,10 +149,11 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
     workerRef.current = worker;
     void worker.start();
     return () => {
+      active = false;
       worker.stop();
       workerRef.current = null;
     };
-  }, []);
+  }, [userId]);
 
   const numeric = isNumericChallenge(challenge);
   const currentWorkerState =
@@ -170,7 +186,8 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
     try {
       const worker = workerRef.current;
       if (!worker) throw new Error("Pending answer worker unavailable.");
-      await pendingAnswerQueue.enqueue({
+      if (!user) throw new Error("Authentication required.");
+      await getPendingAnswerQueue(user.id).enqueue({
         challenge_id: challenge.id,
         raw_answer: answer,
       });

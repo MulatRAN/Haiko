@@ -52,6 +52,7 @@ function memoryStorage(initial: string | null = null): PendingAnswerStorage & {
 function queueWithKeys(keys: string[], storage: PendingAnswerStorage) {
   let index = 0;
   return createPendingAnswerQueue({
+    userId: "11111111-1111-1111-1111-111111111111",
     storage,
     createIdempotencyKey: () => keys[index++],
     now: () => "2026-12-23T18:00:00Z",
@@ -133,5 +134,21 @@ Deno.test("rejects a duplicate idempotency key", async () => {
   await assertRejects(
     () => queue.enqueue({ challenge_id: "challenge-b", raw_answer: "B" }),
     "Idempotency key already exists.",
+  );
+});
+
+Deno.test("rejects a queue persisted for another user", async () => {
+  const storage = memoryStorage(JSON.stringify([{
+    user_id: "22222222-2222-2222-2222-222222222222",
+    idempotency_key: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    challenge_id: "challenge-a",
+    raw_answer: "A",
+    created_at: "2026-12-23T18:00:00Z",
+  }]));
+  const queue = queueWithKeys([], storage);
+
+  await assertRejects(
+    () => queue.load(),
+    "Pending answer queue owner mismatch.",
   );
 });

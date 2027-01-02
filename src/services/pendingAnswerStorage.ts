@@ -6,42 +6,68 @@ import {
   type PendingAnswerStorage,
 } from "@/services/pendingAnswerQueue";
 
-const STORAGE_KEY = "haiko.pendingAnswers";
+const LEGACY_STORAGE_KEY = "haiko.pendingAnswers";
 
-const storage: PendingAnswerStorage = {
-  getItem: () => {
-    if (Platform.OS === "web") {
-      if (typeof localStorage === "undefined") {
-        throw new Error("Pending answer storage is unavailable.");
-      }
-      return Promise.resolve(localStorage.getItem(STORAGE_KEY));
-    }
-    return SecureStore.getItemAsync(STORAGE_KEY);
-  },
-  setItem: async (value) => {
-    if (Platform.OS === "web") {
-      if (typeof localStorage === "undefined") {
-        throw new Error("Pending answer storage is unavailable.");
-      }
-      localStorage.setItem(STORAGE_KEY, value);
-      return;
-    }
-    await SecureStore.setItemAsync(STORAGE_KEY, value);
-  },
-  removeItem: async () => {
-    if (Platform.OS === "web") {
-      if (typeof localStorage === "undefined") {
-        throw new Error("Pending answer storage is unavailable.");
-      }
-      localStorage.removeItem(STORAGE_KEY);
-      return;
-    }
-    await SecureStore.deleteItemAsync(STORAGE_KEY);
-  },
-};
+const storageKey = (userId: string) => `haiko.pendingAnswers.${userId}`;
 
-export const pendingAnswerQueue = createPendingAnswerQueue({
-  storage,
-  createIdempotencyKey: Crypto.randomUUID,
-  now: () => new Date().toISOString(),
-});
+function createStorage(userId: string): PendingAnswerStorage {
+  const key = storageKey(userId);
+  return {
+    getItem: () => {
+      if (Platform.OS === "web") {
+        if (typeof localStorage === "undefined") {
+          throw new Error("Pending answer storage is unavailable.");
+        }
+        return Promise.resolve(localStorage.getItem(key));
+      }
+      return SecureStore.getItemAsync(key);
+    },
+    setItem: async (value) => {
+      if (Platform.OS === "web") {
+        if (typeof localStorage === "undefined") {
+          throw new Error("Pending answer storage is unavailable.");
+        }
+        localStorage.setItem(key, value);
+        return;
+      }
+      await SecureStore.setItemAsync(key, value);
+    },
+    removeItem: async () => {
+      if (Platform.OS === "web") {
+        if (typeof localStorage === "undefined") {
+          throw new Error("Pending answer storage is unavailable.");
+        }
+        localStorage.removeItem(key);
+        return;
+      }
+      await SecureStore.deleteItemAsync(key);
+    },
+  };
+}
+
+export function getPendingAnswerQueue(userId: string) {
+  return createPendingAnswerQueue({
+    userId,
+    storage: createStorage(userId),
+    createIdempotencyKey: Crypto.randomUUID,
+    now: () => new Date().toISOString(),
+  });
+}
+
+export async function clearPendingAnswerQueue(userId: string): Promise<void> {
+  await getPendingAnswerQueue(userId).clear();
+}
+
+export async function hasPendingAnswers(userId: string): Promise<boolean> {
+  return (await getPendingAnswerQueue(userId).load()).length > 0;
+}
+
+export async function clearLegacyPendingAnswerQueue(): Promise<void> {
+  if (Platform.OS === "web") {
+    if (typeof localStorage !== "undefined") {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+    }
+    return;
+  }
+  await SecureStore.deleteItemAsync(LEGACY_STORAGE_KEY);
+}

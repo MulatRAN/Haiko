@@ -1,17 +1,19 @@
 import * as Network from "expo-network";
 import { AppState, type AppStateStatus } from "react-native";
 import { submitPendingAnswer } from "@/services/answerSubmissionAdapter";
-import { pendingAnswerQueue } from "@/services/pendingAnswerStorage";
+import { getPendingAnswerQueue } from "@/services/pendingAnswerStorage";
 import {
   createPendingAnswerWorker,
   type PendingAnswerWorkerState,
 } from "@/services/pendingAnswerWorker";
 
 export function createPendingAnswerWorkerAdapter(
+  userId: string,
   onStateChange: (state: PendingAnswerWorkerState) => void,
 ) {
+  const queue = getPendingAnswerQueue(userId);
   return createPendingAnswerWorker({
-    queue: pendingAnswerQueue,
+    queue,
     submitAnswer: submitPendingAnswer,
     isConnected: async () => {
       const state = await Network.getNetworkStateAsync();

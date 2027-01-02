@@ -13,6 +13,7 @@ function assertEquals(actual: unknown, expected: unknown): void {
 }
 
 const pendingAnswer = {
+  user_id: "11111111-1111-1111-1111-111111111111",
   idempotency_key: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
   challenge_id: "challenge",
   raw_answer: "A",

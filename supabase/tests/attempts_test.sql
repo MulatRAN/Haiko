@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = extensions, public, haiko_private;
 
-select plan(8);
+select plan(11);
 
 insert into haiko_private.branches (id, name)
 values ('test-branch', 'Test branch');
@@ -58,6 +58,44 @@ values (
   'Test explanation',
   'Validé'
 );
+
+insert into haiko_private.challenges (
+  id,
+  lesson_id,
+  position,
+  kind,
+  question,
+  expected_answer,
+  explanation,
+  accepted_forms,
+  rejected_forms,
+  status
+)
+values
+  (
+    'test-number-challenge',
+    'test-lesson',
+    2,
+    'Texte',
+    'Number question',
+    '0.5',
+    'Number explanation',
+    array['1/2']::haiko_private.nonblank[],
+    array['1/3']::haiko_private.nonblank[],
+    'Validé'
+  ),
+  (
+    'test-text-challenge',
+    'test-lesson',
+    3,
+    'Texte',
+    'Text question',
+    'bonjour',
+    'Text explanation',
+    array['salut']::haiko_private.nonblank[],
+    array['au revoir']::haiko_private.nonblank[],
+    'Validé'
+  );
 
 set local role authenticated;
 set local "request.jwt.claim.sub" = '11111111-1111-1111-1111-111111111111';
@@ -149,6 +187,38 @@ select is(
   ),
   1::bigint,
   'the attempt number is unique per user and challenge'
+);
+
+set local "request.jwt.claim.sub" = '22222222-2222-2222-2222-222222222222';
+
+select is(
+  (public.haiko_submit_answer(
+    'test-number-challenge',
+    '1/2',
+    'cccccccc-cccc-cccc-cccc-cccccccccccc'
+  ) ->> 'is_correct')::boolean,
+  true,
+  'equivalent numeric fractions and accepted forms are correct'
+);
+
+select is(
+  (public.haiko_submit_answer(
+    'test-text-challenge',
+    '  SALUT  ',
+    'dddddddd-dddd-dddd-dddd-dddddddddddd'
+  ) ->> 'is_correct')::boolean,
+  true,
+  'accepted text forms are normalized like the client'
+);
+
+select is(
+  (public.haiko_submit_answer(
+    'test-number-challenge',
+    '1/3',
+    'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee'
+  ) ->> 'is_correct')::boolean,
+  false,
+  'rejected numeric values remain incorrect'
 );
 
 select * from finish();

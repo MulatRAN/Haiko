@@ -8,6 +8,7 @@ import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useAuth } from '@/hooks/AuthContext';
 import { useTheme } from '@/hooks/use-theme';
+import { hasPendingAnswers } from '@/services/pendingAnswerStorage';
 
 export default function ProfileScreen() {
   const safeAreaInsets = useSafeAreaInsets();
@@ -31,10 +32,13 @@ export default function ProfileScreen() {
     },
   });
 
-  const handleLogoutPress = () => {
+  const handleLogoutPress = async () => {
+    const pending = user ? await hasPendingAnswers(user.id) : false;
     Alert.alert(
       'Déconnexion',
-      'Voulez-vous vraiment vous déconnecter de votre compte Haiko ?',
+      pending
+        ? 'Une réponse en attente sera supprimée. Voulez-vous vraiment vous déconnecter ?'
+        : 'Voulez-vous vraiment vous déconnecter de votre compte Haiko ?',
       [
         { text: 'Annuler', style: 'cancel' },
         {

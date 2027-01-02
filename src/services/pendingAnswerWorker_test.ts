@@ -19,6 +19,7 @@ function pendingAnswer(
   challenge_id: string,
 ): PendingAnswer {
   return {
+    user_id: "11111111-1111-1111-1111-111111111111",
     idempotency_key,
     challenge_id,
     raw_answer: "A",
