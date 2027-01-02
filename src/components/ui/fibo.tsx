@@ -1,4 +1,4 @@
-import Svg, { Circle, Ellipse, G, Path, type SvgProps } from 'react-native-svg';
+import Svg, { Circle, Ellipse, G, Path, Rect, type SvgProps } from 'react-native-svg';
 
 export type FiboMood = 'curious' | 'thinking' | 'success' | 'error' | 'offline';
 
@@ -9,6 +9,18 @@ const palette: Record<FiboMood, { body: string; dark: string; light: string; fac
   error: { body: '#FF8A4C', dark: '#C2372A', light: '#FFD6BD', face: '#1E1B3A' },
   offline: { body: '#9CA3AF', dark: '#4B5563', light: '#E5E7EB', face: '#1E1B3A' },
 };
+
+function BodyMotifs({ color }: { color: string }) {
+  return (
+    <G fill={color} opacity={0.85}>
+      <Path d="M86 96l6-10 6 10z" />
+      <Circle cx="110" cy="92" r="3.5" />
+      <Path d="M76 104h8M80 100v8" fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" />
+      <Rect x="120" y="98" width="7" height="7" rx="1.5" />
+      <Circle cx="98" cy="112" r="2.5" />
+    </G>
+  );
+}
 
 export function Fibo({ mood = 'curious', ...props }: SvgProps & { mood?: FiboMood }) {
   const colors = palette[mood];
@@ -23,6 +35,7 @@ export function Fibo({ mood = 'curious', ...props }: SvgProps & { mood?: FiboMoo
       <Path d="M58 112C56 84 84 66 118 68c22 2 34 16 34 36s-20 32-48 32c-24 0-44-8-46-24Z" fill={colors.body} />
       <Path d="M64 118c18 14 58 16 84-4-6 16-26 24-46 24-18 0-32-6-38-20Z" fill={colors.light} />
       <G fill={colors.dark}><Circle cx="76" cy="84" r="4" /><Circle cx="90" cy="74" r="4.5" /><Circle cx="106" cy="69" r="5" /><Circle cx="122" cy="69" r="4.5" /></G>
+      <BodyMotifs color={colors.light} />
       <Path d="M128 70c12-14 44-12 56 10 8 16 2 36-20 40-14 2-26-4-32-14Z" fill={colors.body} />
       <Path d="M128 74c2-24 22-34 40-20-10 4-20 10-28 22Z" fill={colors.dark} />
       <Circle cx="158" cy={eyeY} r="17" fill={colors.dark} /><Circle cx="158" cy={eyeY} r="14" fill={colors.body} />
