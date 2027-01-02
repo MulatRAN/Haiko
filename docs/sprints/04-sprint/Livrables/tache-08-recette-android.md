@@ -2,7 +2,7 @@
 
 **Tâche :** Exécuter la recette Android et décider de la suite  
 **Date :** 2 janvier 2027  
-**Statut :** recette incomplète; résultat disponible sur les scénarios exécutés, décisions restantes consignées  
+**Statut :** validation automatisée finale terminée; recette Android physique non rejouée dans cet environnement
 **Référence backlog :** [Plan Sprint 4 — tâche 8](../Plan_sprint_04.md)  
 **Plan d’exécution :** [Plan de la tâche 8](../Plan_tache_08_recette_android.md)
 
@@ -10,16 +10,16 @@
 
 Ce rapport consigne la recette Android du Sprint 4 sur les scénarios exécutés, les tests bloqués ou skippés, les défauts observés, les preuves disponibles et la recommandation de suite.
 
-La tâche 8 n’est pas déclarée terminée : les formats exacts 360 × 640 dp et 412 × 915 dp ne sont pas disponibles, TalkBack est skippé sur demande, la reprise réseau est skippée après vérification préalable par le responsable, la réinitialisation du mot de passe est ignorée temporairement, et la révocation Supabase n’a pas été exécutée comme session expirée/révoquée.
+La tâche 8 n’est pas déclarée comme recette Android complète : les validations automatisées finales sont terminées, mais les formats exacts, TalkBack, la révocation manuelle et les preuves physiques finales restent indisponibles dans cet environnement.
 
 ## 2. Version et cible
 
 - Branche : `valy/local`
-- Révision applicative observée : `7f70a0b`
+- Révision applicative finale : `07c495d`
+- Commits Sprint 4 validés : `342d64a`, `e3d50b7`, `12b779d`, `6bc121b`, `07c495d`
 - Commit du plan validé : `c3984fb`
 - Cible Supabase : production `bsbmvexmesmoedhvuoad`, utilisée volontairement comme cible de travail
-- Compte test créé manuellement : `qa20270102t9@example.com`
-- Mot de passe du compte test : non consigné
+- Compte test : compte QA utilisé hors dépôt; identifiant non consigné
 
 ## 3. Appareil
 
@@ -37,6 +37,8 @@ La tâche 8 n’est pas déclarée terminée : les formats exacts 360 × 640 dp 
 
 ## 4. Résultats de recette
 
+Les observations Android physiques de cette matrice proviennent de la recette initiale et ne constituent pas une relance de `07c495d`. Les corrections finales sont couvertes par les tests et contrôles listés en section 8; leur validation visuelle Android reste à exécuter.
+
 | ID | Scénario | Résultat | Observation |
 |---|---|---|---|
 | T8-01 | Création compte e-mail manuelle | PASS | Compte `qa20270102t9@example.com` créé; accès au catalogue sans confirmation e-mail |
@@ -44,13 +46,13 @@ La tâche 8 n’est pas déclarée terminée : les formats exacts 360 × 640 dp 
 | T8-01 | Erreurs connexion | PASS | Champs vides/invalides/mauvais mot de passe; erreurs compréhensibles, réessai possible |
 | T8-01 | Déconnexion normale | PASS | Déconnexion puis redirection vers l’écran de connexion |
 | T8-01 | Restauration après fermeture complète | PASS | Après fermeture complète, l’application reprend la dernière notion |
-| T8-01 | Réinitialisation mot de passe | BLOCKED/SKIPPED | E-mail reçu, mais SMTP personnalisé absent; étape ignorée temporairement |
+| T8-01 | Réinitialisation mot de passe | BLOCKED | SMTP/retour profond non rejoués dans cet environnement |
 | T8-01 | Session expirée/révoquée Supabase | BLOCKED | La déconnexion normale n’est pas une révocation Supabase; méthode exacte non exécutée |
 | T8-02 | Catalogue 8 notions | PASS | Les 8 notions sont visibles; aucune réponse attendue visible dans le catalogue |
 | T8-02 | Import 8/40/200 | PASS DOCUMENTAIRE | Rapport de publication : 8 notions, 40 leçons, 200 défis, second import idempotent |
 | T8-03 | Dernière notion mémorisée | PASS | `Les suites arithmétiques` reprise après réouverture |
 | T8-03 | 40 liens leçon/défi | PASS | 40 leçons ouvertes; 40 défis liés ouverts; titre/question correspondants |
-| T8-03 | Mini-leçon Continuer/Passer | FAIL | Continuer et Passer ouvrent tous les deux le défi |
+| T8-03 | Mini-leçon et sélection d’un défi | CORRIGÉ (non rejoué sur appareil final) | `6bc121b` ouvre le défi sélectionné et retire Passer de la mini-leçon |
 | T8-03 | Bonus après Passer | PASS OBSERVÉ | Aucun bonus attribué après Passer; bonus de leçon non vérifié en détail |
 | T8-04 | QCM représentatif | PASS | Trois choix; sélection seule sans envoi; validation; résultat Correct; explication |
 | T8-04 | QCM faux/recommencer | PASS | Réponse fausse, résultat/explication, nouvelle tentative |
@@ -61,48 +63,48 @@ La tâche 8 n’est pas déclarée terminée : les formats exacts 360 × 640 dp 
 | T8-05 | Division par zéro | PASS | Message clair; aucune requête/tentative observée |
 | T8-05 | Plus de 20 caractères | PASS | Message clair; aucune requête/tentative observée |
 | T8-05 | Réponse fausse puis nouvelle tentative | PASS | Résultats affichés; nouvelle tentative; progression une seule fois |
-| T8-06 | Reprise réseau | SKIPPED | Déjà vérifiée avec succès par le responsable; preuve/date à fournir |
+| T8-06 | Reprise réseau et file FIFO | PASS AUTOMATISÉ | Tests worker/queue ciblés; vérification Android physique non rejouée |
 | T8-06 | Déconnexion avec envoi en attente | NON TESTÉ | Non exécuté |
 | T8-07 | 360 × 780 dp | PARTIEL | Appareil connecté; taille logique 360 × 780 dp |
 | T8-07 | 360 × 640 dp | BLOCKED | Format exact indisponible |
 | T8-07 | 412 × 915 dp | BLOCKED | Format exact indisponible |
 | T8-07 | 100/130/160/200 % | PASS | 4 niveaux appliqués; contenu utilisable à 200 % sur le parcours observé |
-| T8-07 | Clair/sombre | FAIL | Aucune option claire/sombre disponible |
+| T8-07 | Clair/sombre | CORRIGÉ (non rejoué sur appareil final) | `07c495d` ajoute Système, Clair et Sombre avec persistance SecureStore |
 | T8-07 | Contraste/cibles tactiles | PASS | Vérification manuelle déclarée conforme; aucune preuve fichier |
 | T8-07 | TalkBack | SKIPPED | Étape ignorée sur demande |
-| T8-08 | Hors ligne | PARTIEL | Réessai observé; état hors ligne, leçon préchargée, défi indisponible, date, résultat déjà consulté non vérifiés |
+| T8-08 | Cache hors ligne complet | N/A | Hors périmètre Sprint 4; seule la reprise d’envoi réseau est livrée |
 
 ## 5. Défauts observés
 
-### DÉF-01 — Continuer et Passer ont le même comportement
+### DÉF-01 — Continuer et Passer ont le même comportement — corrigé
 
 - Sévérité : majeur
 - Scénario : T8-03 mini-leçon
-- Résultat : `FAIL`
-- Observation : « Continuer » et « Passer et commencer le défi » ouvrent tous les deux le défi.
+- Résultat : `CORRIGÉ` dans `6bc121b`; relance Android physique non disponible
+- Observation initiale : « Continuer » et « Passer et commencer le défi » ouvraient tous les deux le défi.
 - Bonus : aucun bonus attribué après Passer, mais le bonus de leçon n’a pas été vérifié en détail.
 - Responsable proposé : responsable tâche 4
-- Suite : faire distinguer les actions ou confirmer explicitement que les deux sont volontairement identiques; vérifier le bonus de leçon.
+- Suite : relancer le parcours sur `07c495d` et vérifier le bonus de leçon.
 
-### DÉF-02 — Option clair/sombre absente
+### DÉF-02 — Option clair/sombre absente — corrigé
 
 - Sévérité : majeur
 - Scénario : T8-07
-- Résultat : `FAIL`
-- Observation : aucune option claire/sombre disponible dans Paramètres.
+- Résultat : `CORRIGÉ` dans `07c495d`; relance Android physique non disponible
+- Observation initiale : aucune option claire/sombre n’était disponible dans Paramètres.
 - Responsable proposé : responsable tâche 7
-- Suite : confirmer si le thème clair/sombre est hors périmètre livré ou corriger l’écran Paramètres.
+- Suite : relancer les trois options de thème sur Android.
 
 ## 6. Tests bloqués ou skippés
 
 | Test | Statut | Décision |
 |---|---|---|
-| Réinitialisation mot de passe | BLOCKED/SKIPPED | E-mail reçu, SMTP personnalisé absent; étape ignorée temporairement |
+| Réinitialisation mot de passe | BLOCKED | SMTP/retour profond non rejoués dans cet environnement |
 | Session expirée/révoquée Supabase | BLOCKED | Déconnexion normale seulement; révocation Supabase non exécutée |
 | 360 × 640 dp | BLOCKED | Format exact indisponible |
 | 412 × 915 dp | BLOCKED | Format exact indisponible |
 | TalkBack | SKIPPED | Étape ignorée sur demande |
-| Reprise réseau | SKIPPED | Déjà vérifiée avec succès par le responsable; preuve/date à fournir |
+| Reprise réseau Android | NON TESTÉ | Couverture automatisée validée; preuve physique finale absente |
 | Déconnexion avec envoi en attente | NON TESTÉ | À exécuter avant déclaration de fini |
 
 ## 7. Preuves
@@ -137,35 +139,46 @@ La tâche 8 n’est pas déclarée terminée : les formats exacts 360 × 640 dp 
 
 Le dossier prévu `docs/sprints/04-sprint/Livrables/evidence/tache-08/` n’a pas été créé avec des fichiers de preuve.
 
-## 8. Recommandation de suite
+## 8. Preuves de la version finale
 
-La tâche 8 ne peut pas être déclarée terminée.
+Les validations exécutées sur `07c495d` sont :
+
+- `30` tests Deno ciblés réseau/authentification, tous réussis;
+- `3` tests de navigation, tous réussis;
+- `2` tests de préférence de thème, tous réussis;
+- `npm run lint` réussi;
+- `npx tsc --noEmit` réussi;
+- `npx expo config --type introspect` réussi;
+- migrations `20270102130000_progress.sql`, `20270102140000_align_answer_correction.sql` et `20270102141000_revoke_answer_helpers.sql` appliquées sur Supabase production `bsbmvexmesmoedhvuoad`;
+- vérification SQL distante en lecture seule des fractions, formes acceptées et privilèges privés réussie.
+
+La commande pgTAP distante n’est pas exécutable sur cette base hébergée : l’extension/fonctions pgTAP ne sont pas disponibles. Aucun résultat pgTAP distant n’est donc présenté comme une preuve `PASS`.
+
+## 9. Recommandation de suite
+
+La validation automatisée et la correction des défauts applicatifs sont terminées. La recette Android d’acceptation ne peut pas être déclarée complète sans un appareil ou émulateur accessible depuis l’environnement de recette.
 
 ### Continuer
 
-1. Corriger le parcours défi selon le contrat mis à jour : sélectionner un défi, le passer sans tentative, puis proposer Réessayer ou Continuer après résultat.
-2. Décider DÉF-02 : thème clair/sombre hors périmètre livré ou correction requise.
-3. Exécuter la révocation Supabase réelle et vérifier la redirection connexion/catalogue protégé.
-4. Exécuter la déconnexion avec envoi en attente.
-5. Fournir la preuve/date de reprise réseau préalable.
-6. Exécuter 360 × 640 dp et 412 × 915 dp sur émulateur ou appareil.
-7. Exécuter TalkBack si la recette accessibilité doit être déclarée complète.
-8. Marquer le cache hors ligne complet `N/A`, car il reste hors périmètre du Sprint 4; conserver uniquement les tests de reprise d’envoi réseau.
-9. Ajouter les captures/logs dans `evidence/tache-08`.
+1. Rejouer sur Android la version `07c495d` avec un compte QA non consigné.
+2. Exécuter la révocation Supabase réelle et vérifier la redirection vers la connexion.
+3. Exécuter la déconnexion avec envoi en attente et conserver la preuve de suppression confirmée.
+4. Exécuter 360 × 640 dp, 360 × 780 dp et 412 × 915 dp.
+5. Exécuter TalkBack et les quatre tailles de texte dans les thèmes clair et sombre.
+6. Ajouter les captures/logs à `evidence/tache-08` sans données sensibles.
 
 ### Décision de production
 
 Ne pas déclarer « prêt pour production » tant que :
 
-- les formats exacts 360 × 640/412 × 915 ne sont pas testés ;
-- TalkBack n’est pas testé si l’accessibilité est requise ;
-- la révocation Supabase n’est pas testée ;
-- la reprise réseau n’a pas une preuve disponible ;
-- DÉF-01/DÉF-02 ne sont pas corrigés ou décidés explicitement ;
-- le rapport final/matrice/preuves ne sont pas complétés.
+- les formats exacts 360 × 640 et 412 × 915 ne sont pas testés ;
+- TalkBack n’est pas testé ;
+- la révocation Supabase n’est pas testée manuellement ;
+- la déconnexion avec une réponse en attente n’est pas testée manuellement ;
+- les captures et logs Android finaux ne sont pas disponibles.
 
-## 9. Conclusion
+## 10. Conclusion
 
-La recette disponible confirme le parcours principal sur la session actuelle : compte, connexion, erreurs, déconnexion, restauration, catalogue, 40 liens leçon/défi, QCM représentatif, réponse numérique représentative, tailles texte 100/130/160/200 et contraste/cibles déclarés conformes.
+La version finale corrige le parcours des défis, isole la file réseau par utilisateur, aligne la correction serveur avec le client et ajoute le thème persistant. Les validations automatisées, le lint, le typecheck et les migrations Supabase production sont réussis.
 
-La tâche 8 reste incomplète à cause des formats exacts indisponibles, TalkBack skippé, reprise réseau skippée avec preuve préalable manquante, révocation Supabase non exécutée, reset password ignoré temporairement, deux défauts à décider/corriger, hors ligne partiel et absence de dossier de preuves final.
+La recette Android physique reste à rejouer pour les formats, TalkBack, la révocation et les preuves de déconnexion avec envoi en attente. Le cache hors ligne complet est `N/A` par décision de périmètre.
