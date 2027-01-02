@@ -1,8 +1,9 @@
 # Sprint 4 — Rapport de traçabilité et d’explication
 
 **Tâche 6 :** Reprendre un envoi après une erreur réseau  
-**Date :** 23 décembre 2026  
-**Statut :** implémentation technique livrée; recette Android et déploiement Supabase non effectués  
+**Date initiale :** 23 décembre 2026
+**Mise à jour :** 2 janvier 2027
+**Statut :** implémentation livrée; fonction et migration appliquées; réponse validée sur Android
 **Référence du backlog :** [Plan Sprint 4 — tâche 6](../Plan_sprint_04.md)
 
 ## 1. Objet du rapport
@@ -76,6 +77,8 @@ La [fonction `submit-answer`](../../../../supabase/functions/submit-answer/index
 - transforme les erreurs PostgreSQL en erreurs HTTP structurées;
 - valide la forme du résultat avant de le retourner.
 
+L’import du serveur Supabase utilise `npm:@supabase/server@1` afin que le bundler de déploiement Supabase puisse résoudre le paquet.
+
 Le [handler testable](../../../../supabase/functions/submit-answer/handler.ts) sépare la validation HTTP de la dépendance Supabase. Cela permet de tester les erreurs 400, 401, 404, 409, 500 et les résultats invalides sans dépendance réseau.
 
 La configuration [Supabase](../../../../supabase/config.toml) active la vérification JWT pour cette fonction.
@@ -116,6 +119,8 @@ L’[adaptateur réseau](../../../../src/services/pendingAnswerWorkerAdapter.ts)
 
 Le [service d’appel](../../../../src/services/answerSubmission.ts) impose un délai de 10 secondes. Les erreurs réseau, de service ou de timeout sont retryables. Une erreur 401 demande une nouvelle authentification; les autres erreurs 4xx sont considérées comme non enregistrées.
 
+L’[adaptateur Supabase](../../../../src/services/answerSubmissionAdapter.ts) lit aussi le corps HTTP d’une erreur. Un 404 dont le corps contient `{"code":"NOT_FOUND","message":"Requested function was not found"}` est traité comme retryable, parce qu’il signifie que la fonction n’était pas disponible, pas que la tentative avait été refusée.
+
 ### 3.5. Interface du défi
 
 Le [composant de défi](../../../../src/components/challengeExercise.tsx) :
@@ -146,6 +151,7 @@ Le [bouton partagé](../../../../src/components/cataloguePage.tsx) accepte déso
 | Appliquer les délais 2, 5, 15, 30, puis 60 secondes | Constante `RETRY_DELAYS` et compteur par clé | [pendingAnswerWorker.ts](../../../../src/services/pendingAnswerWorker.ts) |
 | Traiter les envois dans l’ordre | `queue.load()` fournit l’ordre; le worker prend toujours le premier élément | [pendingAnswerWorker.ts](../../../../src/services/pendingAnswerWorker.ts) |
 | Refuser une erreur 4xx non rejouable | `mapHttpStatus()` classe les 4xx hors 401 comme `not_registered` | [answerSubmission.ts](../../../../src/services/answerSubmission.ts) |
+| Ne pas confondre une fonction absente avec un refus | Un 404 `NOT_FOUND` provenant du gateway est retryable | [answerSubmissionAdapter.ts](../../../../src/services/answerSubmissionAdapter.ts) |
 | Conserver une session expirée | Une erreur 401 conserve la file et dirige vers la connexion | [challengeExercise.tsx](../../../../src/components/challengeExercise.tsx) |
 
 ## 5. Commits Git
@@ -160,6 +166,7 @@ La livraison a été découpée en étapes vérifiables :
 | `0885cd7` | Worker FIFO, délais, timeout, réseau et état applicatif |
 | `77b299d` | Intégration UI, double appui, reprise manuelle et états d’erreur |
 | `cd50a1c` | Commit de validation finale |
+| `aa283d6` | Déploiement de la fonction, application de la migration, classification du 404 `NOT_FOUND` et logs console |
 
 Chaque commit contient le trailer `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`.
 
@@ -214,15 +221,39 @@ Le worktree était propre après la création des commits.
 
 ### 6.3. Limites de validation
 
-La recette Android n’a pas été exécutée dans cet environnement. Aucun test visuel sur téléphone ou émulateur n’a donc été effectué.
+La recette Android a été vérifiée sur l’appareil de l’utilisateur après redémarrage de Metro avec `--clear`. Une réponse a été correctement transmise et traitée. Aucun log `[Haiko]` n’est apparu, ce qui confirme qu’il n’y avait plus d’erreur d’envoi au moment de cette validation.
 
-La migration n’a pas été appliquée au projet Supabase lié; elle a été testée dans une transaction annulée. La commande de dry-run distant a échoué car `SUPABASE_DB_PASSWORD` n’était pas disponible.
+La migration a été appliquée au projet Supabase lié dans le contexte de production utilisé pour le développement. Elle a aussi été testée dans une transaction annulée, avec 8 assertions réussies.
 
-La fonction Edge Function n’a pas été déployée. Son handler a été testé localement, mais le comportement réel du gateway Supabase et du JWT n’a pas été testé depuis un appareil.
+La fonction `submit-answer` a été déployée sur le projet lié et vérifiée comme `ACTIVE`. Un probe sans JWT a répondu HTTP 401 `AUTH_REQUIRED`, ce qui confirme que le gateway répond et que la vérification JWT est active.
 
 `npx supabase db lint --remote` reste bloqué par une erreur préexistante dans `extensions.apply_pg_net_grants`, indépendante de cette tâche.
 
 `npx expo-doctor` a relevé 19 contrôles sur 20 réussis. Les six écarts de versions Expo sont préexistants et ne proviennent pas de cette tâche.
+
+### 6.4. Incident observé : 404 interprété comme refus
+
+Lors d’un premier envoi Android, l’interface affichait « Ce résultat n’a pas pu être enregistré » alors qu’aucun log n’apparaissait dans la console.
+
+La cause réelle était :
+
+1. la fonction `submit-answer` n’était pas déployée;
+2. la migration des tentatives n’était pas appliquée;
+3. le gateway Supabase répondait HTTP 404 avec `{"code":"NOT_FOUND","message":"Requested function was not found"}`;
+4. le client classait tout 404 comme `not_registered`;
+5. le worker retirait la tentative de la file et l’interface affichait le message de refus.
+
+Le 404 indiquait donc une fonction absente, pas une tentative refusée. Après déploiement de la fonction et application de la migration, le probe a répondu 401 `AUTH_REQUIRED` sans JWT, puis une réponse Android a été correctement transmise et traitée.
+
+Les logs console ont été ajoutés pour afficher :
+
+- l’erreur Supabase complète;
+- le statut HTTP;
+- le corps JSON d’erreur;
+- les exceptions d’invocation;
+- les échecs d’enregistrement dans la file;
+- les échecs de reprise manuelle;
+- les exceptions du worker.
 
 ## 7. Points à confirmer avant clôture fonctionnelle
 
@@ -230,15 +261,11 @@ La fonction Edge Function n’a pas été déployée. Son handler a été testé
 
    La file persiste la réponse brute, mais l’écran de défi ne restaure pas encore cette valeur dans son `TextInput` lors d’une nouvelle ouverture. La réponse est conservée dans la file et la reprise reste possible, mais l’affichage de la saisie doit être confirmé lors de la recette.
 
-2. **Déployer la migration et la fonction**
-
-   Appliquer la migration `20261223180001_attempts.sql` puis déployer `submit-answer` dans l’environnement Supabase prévu.
-
-3. **Tester un vrai JWT**
+2. **Tester un vrai JWT**
 
    Vérifier depuis l’application que `auth.uid()` est correctement dérivé, qu’une session expirée conserve la file et que le retour à la connexion fonctionne.
 
-4. **Tester les scénarios réseau sur Android**
+3. **Tester les scénarios réseau sur Android**
 
    Vérifier au moins :
 
@@ -251,7 +278,7 @@ La fonction Edge Function n’a pas été déployée. Son handler a été testé
    - fermeture puis réouverture de l’application;
    - plusieurs tentatives pending dans l’ordre.
 
-5. **Tester la restauration de session**
+4. **Tester la restauration de session**
 
    Vérifier que la file survit à la fermeture de l’application et que la connexion restaurée reprend la tentative sans changer sa clé.
 
@@ -271,4 +298,4 @@ saisie
 
 La livraison couvre la persistance, l’idempotence, les délais de reprise, les erreurs réseau, les erreurs 4xx, l’expiration de session et l’intégration UI.
 
-La clôture fonctionnelle reste conditionnée par le déploiement Supabase, la recette Android et la vérification explicite de la restauration visible de la saisie après fermeture.
+La clôture fonctionnelle reste conditionnée par la vérification explicite de la restauration visible de la saisie après fermeture, par un test JWT réel depuis l’application et par les scénarios réseau Android restants.
