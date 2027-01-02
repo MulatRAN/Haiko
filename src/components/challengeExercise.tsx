@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import { CatalogueAction } from "@/components/cataloguePage";
 import { ThemedText } from "@/components/themed-text";
+import { useTextScale } from "@/hooks/TextScaleContext";
 import {
   isCorrectAnswer,
   isNumericChallenge,
@@ -38,6 +39,7 @@ const keys = [
 const choices = ["A", "B", "C"];
 
 export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
+  const { scale } = useTextScale();
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<boolean | null>(null);
@@ -238,7 +240,7 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
               autoCapitalize="none"
               autoCorrect={false}
               editable={!disabled}
-              style={styles.input}
+              style={[styles.input, { fontSize: 16 * scale }]}
             />
             {challenge.precision_rule && (
               <ThemedText type="small">

@@ -10,9 +10,11 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useTextScale } from '@/hooks/TextScaleContext';
 import { inscrireAvecEmail } from '@/services/authService';
 
 export default function RegisterScreen() {
+  const { scale } = useTextScale();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -64,7 +66,7 @@ export default function RegisterScreen() {
       </ThemedText>
 
       <TextInput
-        style={styles.input}
+        style={[styles.input, { fontSize: 16 * scale }]}
         placeholder="Adresse e-mail"
         placeholderTextColor="#888"
         autoCapitalize="none"
@@ -75,7 +77,7 @@ export default function RegisterScreen() {
 
       <View style={styles.passwordContainer}>
         <TextInput
-          style={styles.passwordInput}
+          style={[styles.passwordInput, { fontSize: 16 * scale }]}
           placeholder="Mot de passe (8 caractères min.)"
           placeholderTextColor="#888"
           secureTextEntry={!showPassword}
@@ -87,13 +89,13 @@ export default function RegisterScreen() {
         </Pressable>
       </View>
 
-      {errorMsg && <ThemedText style={styles.error}>{errorMsg}</ThemedText>}
+      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale }]}>{errorMsg}</ThemedText>}
 
       <Pressable style={styles.button} onPress={handleRegister} disabled={submitting}>
         {submitting ? (
           <ActivityIndicator color="#fff" />
         ) : (
-          <ThemedText style={styles.buttonText}>S&apos;inscrire</ThemedText>
+          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale }]}>S&apos;inscrire</ThemedText>
         )}
       </Pressable>
 

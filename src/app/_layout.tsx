@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 
 import { SupabaseConfigurationError } from '@/components/supabase-configuration-error';
 import { AuthProvider, useAuth } from '@/hooks/AuthContext';
+import { TextScaleProvider } from '@/hooks/TextScaleContext';
 import { getSupabaseConfig } from '@/lib/supabase';
 
 SplashScreen.preventAutoHideAsync();
@@ -52,9 +53,11 @@ export default function TabLayout() {
 
     return (
         <AuthProvider>
-            <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-                <NavigationGuard />
-            </ThemeProvider>
+            <TextScaleProvider>
+                <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+                    <NavigationGuard />
+                </ThemeProvider>
+            </TextScaleProvider>
         </AuthProvider>
     );
 }

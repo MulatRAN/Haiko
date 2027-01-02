@@ -9,9 +9,11 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useTextScale } from '@/hooks/TextScaleContext';
 import { demanderReinitialisationMotDePasse } from '@/services/authService';
 
 export default function ForgotPasswordScreen() {
+  const { scale } = useTextScale();
   const [email, setEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
@@ -52,12 +54,12 @@ export default function ForgotPasswordScreen() {
         Mot de passe oublié
       </ThemedText>
 
-      <ThemedText style={styles.subtitle}>
+      <ThemedText style={[styles.subtitle, { fontSize: 14 * scale }]}>
         Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.
       </ThemedText>
 
       <TextInput
-        style={styles.input}
+        style={[styles.input, { fontSize: 16 * scale }]}
         placeholder="Adresse e-mail"
         placeholderTextColor="#888"
         autoCapitalize="none"
@@ -66,14 +68,14 @@ export default function ForgotPasswordScreen() {
         onChangeText={setEmail}
       />
 
-      {errorMsg && <ThemedText style={styles.error}>{errorMsg}</ThemedText>}
-      {infoMsg && <ThemedText style={styles.success}>{infoMsg}</ThemedText>}
+      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale }]}>{errorMsg}</ThemedText>}
+      {infoMsg && <ThemedText style={[styles.success, { fontSize: 14 * scale }]}>{infoMsg}</ThemedText>}
 
       <Pressable style={styles.button} onPress={handleResetRequest} disabled={submitting}>
         {submitting ? (
           <ActivityIndicator color="#fff" />
         ) : (
-          <ThemedText style={styles.buttonText}>Envoyer le lien</ThemedText>
+          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale }]}>Envoyer le lien</ThemedText>
         )}
       </Pressable>
 

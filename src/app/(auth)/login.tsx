@@ -10,9 +10,11 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useTextScale } from '@/hooks/TextScaleContext';
 import { connecterAvecEmail } from '@/services/authService';
 
 export default function LoginScreen() {
+  const { scale } = useTextScale();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -61,7 +63,7 @@ export default function LoginScreen() {
 
 
       <TextInput
-        style={styles.input}
+        style={[styles.input, { fontSize: 16 * scale }]}
         placeholder="Adresse e-mail"
         placeholderTextColor="#888"
         autoCapitalize="none"
@@ -72,7 +74,7 @@ export default function LoginScreen() {
 
       <View style={styles.passwordContainer}>
         <TextInput
-          style={styles.passwordInput}
+          style={[styles.passwordInput, { fontSize: 16 * scale }]}
           placeholder="Mot de passe"
           placeholderTextColor="#888"
           secureTextEntry={!showPassword}
@@ -84,13 +86,13 @@ export default function LoginScreen() {
         </Pressable>
       </View>
 
-      {errorMsg && <ThemedText style={styles.error}>{errorMsg}</ThemedText>}
+      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale }]}>{errorMsg}</ThemedText>}
 
       <Pressable style={styles.button} onPress={handleLogin} disabled={submitting}>
         {submitting ? (
           <ActivityIndicator color="#fff" />
         ) : (
-          <ThemedText style={styles.buttonText}>Se connecter</ThemedText>
+          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale }]}>Se connecter</ThemedText>
         )}
       </Pressable>
 

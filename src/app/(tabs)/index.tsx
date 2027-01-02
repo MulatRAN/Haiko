@@ -71,6 +71,11 @@ export default function CatalogueScreen() {
               </Pressable>
             </>
           )}
+          {!loading && !error && (
+            <Pressable accessibilityRole="button" onPress={() => router.push('/parametres' as unknown as Href)}>
+              <ThemedText type="link">Paramètres</ThemedText>
+            </Pressable>
+          )}
           {!loading && !error && (catalogue?.notions?.length ?? 0) === 0 && (
             <ThemedText>Aucune notion publiée pour le moment.</ThemedText>
           )}

@@ -12,9 +12,11 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { useTextScale } from '@/hooks/TextScaleContext';
 import { getSupabaseClient } from '@/lib/supabase';
 
 export default function ResetPasswordScreen() {
+  const { scale } = useTextScale();
   const url = Linking.useURL();
   const router = useRouter();
   const supabase = getSupabaseClient();
@@ -124,7 +126,7 @@ export default function ResetPasswordScreen() {
 
       <View style={styles.passwordContainer}>
         <TextInput
-          style={styles.passwordInput}
+          style={[styles.passwordInput, { fontSize: 16 * scale }]}
           placeholder="Nouveau mot de passe (8 caractères min.)"
           placeholderTextColor="#888"
           secureTextEntry={!showPassword}
@@ -137,7 +139,7 @@ export default function ResetPasswordScreen() {
       </View>
 
       <TextInput
-        style={styles.input}
+        style={[styles.input, { fontSize: 16 * scale }]}
         placeholder="Confirmer le mot de passe"
         placeholderTextColor="#888"
         secureTextEntry={!showPassword}
@@ -145,13 +147,13 @@ export default function ResetPasswordScreen() {
         onChangeText={setConfirmPassword}
       />
 
-      {errorMsg && <ThemedText style={styles.error}>{errorMsg}</ThemedText>}
+      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale }]}>{errorMsg}</ThemedText>}
 
       <Pressable style={styles.button} onPress={handleUpdatePassword} disabled={submitting}>
         {submitting ? (
           <ActivityIndicator color="#fff" />
         ) : (
-          <ThemedText style={styles.buttonText}>Enregistrer le mot de passe</ThemedText>
+          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale }]}>Enregistrer le mot de passe</ThemedText>
         )}
       </Pressable>
     </ThemedView>
