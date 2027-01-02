@@ -25,7 +25,7 @@ function NavigationGuard() {
 
         if (!session && !inAuthGroup) {
             // Non connecté -> redirection vers le groupe (auth)
-            router.replace('/login');
+            router.replace('/welcome');
         } else if (session && inAuthGroup && !segments.some((segment) => String(segment) === 'reset-password')) {
             // Connecté (ou inscrit) -> redirection vers l'application
             router.replace('/');

@@ -43,7 +43,7 @@ export default function LoginScreen() {
 
   return (
     <HaikoScreen contentStyle={styles.content}>
-      <HaikoHeader onBack={() => router.back()} backVariant="outlined" />
+      <HaikoHeader onBack={() => router.replace('/welcome')} backVariant="outlined" />
       <View style={styles.hero}><View style={styles.heroCopy}><ThemedText type="title">Content de te revoir !</ThemedText><ThemedText themeColor="textSecondary">Connecte-toi pour retrouver ta notion en cours.</ThemedText></View><Fibo width={120} height={114} style={styles.fibo} /></View>
       <View style={styles.form}>
         <HaikoField label="Adresse e-mail" icon="mail" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="mialy.r@mail.mg" style={styles.authField} />

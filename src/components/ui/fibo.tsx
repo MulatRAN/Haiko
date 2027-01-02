@@ -22,12 +22,13 @@ function BodyMotifs({ color }: { color: string }) {
   );
 }
 
-export function Fibo({ mood = 'curious', ...props }: SvgProps & { mood?: FiboMood }) {
+export function Fibo({ mood = 'curious', showGround = false, ...props }: SvgProps & { mood?: FiboMood; showGround?: boolean }) {
   const colors = palette[mood];
   const eyeY = mood === 'success' ? 89 : mood === 'error' ? 91 : 86;
 
   return (
     <Svg viewBox="0 0 200 190" {...props} accessibilityLabel={`Fibo, état ${mood}`}>
+      {showGround ? <G stroke="#9A6A3A" strokeLinecap="round"><Path d="M8 150H192" strokeWidth="7" /><Path d="M24 144v12M60 144v12M96 144v12M132 144v12M168 144v12" strokeWidth="3" /></G> : null}
       <Path d="M64 112C40 112 24 128 26 150c2 22 26 32 40 20 12-10 6-28-8-26-12 2-12 18-2 18" fill="none" stroke={colors.dark} strokeWidth="16" strokeLinecap="round" />
       <Path d="M64 112C40 112 24 128 26 150c2 22 26 32 40 20 12-10 6-28-8-26-12 2-12 18-2 18" fill="none" stroke={colors.body} strokeWidth="10" strokeLinecap="round" />
       <Path d="m86 126-6 20M134 124l6 22" stroke={colors.dark} strokeWidth="10" strokeLinecap="round" />
