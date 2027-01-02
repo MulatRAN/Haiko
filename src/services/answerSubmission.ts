@@ -29,7 +29,9 @@ export type AnswerSubmissionDependencies = {
       idempotency_key: string;
     },
   ) => Promise<AnswerSubmissionInvokeResult>;
-  classifyError: (error: unknown) => AnswerSubmissionFailureKind;
+  classifyError: (
+    error: unknown,
+  ) => Promise<AnswerSubmissionFailureKind>;
 };
 
 export function withTimeout<T>(
@@ -99,7 +101,7 @@ export function createAnswerSubmission(
       if (error) {
         return {
           ok: false,
-          kind: dependencies.classifyError(error),
+          kind: await dependencies.classifyError(error),
         };
       }
       if (!isSubmissionResult(data)) {
@@ -107,7 +109,8 @@ export function createAnswerSubmission(
       }
 
       return { ok: true, result: data };
-    } catch {
+    } catch (error) {
+      console.error("[Haiko] Answer submission invocation failed:", error);
       return { ok: false, kind: "retryable" };
     }
   };

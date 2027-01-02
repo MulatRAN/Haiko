@@ -31,7 +31,7 @@ Deno.test("returns a confirmed answer submission", async () => {
         },
         error: null,
       }),
-    classifyError: () => "retryable",
+    classifyError: () => Promise.resolve("retryable"),
   });
 
   assertEquals(
@@ -47,7 +47,7 @@ Deno.test("marks invalid server data as retryable", async () => {
         data: { attempt_number: 0 },
         error: null,
       }),
-    classifyError: () => "retryable",
+    classifyError: () => Promise.resolve("retryable"),
   });
 
   assertEquals(
@@ -74,7 +74,7 @@ Deno.test("maps service HTTP errors as retryable", () => {
 Deno.test("maps thrown invocation failures as retryable", async () => {
   const submit = createAnswerSubmission({
     invoke: () => Promise.reject(new Error("network")),
-    classifyError: () => "not_registered",
+    classifyError: () => Promise.resolve("not_registered"),
   });
 
   assertEquals(

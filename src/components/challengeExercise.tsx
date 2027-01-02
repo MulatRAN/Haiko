@@ -155,7 +155,8 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
         raw_answer: answer,
       });
       await worker.retryNow();
-    } catch {
+    } catch (error) {
+      console.error("[Haiko] Pending answer enqueue failed:", error);
       setError("Envoi non confirmé");
       setSubmitting(false);
     } finally {
@@ -172,7 +173,8 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
       const worker = workerRef.current;
       if (!worker) throw new Error("Pending answer worker unavailable.");
       await worker.retryNow();
-    } catch {
+    } catch (error) {
+      console.error("[Haiko] Manual answer retry failed:", error);
       setError("Envoi non confirmé");
       setSubmitting(false);
     } finally {

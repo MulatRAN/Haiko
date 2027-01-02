@@ -134,7 +134,8 @@ export function createPendingAnswerWorker(
       let outcome: AnswerSubmissionOutcome;
       try {
         outcome = await dependencies.submitAnswer(pendingAnswer);
-      } catch {
+      } catch (error) {
+        console.error("[Haiko] Pending answer submission failed:", error);
         outcome = { ok: false, kind: "retryable" };
       }
 

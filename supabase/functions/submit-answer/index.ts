@@ -1,4 +1,4 @@
-import { createSupabaseContext } from "@supabase/server";
+import { createSupabaseContext } from "npm:@supabase/server@1";
 import {
   handleSubmitAnswer,
   isSubmissionResult,
