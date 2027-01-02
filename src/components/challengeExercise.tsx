@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
-import { CatalogueAction } from "@/components/cataloguePage";
+import { ChallengeExerciseActions } from "./challengeExerciseActions";
 import { ThemedText } from "@/components/themed-text";
 import { useAuth } from "@/hooks/AuthContext";
 import { useTextScale } from "@/hooks/TextScaleContext";
@@ -54,7 +54,15 @@ const keyLabels: Record<string, string> = {
   "⌫": "Effacer",
 };
 
-export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
+export function ChallengeExercise({
+  challenge,
+  onContinue,
+  onSkip,
+}: {
+  challenge: Challenge;
+  onContinue: () => void;
+  onSkip: () => void;
+}) {
   const { user } = useAuth();
   const userId = user?.id;
   const { scale } = useTextScale();
@@ -323,23 +331,17 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
       >
         {isSending ? "Envoi en cours" : isPending ? "Envoi non confirmé" : ""}
       </ThemedText>
-      {result === null
-        ? (
-          <CatalogueAction
-            label={isPending ? "Réessayer l’envoi" : "Valider"}
-            onPress={isPending ? retrySubmission : validate}
-            disabled={isSending}
-          />
-        )
-        : (
-          <View accessibilityLiveRegion="polite" style={styles.group}>
-            <ThemedText type="subtitle">
-              {result ? "Correct" : "Incorrect"}
-            </ThemedText>
-            <ThemedText>{challenge.explanation}</ThemedText>
-            <CatalogueAction label="Réessayer" onPress={resetAttempt} />
-          </View>
-        )}
+      <ChallengeExerciseActions
+        result={result}
+        explanation={challenge.explanation}
+        isPending={isPending}
+        isSending={isSending}
+        onValidate={validate}
+        onRetrySubmission={retrySubmission}
+        onRetry={resetAttempt}
+        onContinue={onContinue}
+        onSkip={onSkip}
+      />
     </>
   );
 }
