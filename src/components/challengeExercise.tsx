@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import { CatalogueAction } from "@/components/cataloguePage";
 import { ThemedText } from "@/components/themed-text";
 import { useTextScale } from "@/hooks/TextScaleContext";
+import { useTheme } from "@/hooks/use-theme";
 import {
   isCorrectAnswer,
   isNumericChallenge,
@@ -40,6 +41,7 @@ const choices = ["A", "B", "C"];
 
 export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
   const { scale } = useTextScale();
+  const theme = useTheme();
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<boolean | null>(null);
@@ -215,7 +217,11 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
                       onPress={() => updateAnswer(value)}
                       style={[
                         styles.choice,
-                        answer === value && styles.selected,
+                        { borderColor: theme.border },
+                        answer === value && [
+                          styles.selected,
+                          { borderColor: theme.selectedBorder },
+                        ],
                       ]}
                     >
                       <ThemedText>{value}. {choice}</ThemedText>
@@ -240,7 +246,7 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
               autoCapitalize="none"
               autoCorrect={false}
               editable={!disabled}
-              style={[styles.input, { fontSize: 16 * scale }]}
+              style={[styles.input, { fontSize: 16 * scale, borderColor: theme.border, color: theme.text, backgroundColor: theme.inputBackground }]}
             />
             {challenge.precision_rule && (
               <ThemedText type="small">
@@ -257,7 +263,7 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
                     accessibilityState={{ disabled }}
                     disabled={disabled}
                     onPress={() => pressKey(key)}
-                    style={styles.key}
+                    style={[styles.key, { borderColor: theme.border }]}
                   >
                     <ThemedText>{key}</ThemedText>
                   </Pressable>
@@ -295,16 +301,13 @@ const styles = StyleSheet.create({
   choice: {
     padding: 14,
     borderWidth: 1,
-    borderColor: "#8793a5",
     borderRadius: 10,
   },
-  selected: { borderColor: "#3975e5", borderWidth: 2 },
+  selected: { borderWidth: 2 },
   input: {
     padding: 12,
     borderWidth: 1,
-    borderColor: "#8793a5",
     borderRadius: 10,
-    color: "#64748b",
   },
   keypad: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   key: {
@@ -312,7 +315,6 @@ const styles = StyleSheet.create({
     padding: 12,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#8793a5",
     borderRadius: 8,
   },
 });

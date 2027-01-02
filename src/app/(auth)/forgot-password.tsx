@@ -10,10 +10,12 @@ import {
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useTextScale } from '@/hooks/TextScaleContext';
+import { useTheme } from '@/hooks/use-theme';
 import { demanderReinitialisationMotDePasse } from '@/services/authService';
 
 export default function ForgotPasswordScreen() {
   const { scale } = useTextScale();
+  const theme = useTheme();
   const [email, setEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
@@ -59,23 +61,23 @@ export default function ForgotPasswordScreen() {
       </ThemedText>
 
       <TextInput
-        style={[styles.input, { fontSize: 16 * scale }]}
+        style={[styles.input, { fontSize: 16 * scale, borderColor: theme.border, backgroundColor: theme.inputBackground, color: theme.text }]}
         placeholder="Adresse e-mail"
-        placeholderTextColor="#888"
+        placeholderTextColor={theme.placeholder}
         autoCapitalize="none"
         keyboardType="email-address"
         value={email}
         onChangeText={setEmail}
       />
 
-      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale }]}>{errorMsg}</ThemedText>}
-      {infoMsg && <ThemedText style={[styles.success, { fontSize: 14 * scale }]}>{infoMsg}</ThemedText>}
+      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
+      {infoMsg && <ThemedText style={[styles.success, { fontSize: 14 * scale, color: theme.success }]}>{infoMsg}</ThemedText>}
 
-      <Pressable style={styles.button} onPress={handleResetRequest} disabled={submitting}>
+      <Pressable style={[styles.button, { backgroundColor: theme.primary }]} onPress={handleResetRequest} disabled={submitting}>
         {submitting ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={theme.primaryText} />
         ) : (
-          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale }]}>Envoyer le lien</ThemedText>
+          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale, color: theme.primaryText }]}>Envoyer le lien</ThemedText>
         )}
       </Pressable>
 
@@ -92,22 +94,18 @@ const styles = StyleSheet.create({
   subtitle: { textAlign: 'center', fontSize: 14, opacity: 0.8 },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
     borderRadius: 10,
     padding: 14,
     fontSize: 16,
-    backgroundColor: '#fff',
-    color: '#000',
   },
-  error: { color: '#d32f2f', fontSize: 14 },
-  success: { color: '#15803d', fontSize: 14 },
+  error: { fontSize: 14 },
+  success: { fontSize: 14 },
   button: {
-    backgroundColor: '#2563eb',
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',
     marginTop: 8,
   },
-  buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  buttonText: { fontWeight: 'bold', fontSize: 16 },
   link: { textAlign: 'center', marginTop: 12 },
 });

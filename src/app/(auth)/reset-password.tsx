@@ -13,10 +13,12 @@ import {
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useTextScale } from '@/hooks/TextScaleContext';
+import { useTheme } from '@/hooks/use-theme';
 import { getSupabaseClient } from '@/lib/supabase';
 
 export default function ResetPasswordScreen() {
   const { scale } = useTextScale();
+  const theme = useTheme();
   const url = Linking.useURL();
   const router = useRouter();
   const supabase = getSupabaseClient();
@@ -124,11 +126,11 @@ export default function ResetPasswordScreen() {
         Nouveau mot de passe
       </ThemedText>
 
-      <View style={styles.passwordContainer}>
+      <View style={[styles.passwordContainer, { borderColor: theme.border, backgroundColor: theme.inputBackground }]}>
         <TextInput
-          style={[styles.passwordInput, { fontSize: 16 * scale }]}
+          style={[styles.passwordInput, { fontSize: 16 * scale, color: theme.text }]}
           placeholder="Nouveau mot de passe (8 caractères min.)"
-          placeholderTextColor="#888"
+          placeholderTextColor={theme.placeholder}
           secureTextEntry={!showPassword}
           value={newPassword}
           onChangeText={setNewPassword}
@@ -139,21 +141,21 @@ export default function ResetPasswordScreen() {
       </View>
 
       <TextInput
-        style={[styles.input, { fontSize: 16 * scale }]}
+        style={[styles.input, { fontSize: 16 * scale, borderColor: theme.border, backgroundColor: theme.inputBackground, color: theme.text }]}
         placeholder="Confirmer le mot de passe"
-        placeholderTextColor="#888"
+        placeholderTextColor={theme.placeholder}
         secureTextEntry={!showPassword}
         value={confirmPassword}
         onChangeText={setConfirmPassword}
       />
 
-      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale }]}>{errorMsg}</ThemedText>}
+      {errorMsg && <ThemedText style={[styles.error, { fontSize: 14 * scale, color: theme.error }]}>{errorMsg}</ThemedText>}
 
-      <Pressable style={styles.button} onPress={handleUpdatePassword} disabled={submitting}>
+      <Pressable style={[styles.button, { backgroundColor: theme.primary }]} onPress={handleUpdatePassword} disabled={submitting}>
         {submitting ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={theme.primaryText} />
         ) : (
-          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale }]}>Enregistrer le mot de passe</ThemedText>
+          <ThemedText style={[styles.buttonText, { fontSize: 16 * scale, color: theme.primaryText }]}>Enregistrer le mot de passe</ThemedText>
         )}
       </Pressable>
     </ThemedView>
@@ -165,30 +167,24 @@ const styles = StyleSheet.create({
   title: { textAlign: 'center', marginBottom: 8 },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
     borderRadius: 10,
     padding: 14,
     fontSize: 16,
-    backgroundColor: '#fff',
-    color: '#000',
   },
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#ccc',
     borderRadius: 10,
-    backgroundColor: '#fff',
   },
-  passwordInput: { flex: 1, padding: 14, fontSize: 16, color: '#000' },
+  passwordInput: { flex: 1, padding: 14, fontSize: 16 },
   toggleBtn: { paddingHorizontal: 14 },
-  error: { color: '#d32f2f', fontSize: 14 },
+  error: { fontSize: 14 },
   button: {
-    backgroundColor: '#2563eb',
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',
     marginTop: 8,
   },
-  buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  buttonText: { fontWeight: 'bold', fontSize: 16 },
 });

@@ -9,6 +9,7 @@ import {
   useTextScale,
   type TextScale,
 } from "@/hooks/TextScaleContext";
+import { useTheme } from "@/hooks/use-theme";
 
 const labels: Record<TextScale, string> = {
   1: "100 %",
@@ -20,6 +21,7 @@ const labels: Record<TextScale, string> = {
 export default function SettingsScreen() {
   const router = useRouter();
   const { scale, setScale } = useTextScale();
+  const theme = useTheme();
   const [error, setError] = useState<string | null>(null);
 
   const chooseScale = async (nextScale: TextScale) => {
@@ -44,14 +46,21 @@ export default function SettingsScreen() {
             accessibilityRole="radio"
             accessibilityState={{ checked: scale === option }}
             onPress={() => void chooseScale(option)}
-            style={[styles.option, scale === option && styles.selected]}
+            style={[
+              styles.option,
+              { borderColor: theme.border },
+              scale === option && [
+                styles.selected,
+                { borderColor: theme.selectedBorder },
+              ],
+            ]}
           >
             <ThemedText>{labels[option]}</ThemedText>
           </Pressable>
         ))}
       </View>
       {error && (
-        <ThemedText accessibilityLiveRegion="polite" style={styles.error}>
+        <ThemedText accessibilityLiveRegion="polite" style={[styles.error, { color: theme.error }]}>
           {error}
         </ThemedText>
       )}
@@ -69,5 +78,5 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   selected: { borderWidth: 3 },
-  error: { color: "#d32f2f" },
+  error: {},
 });
