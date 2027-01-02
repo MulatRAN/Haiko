@@ -2,7 +2,7 @@
 
 **Tâche :** Préparer l’environnement d’authentification et corriger la maquette QCM  
 **Date de consignation :** 17 décembre 2026  
-**Statut :** décisions consignées; contrôles restant à terminer avec l’implémentation de l’authentification.
+**Statut :** décisions consignées; les contrôles historiques sont remplacés par la recette T3/T8.
 
 ## Décisions prises
 
@@ -14,12 +14,16 @@
 
 ## État constaté du projet
 
-- Le responsable du projet a confirmé l’accès au projet Supabase de développement.
+- Le responsable du projet confirme que le projet Supabase actuellement utilisé en production est volontairement la cible de travail du Sprint 4.
 - Le fournisseur Email est activé et « Confirm email » est désactivé dans Supabase.
 - Le schéma de liens de l’application `haiko` est déjà déclaré dans `app.json`.
 - L’URL de redirection `haiko://reset-password` a été ajoutée et acceptée dans la liste des URL de retour autorisées du projet Supabase. Le retour réel ne peut pas encore être testé, car la route et l’écran de réinitialisation ne sont pas implémentés.
 - Le paquet `expo-secure-store` n’est pas encore dans les dépendances du projet. Le stockage sécurisé de la session doit être mis en place et vérifié pendant la tâche 3 d’authentification.
 - L’écran d’inscription n’est pas encore disponible; la création d’un compte de test depuis le parcours Haiko et le test de bout en bout de la connexion restent à faire quand la tâche 3 sera implémentée.
+
+## Mise à jour du 2 janvier 2027
+
+Les constats ci-dessus sont historiques. L’inscription, la connexion, le stockage sécurisé, la route de récupération et l’écran de réinitialisation existent désormais dans le code. Leur validation finale doit être rejouée sur la cible de production volontairement retenue et consignée dans le rapport T8. L’absence de SMTP personnalisé ne bloque pas la recette interne si le service Supabase intégré délivre le lien.
 
 ## Suites
 

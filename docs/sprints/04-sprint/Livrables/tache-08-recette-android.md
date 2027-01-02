@@ -17,7 +17,7 @@ La tâche 8 n’est pas déclarée terminée : les formats exacts 360 × 640 dp 
 - Branche : `valy/local`
 - Révision applicative observée : `7f70a0b`
 - Commit du plan validé : `c3984fb`
-- Cible Supabase : projet de développement indiqué dans les livrables Sprint 4
+- Cible Supabase : production `bsbmvexmesmoedhvuoad`, utilisée volontairement comme cible de travail
 - Compte test créé manuellement : `qa20270102t9@example.com`
 - Mot de passe du compte test : non consigné
 
@@ -143,14 +143,14 @@ La tâche 8 ne peut pas être déclarée terminée.
 
 ### Continuer
 
-1. Corriger DÉF-01 : distinguer Continuer/Passer ou confirmer explicitement l’égalité volontaire; vérifier le bonus de leçon.
+1. Corriger le parcours défi selon le contrat mis à jour : sélectionner un défi, le passer sans tentative, puis proposer Réessayer ou Continuer après résultat.
 2. Décider DÉF-02 : thème clair/sombre hors périmètre livré ou correction requise.
 3. Exécuter la révocation Supabase réelle et vérifier la redirection connexion/catalogue protégé.
 4. Exécuter la déconnexion avec envoi en attente.
 5. Fournir la preuve/date de reprise réseau préalable.
 6. Exécuter 360 × 640 dp et 412 × 915 dp sur émulateur ou appareil.
 7. Exécuter TalkBack si la recette accessibilité doit être déclarée complète.
-8. Compléter le hors ligne : état, leçon préchargée, défi indisponible, date, résultat consulté.
+8. Marquer le cache hors ligne complet `N/A`, car il reste hors périmètre du Sprint 4; conserver uniquement les tests de reprise d’envoi réseau.
 9. Ajouter les captures/logs dans `evidence/tache-08`.
 
 ### Décision de production

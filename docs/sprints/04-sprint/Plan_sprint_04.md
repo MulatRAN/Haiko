@@ -19,6 +19,7 @@ Le sprint vise l’intégration du lot après relecture. Conformément à la dé
 - La maquette QCM a été corrigée par le responsable le 17 décembre : trois choix sont présentés dans les variantes claire et sombre.
 - Pour la recette Android, chaque membre utilisera le téléphone ou l’émulateur disponible; aucun appareil commun n’est requis. Les appareils utilisés seront notés pendant la recette.
 - Le service d’e-mail intégré Supabase est conservé pour les essais internes. Sa limite et le report du SMTP personnalisé sont consignés dans le livrable de la tâche 2.
+- La cible Supabase actuellement configurée est volontairement la production `bsbmvexmesmoedhvuoad`. Les migrations et validations du Sprint 4 sont autorisées sur cette cible par décision du responsable; aucun projet dev distinct ne sera exigé.
 - L’effectif est confirmé à cinq développeurs. Le document de contacts ne contient encore que quatre adresses; le cinquième contact reste à ajouter. Les responsables de tâche et les disponibilités réelles restent à confirmer.
 - L’accessibilité TalkBack du pavé a été reportée au sprint 4 dans les décisions de saisie.
 

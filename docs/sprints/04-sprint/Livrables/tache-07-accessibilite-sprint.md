@@ -25,7 +25,7 @@ La tâche vise :
 - [Architecture Haiko V1](../../../architecture/architecture-haiko-v1.md)
 - [Règles d’interface mobile Haiko](../../../../.github/instructions/mobile-ui.instructions.md)
 
-La fiche `docs/maquettes/accessibilite-visuelle-v1.md` est référencée par les documents projet, mais elle n’existe pas dans le dépôt actuel. La mise en œuvre utilise donc les règles de `.github/instructions/mobile-ui.instructions.md` comme référence de secours :
+La fiche `docs/maquettes/accessibilite-visuelle-v1.md` est désormais la référence canonique de recette. Les règles de `.github/instructions/mobile-ui.instructions.md` restent complémentaires :
 
 - Android/API 26+;
 - formats 360 × 640 dp, 360 × 780 dp et 412 × 915 dp;

@@ -3,7 +3,7 @@
 **Tâche 6 :** Reprendre un envoi après une erreur réseau  
 **Date initiale :** 23 décembre 2026
 **Mise à jour :** 2 janvier 2027
-**Statut :** implémentation livrée; fonction et migration appliquées; réponse validée sur Android
+**Statut :** implémentation technique livrée; validation fonctionnelle complète restante
 **Référence du backlog :** [Plan Sprint 4 — tâche 6](../Plan_sprint_04.md)
 
 ## 1. Objet du rapport
@@ -223,7 +223,7 @@ Le worktree était propre après la création des commits.
 
 La recette Android a été vérifiée sur l’appareil de l’utilisateur après redémarrage de Metro avec `--clear`. Une réponse a été correctement transmise et traitée. Aucun log `[Haiko]` n’est apparu, ce qui confirme qu’il n’y avait plus d’erreur d’envoi au moment de cette validation.
 
-La migration a été appliquée au projet Supabase lié dans le contexte de production utilisé pour le développement. Elle a aussi été testée dans une transaction annulée, avec 8 assertions réussies.
+La migration a été appliquée à la cible de production volontairement utilisée pour le développement. Elle a aussi été testée dans une transaction annulée, avec 8 assertions réussies. Cette cible est assumée par le responsable et ne doit pas être présentée comme un environnement de développement séparé.
 
 La fonction `submit-answer` a été déployée sur le projet lié et vérifiée comme `ACTIVE`. Un probe sans JWT a répondu HTTP 401 `AUTH_REQUIRED`, ce qui confirme que le gateway répond et que la vérification JWT est active.
 
