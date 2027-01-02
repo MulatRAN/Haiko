@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Animated, Pressable, ScrollView, StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { HaikoShadow, Radii } from '@/constants/theme';
@@ -14,9 +15,9 @@ export function HaikoScreen({ children, scroll = true, contentStyle }: { childre
   return <ThemedView style={styles.page}><SafeAreaView style={styles.page} edges={['top', 'left', 'right']}>{scroll ? <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">{content}</ScrollView> : content}</SafeAreaView></ThemedView>;
 }
 
-export function HaikoHeader({ title, subtitle, onBack, right }: { title?: string; subtitle?: string; onBack?: () => void; right?: ReactNode }) {
+export function HaikoHeader({ title, subtitle, onBack, right, backVariant = 'plain' }: { title?: string; subtitle?: string; onBack?: () => void; right?: ReactNode; backVariant?: 'plain' | 'outlined' }) {
   const theme = useTheme();
-  return <View style={styles.header}><View style={styles.headerSide}>{onBack ? <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={onBack} style={styles.iconButton}><HaikoIcon name="back" width={22} height={22} color={theme.text} /></Pressable> : null}</View><View style={styles.headerText}>{title ? <ThemedText type="subtitle" numberOfLines={2}>{title}</ThemedText> : null}{subtitle ? <ThemedText type="small" themeColor="textSecondary">{subtitle}</ThemedText> : null}</View><View style={[styles.headerSide, styles.headerRight]}>{right}</View></View>;
+  return <View style={styles.header}><View style={styles.headerSide}>{onBack ? <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={onBack} style={[styles.iconButton, backVariant === 'outlined' && { backgroundColor: theme.backgroundElement, borderColor: theme.border }, backVariant === 'outlined' && styles.outlinedIconButton]}><HaikoIcon name="back" width={22} height={22} color={theme.text} /></Pressable> : null}</View><View style={styles.headerText}>{title ? <ThemedText type="subtitle" numberOfLines={2}>{title}</ThemedText> : null}{subtitle ? <ThemedText type="small" themeColor="textSecondary">{subtitle}</ThemedText> : null}</View><View style={[styles.headerSide, styles.headerRight]}>{right}</View></View>;
 }
 
 export function HaikoIconButton({ name, label, onPress, disabled = false }: { name: string; label: string; onPress?: () => void; disabled?: boolean }) {
@@ -24,11 +25,17 @@ export function HaikoIconButton({ name, label, onPress, disabled = false }: { na
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={[styles.iconButton, disabled && styles.disabled]}><HaikoIcon name={name} width={22} height={22} color={theme.text} /></Pressable>;
 }
 
-export function HaikoButton({ label, onPress, variant = 'primary', disabled = false, loading = false, icon }: { label: string; onPress: () => void; variant?: 'primary' | 'outline' | 'success' | 'ghost'; disabled?: boolean; loading?: boolean; icon?: string }) {
+export function HaikoButton({ label, onPress, variant = 'primary', disabled = false, loading = false, icon, leadingIcon }: { label: string; onPress: () => void; variant?: 'primary' | 'outline' | 'success' | 'ghost' | 'social'; disabled?: boolean; loading?: boolean; icon?: string; leadingIcon?: string }) {
   const theme = useTheme();
+  const [pressProgress] = useState(() => new Animated.Value(0));
   const backgroundColor = variant === 'primary' ? theme.primary : variant === 'success' ? theme.success : variant === 'ghost' ? 'transparent' : theme.backgroundElement;
-  const textColor = variant === 'outline' || variant === 'ghost' ? theme.primary : theme.primaryText;
-  return <Pressable accessibilityRole="button" accessibilityState={{ disabled, busy: loading }} disabled={disabled || loading} onPress={onPress} style={({ pressed }) => [styles.button, { backgroundColor, borderColor: variant === 'outline' ? theme.primary : backgroundColor }, variant === 'outline' && styles.outlineButton, variant === 'ghost' && styles.ghostButton, (disabled || pressed) && styles.disabled]}>{loading ? <ActivityIndicator color={textColor} /> : <><ThemedText style={[styles.buttonText, { color: textColor }]}>{label}</ThemedText>{icon ? <HaikoIcon name={icon} width={20} height={20} color={textColor} /> : null}</>}</Pressable>;
+  const textColor = variant === 'outline' || variant === 'ghost' ? theme.primary : variant === 'social' ? theme.text : theme.primaryText;
+  const isSocial = variant === 'social';
+  const depthColor = variant === 'primary' ? theme.primaryShadow : variant === 'success' ? theme.successShadow : variant === 'ghost' ? 'transparent' : theme.outlineShadow;
+  const animatePress = (toValue: number) => {
+    Animated.spring(pressProgress, { toValue, useNativeDriver: true, speed: 28, bounciness: 2 }).start();
+  };
+  return <View style={[styles.buttonDepth, { backgroundColor: depthColor, paddingBottom: variant === 'ghost' ? 0 : 5 }]}><Animated.View style={[styles.buttonFace, { transform: [{ translateY: pressProgress.interpolate({ inputRange: [0, 1], outputRange: [0, 5] }) }] }]}><Pressable accessibilityRole="button" accessibilityState={{ disabled, busy: loading }} disabled={disabled || loading} onPress={onPress} onPressIn={() => animatePress(1)} onPressOut={() => animatePress(0)} style={[styles.button, { backgroundColor, borderColor: variant === 'outline' ? theme.primary : isSocial ? theme.socialBorder : backgroundColor }, variant === 'outline' && styles.outlineButton, isSocial && styles.socialButton, variant === 'ghost' && styles.ghostButton, disabled && !isSocial && styles.disabled]}>{loading ? <ActivityIndicator color={textColor} /> : <>{leadingIcon ? <HaikoIcon name={leadingIcon} width={20} height={20} color={textColor} /> : null}<ThemedText style={[styles.buttonText, { color: textColor }]}>{label}</ThemedText>{icon ? <HaikoIcon name={icon} width={20} height={20} color={textColor} /> : null}</>}</Pressable></Animated.View></View>;
 }
 
 export function HaikoCard({ children, style, tone = 'default' }: { children: ReactNode; style?: ViewStyle; tone?: 'default' | 'success' | 'error' | 'lesson' }) {
@@ -63,8 +70,12 @@ const styles = StyleSheet.create({
   headerRight: { alignItems: 'flex-end' },
   headerText: { flex: 1, gap: 2 },
   iconButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  button: { minHeight: 52, borderRadius: Radii.medium, borderWidth: 1, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, ...HaikoShadow },
+  outlinedIconButton: { borderWidth: 2, borderRadius: Radii.small },
+  buttonDepth: { width: '100%', borderRadius: Radii.medium },
+  buttonFace: { width: '100%' },
+  button: { minHeight: 54, borderRadius: Radii.medium, borderWidth: 1, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, ...HaikoShadow },
   outlineButton: { shadowOpacity: 0 },
+  socialButton: { borderWidth: 2 },
   ghostButton: { shadowOpacity: 0, borderWidth: 0 },
   buttonText: { fontWeight: '900' },
   card: { borderRadius: Radii.large, borderWidth: 1, padding: 16, gap: 10, shadowOffset: HaikoShadow.offset, shadowOpacity: HaikoShadow.opacity, shadowRadius: HaikoShadow.radius, elevation: HaikoShadow.elevation },
