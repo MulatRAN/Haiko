@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
-import { StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 
 import { Colors, Spacing } from '@/constants/theme';
+import { useThemePreference } from '@/hooks/ThemeContext';
 
 export function SupabaseConfigurationError() {
-  const colorScheme = useColorScheme();
-  const colors = colorScheme === 'dark' ? Colors.dark : Colors.light;
+  const { resolvedTheme } = useThemePreference();
+  const colors = Colors[resolvedTheme];
 
   useEffect(() => {
     SplashScreen.hideAsync();

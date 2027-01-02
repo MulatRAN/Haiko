@@ -1,11 +1,12 @@
 import { DarkTheme, DefaultTheme, ThemeProvider, Slot, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme, ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { useEffect } from 'react';
 
 import { SupabaseConfigurationError } from '@/components/supabase-configuration-error';
 import { AuthProvider, useAuth } from '@/hooks/AuthContext';
 import { TextScaleProvider } from '@/hooks/TextScaleContext';
+import { ThemePreferenceProvider, useThemePreference } from '@/hooks/ThemeContext';
 import { getSupabaseConfig } from '@/lib/supabase';
 
 SplashScreen.preventAutoHideAsync();
@@ -43,21 +44,36 @@ function NavigationGuard() {
 }
 
 
-export default function TabLayout() {
-    const colorScheme = useColorScheme();
-    const supabaseConfig = getSupabaseConfig();
+function AppShell({ hasSupabaseConfig }: { hasSupabaseConfig: boolean }) {
+    const { loading, resolvedTheme } = useThemePreference();
 
-    if (!supabaseConfig) {
+    if (loading) {
+        return (
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator size="large" />
+            </View>
+        );
+    }
+
+    if (!hasSupabaseConfig) {
         return <SupabaseConfigurationError />;
     }
 
     return (
-        <AuthProvider>
-            <TextScaleProvider>
-                <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+            <AuthProvider>
+                <TextScaleProvider>
+                <ThemeProvider value={resolvedTheme === 'dark' ? DarkTheme : DefaultTheme}>
                     <NavigationGuard />
                 </ThemeProvider>
             </TextScaleProvider>
         </AuthProvider>
+    );
+}
+
+export default function TabLayout() {
+    return (
+        <ThemePreferenceProvider>
+            <AppShell hasSupabaseConfig={Boolean(getSupabaseConfig())} />
+        </ThemePreferenceProvider>
     );
 }

@@ -9,6 +9,11 @@ import {
   useTextScale,
   type TextScale,
 } from "@/hooks/TextScaleContext";
+import {
+  THEME_OPTIONS,
+  useThemePreference,
+  type ThemePreference,
+} from "@/hooks/ThemeContext";
 import { useTheme } from "@/hooks/use-theme";
 
 const labels: Record<TextScale, string> = {
@@ -18,9 +23,16 @@ const labels: Record<TextScale, string> = {
   2: "200 %",
 };
 
+const themeLabels: Record<ThemePreference, string> = {
+  system: "Système",
+  light: "Clair",
+  dark: "Sombre",
+};
+
 export default function SettingsScreen() {
   const router = useRouter();
   const { scale, setScale } = useTextScale();
+  const { preference, setPreference } = useThemePreference();
   const theme = useTheme();
   const [error, setError] = useState<string | null>(null);
 
@@ -29,6 +41,14 @@ export default function SettingsScreen() {
     const saved = await setScale(nextScale);
     if (!saved) {
       setError("Le réglage n’a pas pu être enregistré.");
+    }
+  };
+
+  const chooseTheme = async (nextPreference: ThemePreference) => {
+    setError(null);
+    const saved = await setPreference(nextPreference);
+    if (!saved) {
+      setError("Le thème n’a pas pu être enregistré.");
     }
   };
 
@@ -56,6 +76,28 @@ export default function SettingsScreen() {
             ]}
           >
             <ThemedText>{labels[option]}</ThemedText>
+          </Pressable>
+        ))}
+      </View>
+      <ThemedText type="subtitle">Thème</ThemedText>
+      <ThemedText>Choisissez l’apparence de l’application.</ThemedText>
+      <View style={styles.options}>
+        {THEME_OPTIONS.map((option) => (
+          <Pressable
+            key={option}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: preference === option }}
+            onPress={() => void chooseTheme(option)}
+            style={[
+              styles.option,
+              { borderColor: theme.border },
+              preference === option && [
+                styles.selected,
+                { borderColor: theme.selectedBorder },
+              ],
+            ]}
+          >
+            <ThemedText>{themeLabels[option]}</ThemedText>
           </Pressable>
         ))}
       </View>
