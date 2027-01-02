@@ -48,6 +48,6 @@ const styles = StyleSheet.create({
     maxWidth: 720,
     alignSelf: "center",
   },
-  action: { padding: 12 },
+  action: { minHeight: 48, padding: 12, justifyContent: "center" },
   disabled: { opacity: 0.5 },
 });

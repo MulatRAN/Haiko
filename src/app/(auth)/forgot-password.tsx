@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
+  ScrollView,
   StyleSheet,
   TextInput,
 } from 'react-native';
@@ -51,7 +52,8 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <ThemedView style={styles.container}>
+    <ThemedView style={styles.page}>
+      <ScrollView contentContainerStyle={styles.container}>
       <ThemedText type="title" style={styles.title}>
         Mot de passe oublié
       </ThemedText>
@@ -85,15 +87,18 @@ export default function ForgotPasswordScreen() {
       <Link href="/login" style={styles.link}>
         <ThemedText type="link">Retour à la connexion</ThemedText>
       </Link>
+      </ScrollView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 24, gap: 16 },
+  page: { flex: 1 },
+  container: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 16 },
   title: { textAlign: 'center', marginBottom: 4 },
   subtitle: { textAlign: 'center', fontSize: 14, opacity: 0.8 },
   input: {
+    minHeight: 48,
     borderWidth: 1,
     borderRadius: 10,
     padding: 14,
@@ -102,6 +107,7 @@ const styles = StyleSheet.create({
   error: { fontSize: 14 },
   success: { fontSize: 14 },
   button: {
+    minHeight: 48,
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',

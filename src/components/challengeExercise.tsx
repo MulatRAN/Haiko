@@ -330,12 +330,14 @@ export function ChallengeExercise({ challenge }: { challenge: Challenge }) {
 const styles = StyleSheet.create({
   group: { gap: 12 },
   choice: {
+    minHeight: 48,
     padding: 14,
     borderWidth: 1,
     borderRadius: 10,
   },
   selected: { borderWidth: 2 },
   input: {
+    minHeight: 48,
     padding: 12,
     borderWidth: 1,
     borderRadius: 10,
@@ -343,6 +345,7 @@ const styles = StyleSheet.create({
   keypad: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   key: {
     width: "23%",
+    minHeight: 48,
     padding: 12,
     alignItems: "center",
     borderWidth: 1,

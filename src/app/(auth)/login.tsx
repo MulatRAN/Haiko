@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
+  ScrollView,
   StyleSheet,
   TextInput,
   View,
@@ -57,7 +58,8 @@ export default function LoginScreen() {
 
   return (
 
-    <ThemedView style={styles.container}>
+    <ThemedView style={styles.page}>
+      <ScrollView contentContainerStyle={styles.container}>
       <ThemedText type="title" style={styles.title}>
         Connexion Haiko
       </ThemedText>
@@ -113,29 +115,34 @@ export default function LoginScreen() {
         <ThemedText type="link">Pas encore de compte ? S&apos;inscrire</ThemedText>
       </Link>
 
+      </ScrollView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 24, gap: 16 },
+  page: { flex: 1 },
+  container: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 16 },
   title: { textAlign: 'center', marginBottom: 8 },
   input: {
+    minHeight: 48,
     borderWidth: 1,
     borderRadius: 10,
     padding: 14,
     fontSize: 16,
   },
   passwordContainer: {
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
     borderRadius: 10,
   },
-  passwordInput: { flex: 1, padding: 14, fontSize: 16 },
-  toggleBtn: { paddingHorizontal: 14 },
+  passwordInput: { flex: 1, minHeight: 48, padding: 14, fontSize: 16 },
+  toggleBtn: { minHeight: 48, paddingHorizontal: 14, justifyContent: 'center' },
   error: { fontSize: 14 },
   button: {
+    minHeight: 48,
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',

@@ -72,7 +72,7 @@ export default function CatalogueScreen() {
             </>
           )}
           {!loading && !error && (
-            <Pressable accessibilityRole="button" onPress={() => router.push('/parametres' as unknown as Href)}>
+            <Pressable accessibilityRole="button" onPress={() => router.push('/parametres' as unknown as Href)} style={styles.settingsAction}>
               <ThemedText type="link">Paramètres</ThemedText>
             </Pressable>
           )}
@@ -101,5 +101,6 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   content: { padding: 20, paddingBottom: 100, gap: 20, width: '100%', maxWidth: 720, alignSelf: 'center' },
   group: { gap: 12 },
-  card: { padding: 16, borderRadius: 12 },
+  card: { minHeight: 48, padding: 16, borderRadius: 12, justifyContent: "center" },
+  settingsAction: { minHeight: 48, justifyContent: "center" },
 });
