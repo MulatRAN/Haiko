@@ -1,7 +1,20 @@
 import { getSupabaseClient } from '@/lib/supabase';
 
 export type Branch = { id: string; name: string };
-export type Notion = { id: string; branch_id: string; name: string };
+export type Progress = {
+  completed_challenges: number;
+  total_challenges: number;
+  progress_percent: number;
+  status: 'À commencer' | 'En cours' | 'Terminée';
+  next_challenge_id: string | null;
+};
+
+export type Notion = {
+  id: string;
+  branch_id: string;
+  name: string;
+  progress: Progress;
+};
 export type Lesson = {
   id: string;
   notion_id: string;
@@ -10,12 +23,14 @@ export type Lesson = {
   title: string;
   reminder: string;
   guidance: string;
+  progress: Progress;
 };
 export type ChallengeSummary = {
   id: string;
   lesson_id: string;
   position: number;
   kind: string;
+  completed: boolean;
 };
 
 export type Catalogue = {

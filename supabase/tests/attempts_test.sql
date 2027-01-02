@@ -1,6 +1,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
+set search_path = extensions, public, haiko_private;
 
 select plan(8);
 
